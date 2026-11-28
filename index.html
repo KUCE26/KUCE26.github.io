@@ -78,84 +78,140 @@
     </noscript>
   </main>
 
-  <!-- 펼친 책: 버튼의 data-book과 같은 값을 쓴다 -->
+  <!-- 펼친 책: 버튼의 aria-controls가 가리키는 dialog. 표지(.cover)가 책등 쪽을 축으로 열리고 닫힌다 -->
   <dialog class="open-book" id="book-bp" data-book="bp" aria-labelledby="book-bp-title">
-    <div class="spread">
-      <div class="cover">
-        <div class="cover-top"><span>실습</span><span>KUCE26</span></div>
-        <h2 class="cover-title" id="book-bp-title">기초<br>프로그래밍</h2>
-        <div class="cover-foot"><span class="cover-num">01</span><span class="colophon">Python · C · C++<br>브라우저 실행 · 자동 채점</span></div>
-      </div>
-      <div class="page">
-        <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-        <p class="page-desc">엘리스 실습과 같은 형식으로 문제를 읽고, 코드를 쓰고, 브라우저에서 바로 채점받아요.</p>
-        <ol class="toc">
-          <li><a href="/Basic-Programming/index.html?track=mid"><span class="toc-no">01</span><span class="toc-text"><b>Python</b><small>중간고사 모의테스트</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Basic-Programming/index.html?track=final"><span class="toc-no">02</span><span class="toc-text"><b>C</b><small>기말고사 기본 · 응용 · 심화</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Basic-Programming/index.html?track=ct"><span class="toc-no">03</span><span class="toc-text"><b>Coding Test</b><small>C++ 워밍업 · SWEA 로드맵</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-        </ol>
-        <form method="dialog"><button class="close" type="submit">책장에 다시 꽂기</button></form>
+    <div class="book-pos">
+      <div class="book3d">
+        <div class="board" aria-hidden="true"></div>
+        <section class="page page-right">
+          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
+          <p class="page-mobile-title">01 기초프로그래밍</p>
+          <ol class="toc">
+            <li><a href="/Basic-Programming/index.html?track=mid"><span class="toc-no">01</span><span class="toc-text"><b>Python</b><small>중간고사 모의테스트</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Basic-Programming/index.html?track=final"><span class="toc-no">02</span><span class="toc-text"><b>C</b><small>기말고사 기본 · 응용 · 심화</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Basic-Programming/index.html?track=ct"><span class="toc-no">03</span><span class="toc-text"><b>Coding Test</b><small>C++ 워밍업 · SWEA 로드맵</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+          </ol>
+          <button class="close" type="button">책장에 다시 꽂기</button>
+        </section>
+        <div class="cover">
+          <div class="cover-front" aria-hidden="true">
+            <div class="cover-top"><span>실습</span><span>KUCE26</span></div>
+            <p class="cover-title">기초<br>프로그래밍</p>
+            <div class="cover-foot"><span class="cover-num">01</span><span class="colophon">Python · C · C++<br>브라우저 실행 · 자동 채점</span></div>
+          </div>
+          <div class="cover-inside">
+            <div class="page page-left">
+              <div class="label"><span class="label-num">01</span><span class="label-kind">실습</span></div>
+              <h2 class="title" id="book-bp-title">기초<br>프로그래밍</h2>
+              <p class="title-desc">엘리스 실습과 같은 형식으로 문제를 읽고, 코드를 쓰고, 브라우저에서 바로 채점받아요.</p>
+              <p class="title-colophon">Python · C · C++ · 브라우저 실행 · 자동 채점</p>
+            </div>
+          </div>
+        </div>
+        <div class="gutter" aria-hidden="true"></div>
       </div>
     </div>
   </dialog>
 
   <dialog class="open-book" id="book-cm" data-book="cm" aria-labelledby="book-cm-title">
-    <div class="spread">
-      <div class="cover">
-        <div class="cover-top"><span>문제 은행</span><span>KUCE26</span></div>
-        <h2 class="cover-title" id="book-cm-title">기초<br>통신수학 II</h2>
-        <div class="cover-foot"><span class="cover-num">02</span><span class="colophon">Ch.12–16.4<br>벡터부터 그린 정리까지</span></div>
-      </div>
-      <div class="page">
-        <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-        <p class="page-desc">개념을 정리하고, 단계별로 풀고, 모의고사로 점검해요. 풀이 기록은 이 브라우저에만 저장돼요.</p>
-        <ol class="toc">
-          <li><a href="/Communications-Mathematics/concepts.html"><span class="toc-no">01</span><span class="toc-text"><b>개념 정리</b><small>출제 유형별 핵심 개념</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Communications-Mathematics/bank.html"><span class="toc-no">02</span><span class="toc-text"><b>문제 은행</b><small>1~4단계 492문제</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Communications-Mathematics/mock.html"><span class="toc-no">03</span><span class="toc-text"><b>모의고사</b><small>A–E 다섯 세트</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Communications-Mathematics/playbook.html"><span class="toc-no">04</span><span class="toc-text"><b>풀이 행동강령</b><small>유형별 풀이 순서</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-        </ol>
-        <form method="dialog"><button class="close" type="submit">책장에 다시 꽂기</button></form>
+    <div class="book-pos">
+      <div class="book3d">
+        <div class="board" aria-hidden="true"></div>
+        <section class="page page-right">
+          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
+          <p class="page-mobile-title">02 기초통신수학 II</p>
+          <ol class="toc">
+            <li><a href="/Communications-Mathematics/concepts.html"><span class="toc-no">01</span><span class="toc-text"><b>개념 정리</b><small>출제 유형별 핵심 개념</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Communications-Mathematics/bank.html"><span class="toc-no">02</span><span class="toc-text"><b>문제 은행</b><small>1~4단계 492문제</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Communications-Mathematics/mock.html"><span class="toc-no">03</span><span class="toc-text"><b>모의고사</b><small>A–E 다섯 세트</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Communications-Mathematics/playbook.html"><span class="toc-no">04</span><span class="toc-text"><b>풀이 행동강령</b><small>유형별 풀이 순서</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+          </ol>
+          <button class="close" type="button">책장에 다시 꽂기</button>
+        </section>
+        <div class="cover">
+          <div class="cover-front" aria-hidden="true">
+            <div class="cover-top"><span>문제 은행</span><span>KUCE26</span></div>
+            <p class="cover-title">기초<br>통신수학 II</p>
+            <div class="cover-foot"><span class="cover-num">02</span><span class="colophon">Ch.12–16.4<br>벡터부터 그린 정리까지</span></div>
+          </div>
+          <div class="cover-inside">
+            <div class="page page-left">
+              <div class="label"><span class="label-num">02</span><span class="label-kind">문제 은행</span></div>
+              <h2 class="title" id="book-cm-title">기초<br>통신수학 II</h2>
+              <p class="title-desc">개념을 정리하고, 단계별로 풀고, 모의고사로 점검해요. 풀이 기록은 이 브라우저에만 저장돼요.</p>
+              <p class="title-colophon">Ch.12–16.4 · 벡터부터 그린 정리까지</p>
+            </div>
+          </div>
+        </div>
+        <div class="gutter" aria-hidden="true"></div>
       </div>
     </div>
   </dialog>
 
   <dialog class="open-book" id="book-rg" data-book="rg" aria-labelledby="book-rg-title">
-    <div class="spread">
-      <div class="cover">
-        <div class="cover-top"><span>팀 프로젝트</span><span>KUCE26</span></div>
-        <h2 class="cover-title" id="book-rg-title">Right<br>Guard</h2>
-        <div class="cover-foot"><span class="cover-num">03</span><span class="colophon">KU CreativeX · CRP<br>보행자 감지 장치</span></div>
-      </div>
-      <div class="page">
-        <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-        <p class="page-desc">우회전하는 운전자에게 지금 건너는 보행자가 있는지 모퉁이에서 먼저 알려 주는 장치예요.</p>
-        <ol class="toc">
-          <li><a href="/Right-Guard/about.html"><span class="toc-no">01</span><span class="toc-text"><b>Right Guard란?</b><small>프로젝트 소개</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Right-Guard/RightGuard_Metaverse.html#sandbox"><span class="toc-no">02</span><span class="toc-text"><b>3D 메타버스 시연</b><small>보문역 사거리에서 직접 보기</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Right-Guard/compare.html"><span class="toc-no">03</span><span class="toc-text"><b>효과 비교</b><small>장치가 있을 때와 없을 때</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Right-Guard/Right_Guard_실행일정_체크리스트.html"><span class="toc-no">부록 A</span><span class="toc-text"><b>실행 일정 &amp; 체크리스트</b><small>팀 문서</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          <li><a href="/Right-Guard/Right_Guard_모형데모_설계가이드.html"><span class="toc-no">부록 B</span><span class="toc-text"><b>모형 데모 설계 가이드</b><small>팀 문서</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-        </ol>
-        <form method="dialog"><button class="close" type="submit">책장에 다시 꽂기</button></form>
+    <div class="book-pos">
+      <div class="book3d">
+        <div class="board" aria-hidden="true"></div>
+        <section class="page page-right">
+          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
+          <p class="page-mobile-title">03 Right Guard</p>
+          <ol class="toc">
+            <li><a href="/Right-Guard/about.html"><span class="toc-no">01</span><span class="toc-text"><b>Right Guard란?</b><small>프로젝트 소개</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Right-Guard/RightGuard_Metaverse.html#sandbox"><span class="toc-no">02</span><span class="toc-text"><b>3D 메타버스 시연</b><small>보문역 사거리에서 직접 보기</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Right-Guard/compare.html"><span class="toc-no">03</span><span class="toc-text"><b>효과 비교</b><small>장치가 있을 때와 없을 때</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Right-Guard/Right_Guard_실행일정_체크리스트.html"><span class="toc-no">부록 A</span><span class="toc-text"><b>실행 일정 &amp; 체크리스트</b><small>팀 문서</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="/Right-Guard/Right_Guard_모형데모_설계가이드.html"><span class="toc-no">부록 B</span><span class="toc-text"><b>모형 데모 설계 가이드</b><small>팀 문서</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+          </ol>
+          <button class="close" type="button">책장에 다시 꽂기</button>
+        </section>
+        <div class="cover">
+          <div class="cover-front" aria-hidden="true">
+            <div class="cover-top"><span>팀 프로젝트</span><span>KUCE26</span></div>
+            <p class="cover-title">Right<br>Guard</p>
+            <div class="cover-foot"><span class="cover-num">03</span><span class="colophon">KU CreativeX · CRP<br>보행자 감지 장치</span></div>
+          </div>
+          <div class="cover-inside">
+            <div class="page page-left">
+              <div class="label"><span class="label-num">03</span><span class="label-kind">팀 프로젝트</span></div>
+              <h2 class="title" id="book-rg-title">Right<br>Guard</h2>
+              <p class="title-desc">우회전하는 운전자에게 지금 건너는 보행자가 있는지 모퉁이에서 먼저 알려 주는 장치예요.</p>
+              <p class="title-colophon">KU CreativeX · CRP · 보행자 감지 장치</p>
+            </div>
+          </div>
+        </div>
+        <div class="gutter" aria-hidden="true"></div>
       </div>
     </div>
   </dialog>
 
   <dialog class="open-book" id="book-ku" data-book="ku" aria-labelledby="book-ku-title">
-    <div class="spread">
-      <div class="cover">
-        <div class="cover-top"><span>소속</span><span>KUCE26</span></div>
-        <h2 class="cover-title" id="book-ku-title">고려대학교<br>차세대통신학과</h2>
-        <div class="cover-foot"><span class="cover-num">04</span><span class="colophon">Korea University<br>Department of<br>Communications Engineering</span></div>
-      </div>
-      <div class="page">
-        <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-        <p class="page-desc">이 서가의 사이트들은 고려대학교 차세대통신학과의 수업과 프로젝트에서 나왔어요.</p>
-        <ol class="toc">
-          <li><a href="http://ce.korea.ac.kr/main/main.html#HOME"><span class="toc-no">01</span><span class="toc-text"><b>공식 사이트</b><small>ce.korea.ac.kr</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-        </ol>
-        <form method="dialog"><button class="close" type="submit">책장에 다시 꽂기</button></form>
+    <div class="book-pos">
+      <div class="book3d">
+        <div class="board" aria-hidden="true"></div>
+        <section class="page page-right">
+          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
+          <p class="page-mobile-title">04 고려대학교 차세대통신학과</p>
+          <ol class="toc">
+            <li><a href="http://ce.korea.ac.kr/main/main.html#HOME"><span class="toc-no">01</span><span class="toc-text"><b>공식 사이트</b><small>ce.korea.ac.kr</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
+          </ol>
+          <button class="close" type="button">책장에 다시 꽂기</button>
+        </section>
+        <div class="cover">
+          <div class="cover-front" aria-hidden="true">
+            <div class="cover-top"><span>소속</span><span>KUCE26</span></div>
+            <p class="cover-title">고려대학교<br>차세대통신학과</p>
+            <div class="cover-foot"><span class="cover-num">04</span><span class="colophon">Korea University<br>Department of<br>Communications Engineering</span></div>
+          </div>
+          <div class="cover-inside">
+            <div class="page page-left">
+              <div class="label"><span class="label-num">04</span><span class="label-kind">소속</span></div>
+              <h2 class="title" id="book-ku-title">고려대학교<br>차세대통신학과</h2>
+              <p class="title-desc">이 서가의 사이트들은 고려대학교 차세대통신학과의 수업과 프로젝트에서 나왔어요.</p>
+              <p class="title-colophon">Korea University · Department of · Communications Engineering</p>
+            </div>
+          </div>
+        </div>
+        <div class="gutter" aria-hidden="true"></div>
       </div>
     </div>
   </dialog>

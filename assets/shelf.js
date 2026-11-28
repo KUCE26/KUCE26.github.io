@@ -1,4 +1,4 @@
-/* KUCE26 서가 — 책 꺼내기, 책장 기울이기, 책 펼치기
+/* KUCE26 서가 — 책 꺼내기, 책장 기울이기, 책 펼치기·덮기
    기록을 남기지 않는다(localStorage 안 씀). 같은 주소를 쓰는 다른 사이트의 기록과 섞이지 않게 하려는 것. */
 (function () {
   'use strict';
@@ -11,6 +11,14 @@
   /* 터치 기기에는 커서가 없으므로 안내 문구를 바꾼다 */
   if (caption && !finePointer) caption.textContent = '책을 누르면 목차가 펼쳐져요.';
   var restText = caption ? caption.textContent : '';
+
+  /* 펼치고 덮는 단계별 시간(ms). shelf.css의 transition과 맞춘다 */
+  var T = reduce ? { enter: 0, open: 0, close: 0, leave: 0 } : { enter: 450, open: 820, close: 820, leave: 420 };
+  var busy = false;
+
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+  function reflow(el) { return el.offsetWidth; }
+  function bookFor(dialog) { return document.querySelector('.book[aria-controls="' + dialog.id + '"]'); }
 
   /* 꺼내기: 올린 책은 0, 이웃은 -2~2 */
   function lift(index) {
@@ -33,13 +41,57 @@
     if (books[index].getAttribute('data-near') === '0') lift(null);
   }
 
-  /* 펼치기 */
+  /* 펼치기: 책장에서 빠짐 → 덮인 책이 앞으로 → 표지가 열림 */
   function openBook(book) {
     var dialog = document.getElementById(book.getAttribute('aria-controls'));
-    if (!dialog) return;
+    if (!dialog || busy || dialog.open) return;
+    busy = true;
     lift(null);
+    book.classList.add('is-out');
+    dialog.classList.remove('is-settled');
+    dialog.setAttribute('data-phase', 'enter');
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    reflow(dialog);
+    dialog.setAttribute('data-phase', 'closed');
+    wait(T.enter).then(function () {
+      dialog.setAttribute('data-phase', 'open');
+      return wait(T.open);
+    }).then(function () {
+      dialog.classList.add('is-settled');
+      busy = false;
+    });
+  }
+
+  /* 덮기: 표지가 닫힘 → 책이 멀어짐 → 책장에 다시 꽂힘 */
+  function closeBook(dialog) {
+    if (busy || !dialog.open) return;
+    busy = true;
+    var book = bookFor(dialog);
+    /* 평면으로 바꿔 둔 것을 같은 모양의 3D로 되돌린다(움직임 없이) */
+    dialog.classList.add('no-anim');
+    dialog.classList.remove('is-settled');
+    reflow(dialog);
+    dialog.classList.remove('no-anim');
+    reflow(dialog);
+    dialog.setAttribute('data-phase', 'closed');
+    wait(T.close).then(function () {
+      dialog.setAttribute('data-phase', 'enter');
+      if (book) book.classList.remove('is-out');
+      return wait(T.leave);
+    }).then(function () {
+      busy = false;
+      if (typeof dialog.close === 'function') dialog.close();
+      else { dialog.removeAttribute('open'); finish(dialog); }
+    });
+  }
+
+  function finish(dialog) {
+    var book = bookFor(dialog);
+    if (book) book.classList.remove('is-out');
+    dialog.classList.remove('is-settled');
+    dialog.removeAttribute('data-phase');
+    lift(null);
   }
 
   books.forEach(function (book, i) {
@@ -54,12 +106,20 @@
     book.addEventListener('click', function () { openBook(book); });
   });
 
-  /* 책 바깥(어두운 부분)을 누르면 덮는다. 덮은 뒤에는 책을 책장에 다시 꽂는다 */
   Array.prototype.forEach.call(document.querySelectorAll('.open-book'), function (dialog) {
+    /* 책 바깥(어두운 부분)을 누르면 덮는다 */
     dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) dialog.close();
+      if (e.target === dialog || e.target.classList.contains('book-pos')) closeBook(dialog);
     });
-    dialog.addEventListener('close', function () { lift(null); });
+    var closeButton = dialog.querySelector('.close');
+    if (closeButton) closeButton.addEventListener('click', function () { closeBook(dialog); });
+    /* Esc도 덮는 움직임을 거친다 */
+    dialog.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeBook(dialog);
+    });
+    /* 어떤 방법으로 닫혔든 책을 책장에 다시 꽂는다 */
+    dialog.addEventListener('close', function () { finish(dialog); });
   });
 
   /* 책장 기울이기: 마우스가 있는 기기에서만 */
