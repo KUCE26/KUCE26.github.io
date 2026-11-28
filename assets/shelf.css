@@ -501,7 +501,8 @@ body {
 @media (max-width: 640px) {
   .open-book { --pw: min(420px, calc(100vw - 28px)); --ph: min(640px, calc(100svh - 32px)); }
   .open-book[data-phase="open"] .book-pos { transform: translateX(calc(var(--pw) * -.5)); }
-  .page-right { padding: 24px 20px 20px 26px; }
+  /* 왼쪽 여백: 접힌 자국 그늘에서 글자를 떼어 대비를 지킨다 */
+  .page-right { padding: 24px 20px 20px 34px; }
   .page-mobile-title { display: block; }
   .cover-front { padding: 26px 24px 22px 30px; }
   .cover-num { font-size: 52px; }
