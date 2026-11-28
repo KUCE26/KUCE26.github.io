@@ -34,7 +34,6 @@
 
   --bp: #3fb6c4;  --bp-ink: #04282d;
   --cm: #c9a15c;  --cm-ink: #2d1f06;
-  --rg: #a01334;  --rg-ink: #f6ece0;
   --ku: #12303a;  --ku-ink: #e9c983;
   --ku-edge: rgba(233, 201, 131, .3);
 
@@ -172,7 +171,6 @@ body {
 
 .book[data-book="bp"] .spine { background: var(--bp); color: var(--bp-ink); }
 .book[data-book="cm"] .spine { background: var(--cm); color: var(--cm-ink); }
-.book[data-book="rg"] .spine { background: var(--rg); color: var(--rg-ink); }
 .book[data-book="ku"] .spine { background: var(--ku); color: var(--ku-ink); }
 .book[data-book="ku"] .spine::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ku-edge); pointer-events: none; }
 
@@ -374,7 +372,6 @@ body {
 
 .open-book[data-book="bp"] .board, .open-book[data-book="bp"] .cover-front, .open-book[data-book="bp"] .cover-inside, .open-book[data-book="bp"] .label { background-color: var(--bp); color: var(--bp-ink); }
 .open-book[data-book="cm"] .board, .open-book[data-book="cm"] .cover-front, .open-book[data-book="cm"] .cover-inside, .open-book[data-book="cm"] .label { background-color: var(--cm); color: var(--cm-ink); }
-.open-book[data-book="rg"] .board, .open-book[data-book="rg"] .cover-front, .open-book[data-book="rg"] .cover-inside, .open-book[data-book="rg"] .label { background-color: var(--rg); color: var(--rg-ink); }
 .open-book[data-book="ku"] .board, .open-book[data-book="ku"] .cover-front, .open-book[data-book="ku"] .cover-inside, .open-book[data-book="ku"] .label { background-color: var(--ku); color: var(--ku-ink); }
 
 .cover-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
