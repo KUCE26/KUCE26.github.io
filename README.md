@@ -27,8 +27,10 @@
 - 책 하나는 `index.html`의 `.book` 버튼과 펼친 책 `<dialog>` 한 쌍이에요. 버튼의 `aria-controls`가 dialog의 `id`를 가리키고, 둘 다 같은 `data-book` 값을 써요.
 - 펼친 책은 `.board`(뒤표지), `.page-right`(오른쪽 면: 목차), `.cover`(앞표지)로 되어 있어요. `.cover` 안의 `.cover-front`가 덮였을 때 보이는 앞표지이고, `.cover-inside`의 `.page-left`가 펼쳤을 때 왼쪽 면(속표지)이에요.
 - 펼치기·덮기는 dialog의 `data-phase`(enter → closed → open) 단계로 움직여요. 단계별 시간은 `assets/shelf.js`의 `T`와 `assets/shelf.css`의 transition을 함께 맞춰요.
+- 다 펼친 뒤에는 `is-settled`를 붙여 같은 모양의 평면으로 바꿔요(글자가 또렷해지고 누르는 위치가 정확해져요). 이 전환과 되돌리기는 반드시 `no-anim`으로 transition을 끈 채로 해요. 켜 두면 표지가 한 번 뒤집혀서 왼쪽 면이 잠깐 사라져요.
+- `.gutter`는 가운데 접힌 자국 그늘이에요.
 - 책 크기는 버튼의 `style`에 있는 `--w`(폭), `--h`(높이), `--fs`(책등 제목 크기)로 정해요.
-- 새 책의 색은 `assets/shelf.css`의 `:root`에 `--<id>`, `--<id>-ink` 두 줄을 더하고, 같은 파일의 책 색 규칙에 한 줄을 추가해요.
+- 새 책의 색은 `assets/shelf.css`의 `:root`에 `--<id>`, `--<id>-ink` 두 줄을 더하고, 같은 파일의 색 규칙 두 곳에 한 줄씩 추가해요: 책등(`.book[data-book="<id>"] .spine`)과 펼친 책(`.open-book[data-book="<id>"] …`).
 
 ## 원칙
 
