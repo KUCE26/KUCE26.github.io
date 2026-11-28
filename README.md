@@ -32,6 +32,7 @@
 ## 원칙
 
 - 빌드 없는 정적 사이트예요(`.nojekyll`). `main`에 병합하면 GitHub Pages에 바로 반영돼요.
+- **`assets/shelf.css`나 `assets/shelf.js`를 바꾸면 `index.html`에서 두 파일 주소 끝의 `?v=` 숫자를 하나 올려요.** GitHub Pages는 파일을 10분 동안 캐시해서, 숫자를 그대로 두면 최근에 방문한 브라우저가 새 HTML에 옛 CSS·JS를 섞어 써서 화면이 깨져요.
 - 외부에서 불러오는 것은 글꼴 두 가지뿐이에요: Pretendard(jsDelivr), Noto Serif KR(Google Fonts).
 - 기록이나 추적 코드가 없어요. localStorage도 쓰지 않아요. 같은 주소(kuce26.github.io)를 쓰는 다른 사이트의 풀이 기록과 섞이지 않게 하려는 거예요.
 - 디자인은 Interactive Developer(김종민)의 Form Follows Function 소개 영상에서 배운 원리(같은 틀에 다른 색, 원근으로 만드는 부피감, 작은 반동)를 바탕으로 새로 만들었어요.
