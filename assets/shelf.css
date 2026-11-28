@@ -38,7 +38,12 @@
   --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, serif;
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --pull: cubic-bezier(.34, 1.56, .64, 1);
-  --s: 1; /* 책 크기 배율: 화면이 좁으면 줄어든다 */
+  --ku-edge: rgba(233, 201, 131, .3);
+
+  /* 책 크기 배율: 화면 폭(--sw)과 높이(--sh) 중 작은 쪽을 쓴다 */
+  --sw: 1;
+  --sh: 1;
+  --s: min(var(--sw), var(--sh));
 }
 
 * { box-sizing: border-box; }
@@ -120,9 +125,10 @@ body {
   background: var(--clear);
   font: inherit;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: var(--clear);
 }
-.book:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+.book:focus-visible { outline: none; }
+.book:focus-visible .spine { outline: 2px solid var(--focus); outline-offset: 6px; }
 /* 올라간 책 위쪽도 누름 영역에 넣는다 */
 .book[data-near="0"]::after {
   content: "";
@@ -159,6 +165,7 @@ body {
 .book[data-book="cm"] .spine, .open-book[data-book="cm"] .cover { background: var(--cm); color: var(--cm-ink); }
 .book[data-book="rg"] .spine, .open-book[data-book="rg"] .cover { background: var(--rg); color: var(--rg-ink); }
 .book[data-book="ku"] .spine, .open-book[data-book="ku"] .cover { background: var(--ku); color: var(--ku-ink); }
+.book[data-book="ku"] .spine::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ku-edge); pointer-events: none; }
 
 .spine-num {
   position: absolute;
@@ -263,7 +270,7 @@ body {
   margin: 0;
   font-family: var(--serif);
   font-weight: 900;
-  font-size: 44px;
+  font-size: clamp(34px, 4vw, 44px);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -333,12 +340,12 @@ body {
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 760px) {
-  :root { --s: .74; }
+  :root { --sw: .74; }
   .mark { top: 20px; font-size: 19px; }
   .room { padding-top: 64px; }
 }
 @media (max-width: 520px) {
-  :root { --s: .56; }
+  :root { --sw: .56; }
   .cover { min-height: 240px; padding: 26px 24px 22px; }
   .cover-title { font-size: 34px; }
   .cover-num { font-size: 52px; }
@@ -346,8 +353,29 @@ body {
   .toc-no { min-width: 56px; font-size: 18px; }
 }
 @media (max-width: 380px) {
-  :root { --s: .48; }
+  :root { --sw: .48; }
 }
+
+/* ---------- 낮은 화면 (노트북, 가로로 든 휴대폰) ---------- */
+@media (max-height: 860px) { :root { --sh: .95; } }
+@media (max-height: 780px) { :root { --sh: .85; } }
+@media (max-height: 700px) { :root { --sh: .7; } }
+@media (max-height: 620px) { :root { --sh: .6; } }
+@media (max-height: 560px) { :root { --sh: .52; } }
+@media (max-height: 500px) {
+  :root { --sh: .44; }
+  .mark { top: 14px; font-size: 17px; }
+  .room { padding-top: 48px; padding-bottom: 14px; }
+  .caption { margin-top: 18px; }
+}
+@media (max-height: 460px) {
+  /* 책이 아주 작아지면 번호·분류를 숨기고 제목에 자리를 준다 */
+  .spine { padding: calc(20px * var(--s)) 0; }
+  .spine-kind, .spine-num { display: none; }
+  .spine-title { font-size: max(11px, calc(var(--fs) * var(--s) * 1px)); }
+}
+@media (max-height: 440px) { :root { --sh: .36; } }
+@media (max-height: 400px) { :root { --sh: .3; } }
 
 @media (prefers-reduced-motion: reduce) {
   .stage, .spine, .toc a { transition: none; }
