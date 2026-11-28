@@ -1,7 +1,7 @@
 # KUCE26 서가
 
 고려대학교 차세대통신학과 수업과 프로젝트에서 만든 사이트를 한 책장에 모은 첫 화면이에요.
-책에 커서를 올리면 꺼내지고, 누르면 펼쳐져서 목차에서 바로 원하는 페이지로 이동해요.
+책에 커서를 올리면 책장에서 들리고, 누르면 꺼내져 표지가 열리면서 펼쳐져요. 목차에서 바로 원하는 페이지로 이동하고, 덮으면 다시 책장에 꽂혀요.
 
 주소: https://kuce26.github.io/
 
@@ -18,12 +18,14 @@
 |---|---|
 | `index.html` | 책장과 펼친 책(`<dialog>`)의 마크업, 목차 링크 |
 | `assets/shelf.css` | 디자인. 색은 맨 위 `:root` 토큰으로만 써요 |
-| `assets/shelf.js` | 책 꺼내기, 책장 기울이기, 책 펼치기 |
+| `assets/shelf.js` | 책 꺼내기, 책장 기울이기, 책 펼치기·덮기 |
 | `assets/img/` | 파비콘 (Basic-Programming과 같은 파일) |
 
 ## 책 추가·수정
 
 - 책 하나는 `index.html`의 `.book` 버튼과 펼친 책 `<dialog>` 한 쌍이에요. 버튼의 `aria-controls`가 dialog의 `id`를 가리키고, 둘 다 같은 `data-book` 값을 써요.
+- 펼친 책은 `.board`(뒤표지), `.page-right`(오른쪽 면: 목차), `.cover`(앞표지)로 되어 있어요. `.cover` 안의 `.cover-front`가 덮였을 때 보이는 앞표지이고, `.cover-inside`의 `.page-left`가 펼쳤을 때 왼쪽 면(속표지)이에요.
+- 펼치기·덮기는 dialog의 `data-phase`(enter → closed → open) 단계로 움직여요. 단계별 시간은 `assets/shelf.js`의 `T`와 `assets/shelf.css`의 transition을 함께 맞춰요.
 - 책 크기는 버튼의 `style`에 있는 `--w`(폭), `--h`(높이), `--fs`(책등 제목 크기)로 정해요.
 - 새 책의 색은 `assets/shelf.css`의 `:root`에 `--<id>`, `--<id>-ink` 두 줄을 더하고, 같은 파일의 책 색 규칙에 한 줄을 추가해요.
 
