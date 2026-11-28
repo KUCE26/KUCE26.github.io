@@ -1,16 +1,17 @@
 # KUCE26 서가
 
-고려대학교 차세대통신학과 수업과 프로젝트에서 만든 사이트를 한 책장에 모은 첫 화면이에요.
+고려대학교 차세대통신학과 수업을 공부하며 만든 사이트를 한 책장에 모은 첫 화면이에요.
 책에 커서를 올리면 책장에서 들리고, 누르면 꺼내져 표지가 열리면서 펼쳐져요. 목차에서 바로 원하는 페이지로 이동하고, 덮으면 다시 책장에 꽂혀요.
 
 주소: https://kuce26.github.io/
+
+팀 프로젝트 사이트(Right Guard, https://kuce26.github.io/Right-Guard/)는 이 책장에 넣지 않고 따로 두어요.
 
 | 책 | 목차 |
 |---|---|
 | 01 기초프로그래밍 | Python · C · Coding Test 트랙 |
 | 02 기초통신수학 II | 개념 정리 · 문제 은행 · 모의고사 · 풀이 행동강령 |
-| 03 Right Guard | 프로젝트 소개 · 3D 메타버스 시연 · 효과 비교 · 부록(팀 문서) |
-| 04 고려대학교 차세대통신학과 | 공식 사이트 |
+| 03 고려대학교 차세대통신학과 | 공식 사이트 |
 
 ## 파일
 
@@ -26,8 +27,10 @@
 - 책 하나는 `index.html`의 `.book` 버튼과 펼친 책 `<dialog>` 한 쌍이에요. 버튼의 `aria-controls`가 dialog의 `id`를 가리키고, 둘 다 같은 `data-book` 값을 써요.
 - 펼친 책은 `.board`(뒤표지), `.page-right`(오른쪽 면: 목차), `.cover`(앞표지)로 되어 있어요. `.cover` 안의 `.cover-front`가 덮였을 때 보이는 앞표지이고, `.cover-inside`의 `.page-left`가 펼쳤을 때 왼쪽 면(속표지)이에요.
 - 펼치기·덮기는 dialog의 `data-phase`(enter → closed → open) 단계로 움직여요. 단계별 시간은 `assets/shelf.js`의 `T`와 `assets/shelf.css`의 transition을 함께 맞춰요.
+- 다 펼친 뒤에는 `is-settled`를 붙여 같은 모양의 평면으로 바꿔요(글자가 또렷해지고 누르는 위치가 정확해져요). 이 전환과 되돌리기는 반드시 `no-anim`으로 transition을 끈 채로 해요. 켜 두면 표지가 한 번 뒤집혀서 왼쪽 면이 잠깐 사라져요.
+- `.gutter`는 가운데 접힌 자국 그늘이에요.
 - 책 크기는 버튼의 `style`에 있는 `--w`(폭), `--h`(높이), `--fs`(책등 제목 크기)로 정해요.
-- 새 책의 색은 `assets/shelf.css`의 `:root`에 `--<id>`, `--<id>-ink` 두 줄을 더하고, 같은 파일의 책 색 규칙에 한 줄을 추가해요.
+- 새 책의 색은 `assets/shelf.css`의 `:root`에 `--<id>`, `--<id>-ink` 두 줄을 더하고, 같은 파일의 색 규칙 두 곳에 한 줄씩 추가해요: 책등(`.book[data-book="<id>"] .spine`)과 펼친 책(`.open-book[data-book="<id>"] …`).
 
 ## 원칙
 

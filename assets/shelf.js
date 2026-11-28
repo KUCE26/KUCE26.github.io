@@ -15,6 +15,12 @@
   /* 펼치고 덮는 단계별 시간(ms). shelf.css의 transition과 맞춘다 */
   var T = reduce ? { enter: 0, open: 0, close: 0, leave: 0 } : { enter: 450, open: 820, close: 820, leave: 420 };
   var busy = false;
+  /* 펼치기·덮기 차례 번호. 움직이는 도중에 dialog가 닫히면(Esc를 빠르게 두 번 등)
+     남은 단계를 버리고 곧바로 다른 책을 펼칠 수 있게 한다 */
+  var run = 0;
+  var STALE = {};
+  function alive(my) { if (my !== run) throw STALE; }
+  function ignoreStale(e) { if (e !== STALE) throw e; }
 
   function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
   function reflow(el) { return el.offsetWidth; }
@@ -46,6 +52,7 @@
     var dialog = document.getElementById(book.getAttribute('aria-controls'));
     if (!dialog || busy || dialog.open) return;
     busy = true;
+    var my = ++run;
     lift(null);
     book.classList.add('is-out');
     dialog.classList.remove('is-settled');
@@ -55,9 +62,11 @@
     reflow(dialog);
     dialog.setAttribute('data-phase', 'closed');
     wait(T.enter).then(function () {
+      alive(my);
       dialog.setAttribute('data-phase', 'open');
       return wait(T.open);
     }).then(function () {
+      alive(my);
       /* 같은 모양의 평면으로 바꿀 때 transition이 돌면 표지가 한 번 뒤집히며
          왼쪽 면이 잠깐 사라진다. 움직임 없이 한 번에 바꾼다 */
       dialog.classList.add('no-anim');
@@ -65,13 +74,14 @@
       reflow(dialog);
       dialog.classList.remove('no-anim');
       busy = false;
-    });
+    }).catch(ignoreStale);
   }
 
   /* 덮기: 표지가 닫힘 → 책이 멀어짐 → 책장에 다시 꽂힘 */
   function closeBook(dialog) {
     if (busy || !dialog.open) return;
     busy = true;
+    var my = ++run;
     var book = bookFor(dialog);
     /* 평면으로 바꿔 둔 것을 같은 모양의 3D로 되돌린다(움직임 없이) */
     dialog.classList.add('no-anim');
@@ -81,20 +91,24 @@
     reflow(dialog);
     dialog.setAttribute('data-phase', 'closed');
     wait(T.close).then(function () {
+      alive(my);
       dialog.setAttribute('data-phase', 'enter');
       if (book) book.classList.remove('is-out');
       return wait(T.leave);
     }).then(function () {
+      alive(my);
       busy = false;
       if (typeof dialog.close === 'function') dialog.close();
       else { dialog.removeAttribute('open'); finish(dialog); }
-    });
+    }).catch(ignoreStale);
   }
 
   function finish(dialog) {
+    run++;
+    busy = false;
     var book = bookFor(dialog);
     if (book) book.classList.remove('is-out');
-    dialog.classList.remove('is-settled');
+    dialog.classList.remove('is-settled', 'no-anim');
     dialog.removeAttribute('data-phase');
     lift(null);
   }
