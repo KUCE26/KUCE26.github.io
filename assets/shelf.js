@@ -58,7 +58,12 @@
       dialog.setAttribute('data-phase', 'open');
       return wait(T.open);
     }).then(function () {
+      /* 같은 모양의 평면으로 바꿀 때 transition이 돌면 표지가 한 번 뒤집히며
+         왼쪽 면이 잠깐 사라진다. 움직임 없이 한 번에 바꾼다 */
+      dialog.classList.add('no-anim');
       dialog.classList.add('is-settled');
+      reflow(dialog);
+      dialog.classList.remove('no-anim');
       busy = false;
     });
   }
