@@ -375,7 +375,7 @@ body {
   position: absolute;
   inset: 16px 16px 16px 24px;
   border: 1px solid currentColor;
-  border-radius: 1px;
+  border-radius: var(--r);
   opacity: .32;
   pointer-events: none;
 }
