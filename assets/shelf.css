@@ -1,41 +1,46 @@
-/* KUCE26 서가 — 첫 화면
-   색은 아래 :root 토큰으로만 쓴다. 책 색은 --<id>, --<id>-ink 한 쌍. */
+/* KUCE26 서가 — 첫 화면 (책 양식 정본 book.css v2.0.0 「모던 클래식」과 같은 토큰 값)
+   색은 아래 :root 토큰으로만 쓴다. 책 색은 --<id>, --<id>-ink 한 쌍.
+   무광 천 장정: 책등은 단색 + 가는 박(箔) 선, 종이는 흰 면과 가는 선, 강조색은 크림슨 하나, 모서리는 --r 하나. */
 :root {
-  --wall: #071014;
-  --ink: #efe6d2;
-  --sub: #b9b2a3;
-  --accent: #e9c983;
-  --focus: #e9c983;
-  --shade: rgba(3, 6, 8, .82);
+  --wall: #0f1214;
+  --wall-glow: rgba(72, 86, 98, .3);
+  --ink: #ece9e2;
+  --sub: #a5a39d;
+  --accent: #cdb27a;
+  --focus: #cdb27a;
+  --shade: rgba(6, 8, 9, .84);
 
-  --shelf: #3b2a1e;
-  --shelf-top: #5a4330;
-  --bookend: #2a1d14;
-  --bookend-edge: #4a3424;
-  --spine-light: rgba(255, 255, 255, .18);
-  --spine-dark: rgba(0, 0, 0, .24);
+  --shelf: #2b2622;
+  --shelf-top: #443c35;
+  --bookend: #1c1917;
+  --bookend-edge: #3a332d;
+  --spine-light: rgba(255, 255, 255, .06);
+  --spine-dark: rgba(0, 0, 0, .22);
   --clear: rgba(0, 0, 0, 0);
 
-  --paper: #f4eee1;
-  --paper-ink: #2b2226;
-  --paper-sub: #5f544b;
-  --paper-desc: #4a4038;
-  --paper-label: #6e625a;
-  --paper-dot: #b9ab95;
-  --paper-hover: rgba(160, 19, 52, .07);
-  --paper-mark: #a01334;
-  --paper-edge-a: #e6ddcc;
-  --paper-edge-b: #cbbfa9;
-  --gutter-dark: rgba(43, 34, 38, .32);
-  --gutter-mid: rgba(43, 34, 38, .12);
-  --page-curl: rgba(43, 34, 38, .07);
-  --board-shine: rgba(255, 255, 255, .1);
-  --board-edge: rgba(0, 0, 0, .28);
+  --paper: #f8f6f1;
+  --paper-ink: #1b1a19;
+  --paper-sub: #5b5853;
+  --paper-desc: #403d39;
+  --paper-label: #6a6660;
+  --paper-hover: rgba(27, 26, 25, .05);
+  --paper-mark: #8a1a2c;
+  --paper-rule: rgba(27, 26, 25, .13);
+  --paper-rule-strong: rgba(27, 26, 25, .36);
+  --paper-edge-a: #ebe8e1;
+  --paper-edge-b: #d5d1c8;
+  --gutter-dark: rgba(27, 26, 25, .2);
+  --gutter-mid: rgba(27, 26, 25, .07);
+  --board-shine: rgba(255, 255, 255, .05);
+  --board-edge: rgba(0, 0, 0, .3);
+  --r: 3px;
+  --board-y: 5px;
+  --board-x: 6px;
 
-  --bp: #3fb6c4;  --bp-ink: #04282d;
-  --cm: #c9a15c;  --cm-ink: #2d1f06;
-  --ku: #12303a;  --ku-ink: #e9c983;
-  --ku-edge: rgba(233, 201, 131, .3);
+  --bp: #1d3948;  --bp-ink: #e9e4d6;
+  --cm: #6b1525;  --cm-ink: #f0e3cf;
+  --ku: #24282d;  --ku-ink: #cdb27a;
+  --ku-edge: rgba(205, 178, 122, .3);
 
   --shadow-rest: 0 4px 8px rgba(0, 0, 0, .35);
   --shadow-lift: 0 30px 34px rgba(0, 0, 0, .45);
@@ -61,7 +66,7 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: var(--wall);
+  background: radial-gradient(85% 60% at 50% 0%, var(--wall-glow), var(--clear) 72%) fixed, var(--wall);
   color: var(--ink);
   font-family: var(--sans);
   word-break: keep-all;
@@ -129,7 +134,7 @@ body {
   height: calc(var(--h) * var(--s) * 1px);
   padding: 0;
   border: 0;
-  border-radius: 3px 3px 2px 2px;
+  border-radius: var(--r) var(--r) 2px 2px;
   background: var(--clear);
   font: inherit;
   cursor: pointer;
@@ -180,18 +185,21 @@ body {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: max(10px, calc(13px * var(--s)));
-  font-weight: 700;
+  font-family: var(--serif);
+  font-size: max(10px, calc(14px * var(--s)));
+  font-weight: 500;
   letter-spacing: .1em;
 }
+/* 박(箔) 선: 번호 아래·분류 위에 가는 두 줄 */
 .spine-num::after, .spine-kind::before {
   content: "";
   position: absolute;
   left: 12px;
   right: 12px;
-  height: 1px;
-  background: currentColor;
-  opacity: .4;
+  height: 4px;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: .45;
 }
 .spine-num::after { top: calc(28px * var(--s)); }
 .spine-title {
@@ -200,7 +208,7 @@ body {
   font-weight: 700;
   font-size: calc(var(--fs) * var(--s) * 1px);
   line-height: 1;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
 }
 .spine-kind {
   position: absolute;
@@ -292,7 +300,7 @@ body {
   left: var(--pw);
   width: var(--pw);
   height: 100%;
-  border-radius: 2px 6px 6px 2px;
+  border-radius: 2px var(--r) var(--r) 2px;
   box-shadow: var(--shadow-book);
   transform: translateZ(0);
 }
@@ -304,35 +312,33 @@ body {
 }
 .page-right {
   position: absolute;
-  top: 8px;
-  bottom: 8px;
+  top: var(--board-y);
+  bottom: var(--board-y);
   left: var(--pw);
-  width: calc(var(--pw) - 10px);
-  padding: 30px 30px 24px 36px;
-  border-radius: 0 4px 4px 0;
+  width: calc(var(--pw) - var(--board-x));
+  padding: 32px 34px 26px 42px;
+  border-radius: 0 var(--r) var(--r) 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
   overflow-y: auto;
   background:
-    linear-gradient(90deg, var(--gutter-dark), var(--gutter-mid) 10px, var(--clear) 44px),
-    linear-gradient(270deg, var(--page-curl), var(--clear) 26px),
+    linear-gradient(90deg, var(--gutter-dark), var(--gutter-mid) 10px, var(--clear) 40px),
     var(--paper);
-  box-shadow: 1px 1px 0 var(--paper-edge-a), 2px 2px 0 var(--paper-edge-b), 3px 3px 0 var(--paper-edge-a), 4px 4px 0 var(--paper-edge-b);
+  box-shadow: 1px 1px 0 var(--paper-edge-b), 2px 2px 0 var(--paper-edge-a), 0 1px 0 var(--paper-edge-b), 0 2px 0 var(--paper-edge-a);
   transform: translateZ(1px);
 }
 .page-left {
   height: 100%;
-  padding: 30px 36px 24px 30px;
-  border-radius: 4px 0 0 4px;
+  padding: 32px 42px 26px 34px;
+  border-radius: var(--r) 0 0 var(--r);
   display: flex;
   flex-direction: column;
   gap: 16px;
   background:
-    linear-gradient(270deg, var(--gutter-dark), var(--gutter-mid) 10px, var(--clear) 44px),
-    linear-gradient(90deg, var(--page-curl), var(--clear) 26px),
+    linear-gradient(270deg, var(--gutter-dark), var(--gutter-mid) 10px, var(--clear) 40px),
     var(--paper);
-  box-shadow: -1px 1px 0 var(--paper-edge-a), -2px 2px 0 var(--paper-edge-b), -3px 3px 0 var(--paper-edge-a), -4px 4px 0 var(--paper-edge-b);
+  box-shadow: -1px 1px 0 var(--paper-edge-b), -2px 2px 0 var(--paper-edge-a), 0 1px 0 var(--paper-edge-b), 0 2px 0 var(--paper-edge-a);
 }
 
 /* 앞표지: 책등 쪽(왼쪽 모서리)을 축으로 열린다 */
@@ -355,33 +361,43 @@ body {
   backface-visibility: hidden;
 }
 .cover-front {
-  padding: 34px 34px 30px 40px;
-  border-radius: 2px 6px 6px 2px;
+  padding: 40px 40px 36px 48px;
+  border-radius: 2px var(--r) var(--r) 2px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
   background-image: linear-gradient(90deg, var(--board-edge), var(--board-shine) 6px, var(--clear) 18px);
 }
+/* 앞표지의 가는 박(箔) 테: 절제된 장식 하나 */
+.cover-front::after {
+  content: "";
+  position: absolute;
+  inset: 16px 16px 16px 24px;
+  border: 1px solid currentColor;
+  border-radius: var(--r);
+  opacity: .32;
+  pointer-events: none;
+}
 .cover-inside {
-  padding: 8px 0 8px 10px;
-  border-radius: 6px 2px 2px 6px;
+  padding: var(--board-y) 0 var(--board-y) var(--board-x);
+  border-radius: var(--r) 2px 2px var(--r);
   box-shadow: var(--shadow-book);
   transform: rotateY(180deg);
 }
 
-.open-book[data-book="bp"] .board, .open-book[data-book="bp"] .cover-front, .open-book[data-book="bp"] .cover-inside, .open-book[data-book="bp"] .label { background-color: var(--bp); color: var(--bp-ink); }
-.open-book[data-book="cm"] .board, .open-book[data-book="cm"] .cover-front, .open-book[data-book="cm"] .cover-inside, .open-book[data-book="cm"] .label { background-color: var(--cm); color: var(--cm-ink); }
-.open-book[data-book="ku"] .board, .open-book[data-book="ku"] .cover-front, .open-book[data-book="ku"] .cover-inside, .open-book[data-book="ku"] .label { background-color: var(--ku); color: var(--ku-ink); }
+.open-book[data-book="bp"] .board, .open-book[data-book="bp"] .cover-front, .open-book[data-book="bp"] .cover-inside { background-color: var(--bp); color: var(--bp-ink); }
+.open-book[data-book="cm"] .board, .open-book[data-book="cm"] .cover-front, .open-book[data-book="cm"] .cover-inside { background-color: var(--cm); color: var(--cm-ink); }
+.open-book[data-book="ku"] .board, .open-book[data-book="ku"] .cover-front, .open-book[data-book="ku"] .cover-inside { background-color: var(--ku); color: var(--ku-ink); }
 
-.cover-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.cover-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: .16em; }
 .cover-title {
   margin: 0;
   font-family: var(--serif);
   font-weight: 900;
-  font-size: clamp(30px, 3.6vw, 42px);
+  font-size: clamp(30px, 3.6vw, 44px);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 .cover-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .cover-num { font-family: var(--serif); font-weight: 500; font-size: 64px; line-height: .9; }
@@ -390,8 +406,8 @@ body {
 /* 책 가운데 접힌 자국 */
 .gutter {
   position: absolute;
-  top: 8px;
-  bottom: 8px;
+  top: var(--board-y);
+  bottom: var(--board-y);
   left: calc(var(--pw) - 18px);
   width: 36px;
   background: linear-gradient(90deg, var(--clear), var(--gutter-mid) 38%, var(--gutter-dark) 50%, var(--gutter-mid) 62%, var(--clear));
@@ -413,31 +429,36 @@ body {
 .open-book.no-anim *,
 .open-book.no-anim::backdrop { transition: none !important; }
 
-/* 왼쪽 면: 속표지 */
+/* 왼쪽 면: 속표지 — 큰 책 번호 + 가는 잉크 선 + 작은 분류 이름. 제목 덩어리는 라벨과 판권 사이 가운데 (book.css .bk-label · .bk-title 과 같은 양식) */
 .label {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  padding: 10px 14px;
-  border-radius: 3px;
-  font-size: 11px;
-  font-weight: 700;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--paper-ink);
+  color: var(--paper-sub);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
   letter-spacing: .14em;
 }
-.label-num { font-family: var(--serif); font-size: 22px; letter-spacing: 0; }
+.label-num { font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; color: var(--paper-ink); }
 .title {
-  margin: 8px 0 0;
+  margin: auto 0 0;
   font-family: var(--serif);
   font-weight: 900;
-  font-size: clamp(28px, 3.2vw, 38px);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-size: clamp(30px, min(3.8vw, 6.4vh), 44px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
-.title-desc { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--paper-desc); }
+.title::after { content: ""; display: block; width: 40px; height: 1px; margin-top: 20px; background: var(--paper-ink); }
+.title-desc { margin: 4px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--paper-desc); }
 .title-colophon {
   margin: auto 0 0;
   padding-top: 12px;
-  border-top: 1px solid var(--paper-dot);
+  border-top: 1px solid var(--paper-rule-strong);
   font-size: 11.5px;
   letter-spacing: .04em;
   color: var(--paper-label);
@@ -446,49 +467,54 @@ body {
 /* 오른쪽 면: 목차 */
 .page-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+  min-height: 48px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--paper-ink);
 }
-.page-head h3 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 26px; }
-.page-head span { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--paper-label); }
-.page-mobile-title { display: none; margin: 0; font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--paper-mark); }
+.page-head h3 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+.page-head span { font-size: 10.5px; font-weight: 600; line-height: 1.3; letter-spacing: .22em; color: var(--paper-label); }
+.page-mobile-title { display: none; margin: 0; font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--paper-ink); }
 
-.toc { list-style: none; margin: 0; padding: 0; }
-.toc li { border-bottom: 1px dotted var(--paper-dot); }
+/* 목차: 가는 실선으로 나눈 줄. 화살표 장식 없이 줄 전체가 링크, 번호는 명조 숫자 */
+.toc { list-style: none; margin: -6px 0 0; padding: 0; }
+.toc li { border-bottom: 1px solid var(--paper-rule); }
 .toc a {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 54px;
-  padding: 8px 4px;
+  min-height: 56px;
+  padding: 9px 4px;
   color: var(--paper-ink);
   text-decoration: none;
-  transition: background .2s ease, padding-left .25s ease;
+  transition: background .2s ease;
 }
-.toc a:hover { background: var(--paper-hover); padding-left: 14px; }
+.toc a:hover { background: var(--paper-hover); }
+.toc a:hover .toc-text b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .toc a:focus-visible { outline: 2px solid var(--paper-mark); outline-offset: 2px; }
-.toc-no { flex: none; min-width: 60px; white-space: nowrap; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--paper-mark); }
+.toc-no { flex: none; min-width: 52px; white-space: nowrap; font-family: var(--serif); font-weight: 500; font-size: 20px; font-variant-numeric: lining-nums tabular-nums; color: var(--paper-ink); }
 .toc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .toc-text b { font-size: 16px; font-weight: 700; }
 .toc-text small { font-size: 12.5px; color: var(--paper-sub); }
-.toc-go { flex: none; font-size: 16px; }
+.toc-go { display: none; }
 
 .close {
   margin-top: auto;
   align-self: flex-start;
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--paper-ink);
-  border-radius: 999px;
+  border: 1px solid var(--paper-rule-strong);
+  border-radius: var(--r);
   background: var(--clear);
   color: var(--paper-ink);
   font: inherit;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
+.close:hover { border-color: var(--paper-ink); background: var(--paper-hover); }
 .close:focus-visible { outline: 2px solid var(--paper-mark); outline-offset: 3px; }
 
 /* ---------- 좁은 화면 ---------- */
@@ -504,9 +530,9 @@ body {
   /* 왼쪽 여백: 접힌 자국 그늘에서 글자를 떼어 대비를 지킨다 */
   .page-right { padding: 24px 20px 20px 34px; }
   .page-mobile-title { display: block; }
-  .cover-front { padding: 26px 24px 22px 30px; }
+  .cover-front { padding: 34px 32px 30px 40px; }
   .cover-num { font-size: 52px; }
-  .toc-no { min-width: 54px; font-size: 17px; }
+  .toc-no { min-width: 46px; font-size: 17px; }
 }
 @media (max-width: 520px) {
   :root { --sw: .56; }
@@ -528,6 +554,9 @@ body {
   .caption { margin-top: 18px; }
   .page-left, .page-right { padding-top: 18px; padding-bottom: 16px; }
   .title { font-size: 24px; }
+  .title::after { margin-top: 10px; }
+  .label, .page-head { min-height: 0; padding-bottom: 8px; }
+  .label-num { font-size: 24px; }
 }
 @media (max-height: 460px) {
   /* 책이 아주 작아지면 번호·분류를 숨기고 제목에 자리를 준다 */
@@ -540,8 +569,10 @@ body {
   /* 가로로 든 휴대폰: 목차를 촘촘히 해서 닫기 버튼까지 스크롤 없이 보이게 */
   .page-left, .page-right { padding-top: 12px; padding-bottom: 12px; }
   .page-right { gap: 8px; }
-  .page-head { padding-bottom: 6px; }
+  .page-head, .label { padding-bottom: 6px; }
   .page-head h3 { font-size: 20px; }
+  .label-num { font-size: 20px; }
+  .cover-front::after { inset: 8px 8px 8px 14px; }
   .toc a { min-height: 0; padding: 5px 4px; }
   .toc-text b { font-size: 14.5px; line-height: 1.3; }
   .toc-text small { font-size: 11.5px; line-height: 1.3; }
