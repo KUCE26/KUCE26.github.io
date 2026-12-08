@@ -1,6 +1,6 @@
 /* KUCE26 서가 — 첫 화면 (책 양식 정본 book.css v2.0.0 「모던 클래식」과 같은 토큰 값)
    색은 아래 :root 토큰으로만 쓴다. 책 색은 --<id>, --<id>-ink 한 쌍.
-   무광 천 장정: 책등은 단색 + 가는 박(箔) 선, 종이는 흰 면과 가는 선, 강조색은 크림슨 하나, 모서리는 --r 하나. */
+   책등은 A 「고서 양장본」(가죽 · 금박 · 로마 숫자), 앞표지는 천 장정, 종이는 흰 면과 가는 선, 강조색은 크림슨 하나, 모서리는 --r 하나. */
 :root {
   --wall: #0f1214;
   --wall-glow: rgba(72, 86, 98, .3);
@@ -651,7 +651,12 @@ body {
   /* 책이 아주 작아지면 번호·분류를 숨기고 제목에 자리를 준다 */
   .spine { padding: calc(20px * var(--s)) 0; }
   .spine-kind, .spine-num { display: none; }
-  .spine-title { font-size: max(11px, calc(var(--fs) * var(--s) * 1px)); }
+  .spine-title {
+    padding: calc(8px * var(--s)) 0;            /* 제목 딱지 위아래 여백을 줄여 긴 제목도 한 줄에 (03 학과 책) */
+    font-size: max(11px, calc(var(--fs) * var(--s) * 1px));
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
 }
 @media (max-height: 440px) {
   :root { --sh: .36; }
