@@ -49,6 +49,7 @@
 
   --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, serif;
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --latin: var(--serif);                       /* 앞표지의 로마 숫자 · 영문 제목 글꼴 (새 글꼴을 들이면 여기만 바꾼다) */
   --pull: cubic-bezier(.34, 1.56, .64, 1);
   --hinge: cubic-bezier(.65, .05, .36, 1);
   --glide: cubic-bezier(.2, .8, .2, 1);
@@ -402,6 +403,63 @@ body {
 .cover-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .cover-num { font-family: var(--serif); font-weight: 500; font-size: 64px; line-height: .9; }
 .colophon { font-size: 11px; line-height: 1.6; text-align: right; }
+
+/* 앞표지 「천 장정」(01 · 02, .cover-front.cv): 공학수학 II 교재 표지와 같은 짜임.
+   금박 이중 테 → 영문 머리 → 도장 → 큰 명조 제목 → 금박 선 사이의 표지 글자 → 영문 제목 → 띠 → 지은이 · KUCE26.
+   크기는 모두 --u(앞표지 높이의 1%, 폭이 좁으면 폭 기준)의 배수라 책이 커지고 작아져도 같은 비율이다. */
+.open-book[data-book="bp"] { --cloth: var(--bp); --cloth-ink: var(--bp-ink); }
+.open-book[data-book="cm"] { --cloth: var(--cm); --cloth-ink: var(--cm-ink); }
+.cover-front.cv {
+  --u: min(calc(var(--ph) / 100), calc(var(--pw) / 72));
+  padding: calc(var(--u) * 9.5) calc(var(--u) * 6) calc(var(--u) * 8);
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+.cover-front.cv::before,
+.cover-front.cv::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  pointer-events: none;
+}
+.cover-front.cv::before { inset: calc(var(--u) * 2.7); opacity: .75; }
+.cover-front.cv::after { inset: calc(var(--u) * 3.3); opacity: .4; }
+.cv p { margin: 0; }
+.cv-label { font-size: max(9px, calc(var(--u) * 1.07)); font-weight: 600; letter-spacing: .42em; color: var(--accent); }
+.cv-seal { display: block; flex: none; width: calc(var(--u) * 17.8); height: calc(var(--u) * 17.8); color: var(--accent); }
+.cv-seal-text { font-family: var(--latin); font-style: italic; }
+.cv-head { display: flex; flex-direction: column; align-items: center; }
+.cv-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: min(calc(var(--u) * 7.4), calc(var(--pw) * .105));
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--cloth-ink);
+}
+.cv p.cv-mark { margin-top: calc(var(--u) * 1.2); display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-family: var(--latin); font-weight: 500; line-height: 1; color: var(--accent); }
+.cv-mark::before, .cv-mark::after { content: ""; flex: none; width: calc(var(--u) * 8); height: 1px; background: var(--accent); }
+.cv-mark-num { font-size: calc(var(--u) * 11.8); }
+.cv-mark-lang { font-size: calc(var(--u) * 5.2); font-style: italic; }
+.cv p.cv-en { margin-top: calc(var(--u) * 2.2); font-family: var(--latin); font-style: italic; font-size: max(11px, calc(var(--u) * 2.1)); line-height: 1.3; color: var(--cloth-ink); }
+.cv p.cv-badge {
+  margin-top: calc(var(--u) * 2.3);
+  padding: calc(var(--u) * .9) calc(var(--u) * 2.7) calc(var(--u) * 1) calc(var(--u) * 3.4);
+  background: var(--cloth-ink);
+  color: var(--cloth);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: max(10px, calc(var(--u) * 1.96));
+  line-height: 1.4;
+  letter-spacing: .36em;
+}
+.cv-foot { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.2); }
+.cv-author { font-family: var(--serif); font-weight: 700; font-size: max(10px, calc(var(--u) * 1.78)); line-height: 1.4; letter-spacing: .24em; color: var(--cloth-ink); }
+.cv-author::after { content: ""; display: block; width: calc(var(--u) * 2.5); height: 1px; margin: calc(var(--u) * 1.2) auto 0; background: var(--accent); }
+.cv-imprint { font-size: max(9px, calc(var(--u) * 1.16)); font-weight: 700; letter-spacing: .36em; color: var(--accent); }
 
 /* 책 가운데 접힌 자국 */
 .gutter {
