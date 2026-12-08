@@ -452,7 +452,7 @@ body {
   content: "";
   position: absolute;
   border: 1px solid var(--accent);
-  border-radius: 0;
+  border-radius: var(--r);
   pointer-events: none;
 }
 .cover-front.cv::before { inset: calc(var(--u) * 2.7); opacity: .75; }
