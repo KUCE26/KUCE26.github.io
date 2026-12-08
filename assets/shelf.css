@@ -14,8 +14,13 @@
   --shelf-top: #443c35;
   --bookend: #1c1917;
   --bookend-edge: #3a332d;
-  --spine-light: rgba(255, 255, 255, .06);
-  --spine-dark: rgba(0, 0, 0, .22);
+  --spine-light: rgba(255, 255, 255, .1);     /* 책등(가죽, A 고서 양장본): 둥근 등의 밝은 면 */
+  --spine-dark: rgba(0, 0, 0, .45);           /* 〃 양 가장자리 그늘 */
+  --leather-label: rgba(0, 0, 0, .3);         /* 책등 제목 딱지(어두운 가죽) */
+  --gilt-line: rgba(205, 178, 122, .75);      /* 금박 선 (--accent 와 같은 색) */
+  --gilt-faint: rgba(205, 178, 122, .4);
+  --band-hi: rgba(255, 255, 255, .16);        /* 돋은 띠의 위 빛 */
+  --band-lo: rgba(0, 0, 0, .42);              /* 〃 아래 그늘 */
   --clear: rgba(0, 0, 0, 0);
 
   --paper: #f8f6f1;
@@ -127,7 +132,9 @@ body {
 
 /* ---------- 책등 ----------
    .book은 제자리에 있는 누름 영역이고, 보이는 책 .spine만 움직인다.
-   (책이 커서에서 빠져나가며 떨리는 것을 막는다) */
+   (책이 커서에서 빠져나가며 떨리는 것을 막는다)
+   모양(2026-12-08, 사용자 결정): 책등만 A 「고서 양장본」 — 둥근 가죽 등, 돋은 띠 두 줄, 머리·꼬리 금박 두 줄,
+   어두운 가죽 제목 딱지(금박 테 두 겹), 금박 글자, 로마 숫자. 펼친 책의 종이는 B 「모던 클래식」 그대로. */
 .book {
   position: relative;
   flex: none;
@@ -171,40 +178,64 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--spine-light), var(--clear) 20%, var(--clear) 78%, var(--spine-dark));
+  background: linear-gradient(90deg, var(--spine-dark), var(--spine-light) 26%, var(--spine-light) 46%, var(--clear) 68%, var(--spine-dark));
+  pointer-events: none;
+}
+/* 머리·꼬리의 금박 두 줄 */
+.spine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--gilt-line), var(--gilt-line)) 50% calc(8px * var(--s)) / calc(100% - 14px) 1px no-repeat,
+    linear-gradient(var(--gilt-faint), var(--gilt-faint)) 50% calc(12px * var(--s)) / calc(100% - 14px) 1px no-repeat,
+    linear-gradient(var(--gilt-faint), var(--gilt-faint)) 50% calc(100% - 12px * var(--s)) / calc(100% - 14px) 1px no-repeat,
+    linear-gradient(var(--gilt-line), var(--gilt-line)) 50% calc(100% - 8px * var(--s)) / calc(100% - 14px) 1px no-repeat;
   pointer-events: none;
 }
 
-.book[data-book="bp"] .spine { background: var(--bp); color: var(--bp-ink); }
-.book[data-book="cm"] .spine { background: var(--cm); color: var(--cm-ink); }
+.book[data-book="bp"] .spine { background: var(--bp); color: var(--accent); }
+.book[data-book="cm"] .spine { background: var(--cm); color: var(--accent); }
 .book[data-book="ku"] .spine { background: var(--ku); color: var(--ku-ink); }
-.book[data-book="ku"] .spine::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--ku-edge); pointer-events: none; }
+.book[data-book="ku"] .spine::after { box-shadow: inset 0 0 0 1px var(--ku-edge); }
 
 .spine-num {
   position: absolute;
-  top: calc(16px * var(--s));
+  top: calc(20px * var(--s));
   left: 0;
   right: 0;
   text-align: center;
   font-family: var(--serif);
-  font-size: max(10px, calc(14px * var(--s)));
-  font-weight: 500;
-  letter-spacing: .1em;
+  font-size: max(10px, calc(15px * var(--s)));
+  font-weight: 700;
+  letter-spacing: .08em;
 }
-/* 박(箔) 선: 번호 아래·분류 위에 가는 두 줄 */
+/* 돋은 띠(가죽 밑 끈): 번호 아래 · 분류 위. 위는 빛, 아래는 그늘, 위아래 금박 선 */
 .spine-num::after, .spine-kind::before {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
-  height: 4px;
-  border-top: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  opacity: .45;
+  left: 5px;
+  right: 5px;
+  height: max(5px, calc(8px * var(--s)));
+  border-top: 1px solid var(--gilt-line);
+  border-bottom: 1px solid var(--gilt-line);
+  border-radius: 2px;
+  background: linear-gradient(var(--band-hi), var(--clear) 45%, var(--band-lo));
 }
-.spine-num::after { top: calc(28px * var(--s)); }
+.spine-num::after { top: calc(24px * var(--s)); }
 .spine-title {
   writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 18px * var(--s));
+  padding: calc(18px * var(--s)) 0;
+  border: 1px solid var(--gilt-line);
+  border-radius: 2px;
+  outline: 1px solid var(--gilt-faint);
+  outline-offset: calc(-5px * var(--s) - 1px);
+  background: var(--leather-label);
   font-family: var(--serif);
   font-weight: 700;
   font-size: calc(var(--fs) * var(--s) * 1px);
