@@ -33,7 +33,7 @@
   - `view`는 미리보기 종류(`VIEWS`의 이름: `fourier` `green` `contour` `code` `video` `calc` `bio` `biovideo` `quiz` `list` `pipe` `demo` `soon`)예요. 새 종류가 필요하면 `VIEWS`에 함수를 하나 더하고 `assets/site.css`에 스타일을 더해요.
   - `rows`는 세부 칸의 줄 `[이름, 값, 막대 %]`예요. 막대 %를 빼면 가는 선만 그려요.
   - `href`가 있으면 「사이트 열기 →」 단추가, 없으면 `badge`(없으면 `meta`) 글자가 보여요. 아직 공개하지 않은 자료는 `badge`에 「준비 중」을 적어 둬요.
-- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="timeline">`에 줄을 더해요(새 것이 위).
+- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="timeline" id="log-list">`에 줄을 더해요(새 것이 위, 날짜는 `<time datetime>`). 네 저장소(이 저장소 · Basic-Programming · Communications-Mathematics · Right-Guard)의 병합 기록과 교재 · 영상 완성일을 모은 전체 일정이에요. 줄이 `data-fold`(지금 6)보다 많으면 최근 것만 보이고 「전체 기록 보기」 단추로 펼쳐요.
 - **소개 쪽**은 각 HTML을 직접 고쳐요. 머리띠(`<header class="dash-top">`)는 다섯 쪽이 같은 마크업이고, 지금 보는 쪽의 메뉴 링크에만 `aria-current="page"`가 붙어요.
 - Right Guard 미리보기는 Right Guard 사이트의 메타버스 쪽을 끼워 넣은 거예요(주소에 `#` 없이 열면 자동 시연으로 시작해요). 무거운 3D 쪽이라 넓은 화면에서 Right Guard 카드를 눌렀을 때만 불러오고, 좁은 화면 · 「움직임 줄이기」 · 데이터 절약 모드에서는 정지 화면을 보여요.
 

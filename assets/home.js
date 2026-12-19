@@ -502,6 +502,48 @@
         (r.length > 2 ? '<div class="kv-bar"><i style="width: ' + r[2] + '%"></i></div>' : '<div class="kv-hair"></div>') + '</div>';
     }).join('');
     $('detail-foot').textContent = cur.foot || '';
+    refitLog();
+  }
+
+  /* ── 작업 기록 접기 ──
+     줄이 data-fold 개수보다 많으면 최근 것만 보이고, 단추로 전체를 펼쳐요.
+     넓은 화면에서는 판 크기를 그대로 두고 그 안에서 스크롤하고, 기둥이 쌓인 좁은 화면에서는 아래로 펼쳐요. */
+  var refitLog = function () {};
+  function setupLog() {
+    var box = $('log-box'), list = $('log-list'), btn = $('log-toggle');
+    if (!box || !list || !btn) return;
+    var keep = parseInt(list.getAttribute('data-fold'), 10) || 6;
+    var items = list.children;
+    if (items.length <= keep) return;
+    var open = false;
+    function show(all) { for (var i = keep; i < items.length; i++) items[i].hidden = !all; }
+    function room() { /* 접힌 상태에서 판 안에 목록이 쓸 수 있는 높이 */
+      show(false);
+      box.style.maxHeight = '';
+      var panel = box.parentElement, cs = getComputedStyle(panel);
+      return panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (parseFloat(cs.rowGap) || 0) - btn.offsetHeight;
+    }
+    function apply() {
+      var inside = open && !mqStack.matches;
+      var top = box.scrollTop;
+      var h = inside ? room() : 0;
+      show(open);
+      box.classList.toggle('scrolls', inside);
+      box.style.maxHeight = inside ? Math.max(h, 120) + 'px' : '';
+      if (inside) {
+        box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', '작업 기록 전체');
+        box.scrollTop = top;
+      } else {
+        box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label');
+      }
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '최근 ' + keep + '건만 보기' : '전체 기록 보기 (' + items.length + '건)';
+    }
+    btn.hidden = false;
+    apply();
+    btn.addEventListener('click', function () { open = !open; apply(); });
+    refitLog = function () { if (open) apply(); };
+    window.addEventListener('resize', refitLog);
   }
 
   function pick(act, id) {
@@ -548,6 +590,7 @@
     var redraw = function () { render(); };
     if (mqWide.addEventListener) { mqWide.addEventListener('change', redraw); mqCalm.addEventListener('change', redraw); }
     render();
+    setupLog();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
