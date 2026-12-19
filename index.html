@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
   <link rel="stylesheet" href="assets/dash.css?v=10">
   <link rel="stylesheet" href="assets/site.css?v=10">
+  <script src="assets/books.js?v=10" defer></script>
   <script src="assets/home.js?v=10" defer></script>
 </head>
 <body>
@@ -150,5 +151,34 @@
       </div>
     </div>
   </main>
+
+  <!-- 펼친 교재: 미리보기의 표지(.book-btn)를 누르면 books.js 가 내용을 채우고 표지를 열어요 -->
+  <dialog class="book-open" id="book-dialog" aria-labelledby="book-title">
+    <div class="bo-pos">
+      <div class="bo-book">
+        <div class="bo-board" aria-hidden="true"></div>
+        <section class="bo-page bo-right">
+          <div class="bo-head"><h3>차례</h3><span>CONTENTS</span></div>
+          <p class="bo-mobile" id="book-mobile"></p>
+          <ul class="bo-toc" id="book-toc" tabindex="0" aria-label="차례"></ul>
+          <div class="bo-foot"><span class="bo-status" id="book-status"></span><button class="bo-close" type="button">책 덮기</button></div>
+        </section>
+        <div class="bo-cover">
+          <div class="bo-front" aria-hidden="true"><img id="book-cover" width="368" height="520" alt=""></div>
+          <div class="bo-inside">
+            <div class="bo-page bo-left">
+              <span class="bo-kicker" id="book-kicker"></span>
+              <h2 class="bo-title" id="book-title"></h2>
+              <p class="bo-vol" id="book-vol"></p>
+              <p class="bo-desc" id="book-desc"></p>
+              <ul class="bo-facts" id="book-facts"></ul>
+              <p class="bo-colophon">박주언 지음 · KUCE26</p>
+            </div>
+          </div>
+        </div>
+        <div class="bo-gutter" aria-hidden="true"></div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

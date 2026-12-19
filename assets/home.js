@@ -83,7 +83,11 @@
           id: 'cm-book',
           label: '공학수학 II 교재',
           meta: 'PDF · 644쪽',
-          view: 'contour',
+          view: 'books',
+          books: ['em2-main', 'em2-answers'],
+          kicker: 'TEXTBOOK · 본책과 답지',
+          desc: '기말 범위를 절마다 개념 · 예제 → 그 절의 문제 순서로 엮은 본책과, 같은 순서로 풀이를 실은 답지입니다.',
+          facts: ['본책 401쪽', '정답과 풀이 243쪽'],
           feat: '공학수학 II 「개념+유형」 교재',
           tags: '절별 개념 • 예제 • 유형 문제 • 풀이',
           head: 'TEXTBOOK (교재 구성)',
@@ -119,12 +123,12 @@
           kicker: 'CONCEPTS · 개념편',
           desc: '9–15주차 과제 풀이에 필요한 개념과 유형을 장별로 정리한 개념서입니다.',
           facts: ['9–15주차', '장별 개념 · 유형', '보충 19쪽'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-concept'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-concept.jpg',
           badge: 'PDF · 42쪽 · 준비 중'
         },
         {
@@ -135,12 +139,12 @@
           kicker: 'PROBLEMS · 문제편',
           desc: '9–15주차 과제 105문항을 영어 원문 그대로 실은 문제집입니다.',
           facts: ['과제 105문항', '영어 원문', '한 쪽 두 문제'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-prob'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-problems.jpg',
           badge: 'PDF · 62쪽 · 준비 중'
         },
         {
@@ -151,12 +155,12 @@
           kicker: 'SOLUTIONS · 해설편',
           desc: '문항마다 영어 원문, 단어 · 풀이법 상자, 줄글 풀이, 정답 순으로 정리한 해설서입니다.',
           facts: ['단어 · 풀이법 상자', '줄글 풀이', '정답'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-sol'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-solutions.jpg',
           badge: 'PDF · 58쪽 · 준비 중'
         },
         {
@@ -167,12 +171,12 @@
           kicker: 'GLOSSARY · 용어집',
           desc: '과제 원문에 나온 영어 수학 용어를 정리한 용어집입니다.',
           facts: ['뜻 · 주의점', '나온 문항 번호', '헷갈리는 짝'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-gloss'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-glossary.jpg',
           badge: 'PDF · 8쪽 · 준비 중'
         }
       ]
@@ -187,7 +191,8 @@
           id: 'bio-books',
           label: '교재 8권',
           meta: 'PDF · 737쪽',
-          view: 'bio',
+          view: 'books',
+          books: ['bio-concept', 'bio-terms', 'bio-prob', 'bio-sol', 'bio-source', 'bio-summary', 'bio-past', 'bio-gloss'],
           feat: '생명과학의 세계 · 교재',
           tags: '개념 • 용어 • 문제 • 해설 • 기출',
           desc: '2026 학습자료 52강을 담은 개념편부터 용어편 · 문제편 · 해설편, 자료집판, 핵심정리본, 기출편, 용어집까지 8권입니다.',
@@ -378,19 +383,6 @@
         '<span class="formula">∮<sub>C</sub> P dx + Q dy<br>= ∬<sub>D</sub> (∂Q/∂x − ∂P/∂y) dA</span>' +
         '<span class="cap">범위 · 벡터 미적분부터 그린 정리까지</span></div></div>';
     },
-    contour: function () {
-      return '<div class="view split"><svg class="diagram" role="img" aria-label="실수축과 위쪽 반원으로 이루어진 적분 경로와 그 안의 극점 두 개" viewBox="0 0 240 150" fill="none" stroke-linecap="round">' +
-        '<path class="axis" d="M12 115H228M120 138V14" stroke-width="1"></path>' +
-        '<path class="gold" d="M40 115H200A80 80 0 0 0 40 115" stroke-width="2"></path>' +
-        '<path class="gold-fill" d="M112 115l-9-5v10zM126 35l9-5v10z"></path>' +
-        '<path class="pole" d="M90 76l8 8M98 76l-8 8M146 62l8 8M154 62l-8 8" stroke-width="1.8"></path>' +
-        '<path class="pole-out" d="M92 126l7 7M99 126l-7 7" stroke-width="1.6"></path>' +
-        '<text x="184" y="52" font-size="13">C</text><text x="194" y="56" font-size="9">R</text>' +
-        '<text class="plain" x="28" y="130" font-size="10">−R</text><text class="plain" x="196" y="130" font-size="10">R</text></svg>' +
-        '<div class="side-text"><span class="cap">19장 · 유수 정리로 실수 적분 계산</span>' +
-        '<span class="strong">반원 경로를 잡고, 경로 안쪽 극점의 유수를 더합니다.</span>' +
-        '<span class="cap">풀이 54곳에 경로 그림을 실었습니다.</span></div></div>';
-    },
     code: function () {
       return '<div class="view code"><div class="code-task"><span class="k">문제 (예시)</span><span class="q">두 정수를 입력받아 합을 출력합니다.</span>' +
         '<span class="io">입력&nbsp; 3 5<br>출력&nbsp; 8</span><span class="ok">제출 → 자동 채점</span></div>' +
@@ -405,15 +397,24 @@
       return lengths('영상 3편 · 길이', '합계 약 225분',
         [['개념편 설명', '95.7분', 957], ['자료집판 개념', '78분', 780], ['정리본 낭독', '51.4분', 514]], cur.desc || '');
     },
-    calc: function (cur) {
-      return '<div class="view book"><img src="' + IMG + esc(cur.cover) + '" width="368" height="520" alt="기초미적분학 I ' + esc(cur.label) + ' 표지">' +
-        '<div class="side-text"><span class="kicker">' + esc(cur.kicker) + '</span><span class="desc">' + esc(cur.desc) + '</span>' + pills(cur.facts || []) + '</div></div>';
-    },
-    bio: function (cur) {
-      var books = [['cover-bio-concept.jpg', '개념편', '86쪽'], ['cover-bio-problems.jpg', '문제편', '48쪽'], ['cover-bio-solutions.jpg', '해설편', '64쪽'], ['cover-bio-summary.jpg', '핵심정리본', '164쪽']];
-      return '<div class="view"><div class="shelf">' + books.map(function (b) {
-        return '<figure><img src="' + IMG + b[0] + '" width="368" height="520" alt="생명과학의 세계 ' + b[1] + ' 표지"><figcaption>' + b[1] + '<br><b>' + b[2] + '</b></figcaption></figure>';
-      }).join('') + '</div><span class="desc">' + esc(cur.desc) + '</span></div>';
+    /* 교재: 표지를 누르면 책이 펼쳐져요(펼치는 일은 books.js). 한두 권이면 표지 옆에 설명, 여러 권이면 책꽂이 한 줄 */
+    books: function (cur) {
+      var lib = window.KUCE_BOOKS;
+      var list = (cur.books || []).map(function (id) { var b = lib ? lib.get(id) : null; return b ? { id: id, b: b } : null; }).filter(Boolean);
+      if (!list.length) return VIEWS.soon();
+      var few = list.length <= 2;
+      var covers = list.map(function (x) {
+        return '<button class="book-btn" type="button" data-book="' + esc(x.id) + '" aria-haspopup="dialog" aria-label="' + esc(x.b.series + ' ' + x.b.vol) + ' 펼치기">' +
+          '<img src="' + IMG + esc(x.b.cover) + '" width="368" height="520" alt="">' +
+          (list.length > 1 ? '<span class="book-cap"><b>' + esc(x.b.vol) + '</b>' + x.b.pages + '쪽</span>' : '') + '</button>';
+      }).join('');
+      var hint = '<span class="cap book-hint">표지를 누르면 책이 펼쳐집니다.</span>';
+      if (few) {
+        return '<div class="view book"><div class="book-row">' + covers + '</div><div class="side-text">' +
+          (cur.kicker ? '<span class="kicker">' + esc(cur.kicker) + '</span>' : '') + '<span class="desc">' + esc(cur.desc || '') + '</span>' +
+          pills(cur.facts || []) + hint + '</div></div>';
+      }
+      return '<div class="view"><div class="shelf">' + covers + '</div><span class="desc">' + esc(cur.desc || '') + '</span>' + hint + '</div>';
     },
     quiz: function (cur) {
       return '<div class="view"><span class="cap">카드 5종</span>' + pills(cur.facts || []) +
