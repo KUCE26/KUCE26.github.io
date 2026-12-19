@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KUCE26 서가</title>
-  <meta name="description" content="고려대학교 차세대통신학과 수업을 공부하며 만든 사이트를 한 책장에 모았어요 — 기초프로그래밍, 기초통신수학 II.">
-  <meta name="theme-color" content="#0f1214">
+  <title>KUCE26 · Digital Workspace &amp; Study Bank</title>
+  <meta name="description" content="고려대학교 차세대통신학과에서 배운 내용을 문제 은행 · 교재 · 영상으로 정리하고, AI와 협업한 작업 과정을 기록하는 박주언의 개인 학습 기록입니다.">
+  <meta name="theme-color" content="#72081f">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kuce26.github.io/">
-  <meta property="og:title" content="KUCE26 서가">
-  <meta property="og:description" content="기초프로그래밍 · 기초통신수학 II — 책을 꺼내 목차에서 바로 이동해요.">
+  <meta property="og:title" content="KUCE26 · Digital Workspace &amp; Study Bank">
+  <meta property="og:description" content="공부 은행(기초프로그래밍 · 기초통신수학 II 외) · 프로젝트 및 작업 · 작업 기록">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -17,209 +17,111 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/shelf.css?v=8">
-  <script src="assets/shelf.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/dash.css?v=9">
+  <link rel="stylesheet" href="assets/site.css?v=9">
+  <script src="assets/home.js?v=9" defer></script>
 </head>
 <body>
-  <h1 class="mark">KUCE26 서가</h1>
-
-  <main class="room">
-    <div class="stage" id="stage">
-      <div class="rail">
-        <div class="row">
-          <span class="bookend" aria-hidden="true"></span>
-
-          <button class="book" type="button" data-book="bp" aria-haspopup="dialog" aria-controls="book-bp" style="--w: 112; --h: 500; --fs: 28">
-            <span class="spine">
-              <span class="spine-num">I</span>
-              <span class="spine-title">기초프로그래밍</span>
-              <span class="spine-kind"><span>실습</span></span>
-            </span>
-          </button>
-
-          <button class="book" type="button" data-book="cm" aria-haspopup="dialog" aria-controls="book-cm" style="--w: 128; --h: 540; --fs: 28">
-            <span class="spine">
-              <span class="spine-num">II</span>
-              <span class="spine-title">기초통신수학 II</span>
-              <span class="spine-kind"><span>문제 은행</span></span>
-            </span>
-          </button>
-
-          <button class="book" type="button" data-book="ku" aria-haspopup="dialog" aria-controls="book-ku" style="--w: 96; --h: 556; --fs: 23">
-            <span class="spine">
-              <span class="spine-num">III</span>
-              <span class="spine-title">고려대학교 차세대통신학과</span>
-              <span class="spine-kind"><span>소속</span></span>
-            </span>
-          </button>
-
-          <span class="bookend" aria-hidden="true"></span>
-        </div>
-        <div class="shelf" aria-hidden="true"></div>
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
       </div>
-    </div>
-    <p class="caption" id="caption">책에 커서를 올리면 꺼내지고, 누르면 목차가 펼쳐져요.</p>
-
-    <noscript>
-      <nav class="fallback" aria-label="사이트 목록">
-        <a href="/Basic-Programming/">01 기초프로그래밍</a>
-        <a href="/Communications-Mathematics/">02 기초통신수학 II</a>
-        <a href="http://ce.korea.ac.kr/main/main.html#HOME">03 고려대학교 차세대통신학과</a>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="workspace.html">작업공간 소개</a>
+        <a href="department.html">차세대통신학과 소개</a>
+        <a href="vision.html">차세대 통신의 비전</a>
+        <a href="about.html">내 소개</a>
       </nav>
-    </noscript>
+      <a class="top-btn" href="https://github.com/KUCE26" rel="noopener">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="3.5" r="1.8"></circle><circle cx="4" cy="12.5" r="1.8"></circle><circle cx="12" cy="5.5" r="1.8"></circle><path d="M4 5.3v5.4M12 7.3c0 2.6-3 2.4-6.4 3.4"></path></svg>
+        github.com / KUCE26
+      </a>
+    </div>
+  </header>
+
+  <main class="dash-main" id="home">
+    <h1 class="hero-title">KUCE26 <span class="slash">//</span> DIGITAL WORKSPACE &amp; STUDY BANK</h1>
+    <p class="hero-lead">차세대통신학과에서 배운 내용을 문제 은행 · 교재 · 영상으로 정리하고, AI와 협업한 작업 과정을 기록합니다.</p>
+    <div class="hero-rule" aria-hidden="true">
+      <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
+    </div>
+
+    <div class="cols">
+      <!-- 왼쪽: 이름 카드 · 작업 기록 -->
+      <div class="col col-l">
+        <section class="gold-card" aria-label="소개">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">박</span>
+            <div class="gc-head">
+              <span class="gc-title">박주언</span>
+              <span class="gc-sub">KUCE26 · Jueon Park</span>
+            </div>
+          </div>
+          <p>고려대학교 차세대통신학과 26학번<br>(삼성전자 채용연계 계약학과)</p>
+          <div class="pills"><span class="pill">Python</span><span class="pill">C</span><span class="pill">C++</span><span class="pill">sympy</span><span class="pill">GitHub Pages</span></div>
+        </section>
+        <h2 class="sec" id="log">WORK LOG (작업 기록)</h2>
+        <section class="panel log grow" aria-labelledby="log">
+          <i class="wire pr" aria-hidden="true"></i>
+          <i class="wire pr b" aria-hidden="true"></i>
+          <ol class="timeline">
+            <li><span class="d">12.18</span><span class="e">기초미적분학 I 교재 5권 완성</span></li>
+            <li><span class="d">12.17</span><span class="e">생명과학의 세계 교재 · 영상 완성</span></li>
+            <li><span class="d">12.14</span><span class="e">공학수학 II 강의 영상 10편</span></li>
+            <li><span class="d">12.08</span><span class="e">공학수학 II 교재 두 권 완성</span></li>
+            <li><span class="d">12.01</span><span class="e">기말 문제 은행 · 모의고사 공개</span></li>
+            <li><span class="d">11.28</span><span class="e">KUCE26 첫 화면 공개</span></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- 가운데: 미리보기 · 프로젝트 및 작업 -->
+      <div class="col col-c">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first" id="featured">FEATURED: <span id="feat-title" aria-live="polite"></span></h2>
+        <section class="panel grow" aria-labelledby="featured">
+          <i class="wire pl" aria-hidden="true"></i>
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="tabs" id="mat-tabs" role="group" aria-label="자료" hidden></div>
+          <div class="well" id="feat-view">
+            <noscript>
+              <p class="noscript">미리보기를 보려면 JavaScript를 켜 주세요. 사이트로 바로 가기: <a href="/Basic-Programming/">기초프로그래밍 실습</a> · <a href="/Communications-Mathematics/">기초통신수학 II 문제 은행</a> · <a href="/Right-Guard/">Right Guard</a></p>
+            </noscript>
+          </div>
+          <div class="panel-foot"><span id="feat-tags"></span><span id="feat-action"></span></div>
+        </section>
+        <div class="sec-row">
+          <h2 class="sec" id="work">PROJECTS &amp; WORK (프로젝트 및 작업)</h2>
+          <div class="tabs" id="proj-tabs" role="group" aria-label="프로젝트 분류"></div>
+        </div>
+        <div class="pcards" id="proj-cards"></div>
+      </div>
+
+      <!-- 오른쪽: 누른 카드의 목록 · 세부 -->
+      <div class="col col-r">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first tight" id="bank"><span id="list-head">STUDY BANK (공부 은행)</span></h2>
+        <div class="tabs note" id="sem-tabs" role="group" aria-label="학기"></div>
+        <p class="note" id="list-note" hidden></p>
+        <div class="rows" id="bank-rows"></div>
+        <h2 class="sec" id="detail-head"></h2>
+        <section class="side grow" aria-labelledby="detail-head">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <div class="kv-list" id="detail-rows"></div>
+          <p class="side-foot"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5.6l1.8 3.8 4.1.5-3 2.9.8 4.1-3.7-2-3.7 2 .8-4.1-3-2.9 4.1-.5z"></path></svg><span id="detail-foot"></span></p>
+        </section>
+      </div>
+    </div>
   </main>
-
-  <!-- 펼친 책: 버튼의 aria-controls가 가리키는 dialog. 표지(.cover)가 책등 쪽을 축으로 열리고 닫힌다 -->
-  <dialog class="open-book" id="book-bp" data-book="bp" aria-labelledby="book-bp-title">
-    <div class="book-pos">
-      <div class="book3d">
-        <div class="board" aria-hidden="true"></div>
-        <section class="page page-right">
-          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-          <p class="page-mobile-title">01 기초프로그래밍</p>
-          <ol class="toc">
-            <li><a href="/Basic-Programming/index.html?track=mid"><span class="toc-no">01</span><span class="toc-text"><b>Python</b><small>중간고사 모의테스트</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-            <li><a href="/Basic-Programming/index.html?track=final"><span class="toc-no">02</span><span class="toc-text"><b>C</b><small>기말고사 기본 · 응용 · 심화</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-            <li><a href="/Basic-Programming/index.html?track=ct"><span class="toc-no">03</span><span class="toc-text"><b>Coding Test</b><small>C++ 워밍업 · SWEA 로드맵</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          </ol>
-          <button class="close" type="button">책장에 다시 꽂기</button>
-        </section>
-        <div class="cover">
-          <div class="cover-front cv" aria-hidden="true">
-            <p class="cv-label">BASIC PROGRAMMING</p>
-            <svg class="cv-seal" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1" />
-              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width=".6" stroke-opacity=".55" />
-              <g stroke="currentColor" stroke-width="1" stroke-opacity=".8">
-                <line x1="155" y1="100" x2="165" y2="100" /><line x1="147.6" y1="72.5" x2="156.3" y2="67.5" />
-                <line x1="127.5" y1="52.4" x2="132.5" y2="43.7" /><line x1="100" y1="45" x2="100" y2="35" />
-                <line x1="72.5" y1="52.4" x2="67.5" y2="43.7" /><line x1="52.4" y1="72.5" x2="43.7" y2="67.5" />
-                <line x1="45" y1="100" x2="35" y2="100" /><line x1="52.4" y1="127.5" x2="43.7" y2="132.5" />
-                <line x1="72.5" y1="147.6" x2="67.5" y2="156.3" /><line x1="100" y1="155" x2="100" y2="165" />
-                <line x1="127.5" y1="147.6" x2="132.5" y2="156.3" /><line x1="147.6" y1="127.5" x2="156.3" y2="132.5" />
-              </g>
-              <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1" />
-              <polyline points="72,76 98,100 72,124" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" stroke-linecap="square" />
-              <rect x="106" y="119" width="30" height="5" fill="currentColor" />
-            </svg>
-            <div class="cv-head">
-              <p class="cv-title">기초프로그래밍</p>
-              <p class="cv-mark"><span class="cv-mark-lang">Python · C</span></p>
-              <p class="cv-en">Basic Programming</p>
-              <p class="cv-badge">실습</p>
-            </div>
-            <div class="cv-foot">
-              <p class="cv-author">박주언 지음</p>
-              <p class="cv-imprint">KUCE26</p>
-            </div>
-          </div>
-          <div class="cover-inside">
-            <div class="page page-left">
-              <div class="label"><span class="label-num">01</span><span class="label-kind">실습</span></div>
-              <h2 class="title" id="book-bp-title">기초<br>프로그래밍</h2>
-              <p class="title-desc">엘리스 실습과 같은 형식으로 문제를 읽고, 코드를 쓰고, 브라우저에서 바로 채점받아요.</p>
-              <p class="title-colophon">Python · C · C++ · 브라우저 실행 · 자동 채점</p>
-            </div>
-          </div>
-        </div>
-        <div class="gutter" aria-hidden="true"></div>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog class="open-book" id="book-cm" data-book="cm" aria-labelledby="book-cm-title">
-    <div class="book-pos">
-      <div class="book3d">
-        <div class="board" aria-hidden="true"></div>
-        <section class="page page-right">
-          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-          <p class="page-mobile-title">02 기초통신수학 II</p>
-          <ol class="toc">
-            <li><a href="/Communications-Mathematics/index.html"><span class="toc-no">01</span><span class="toc-text"><b>중간고사</b><small>벡터부터 그린 정리까지</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-            <li><a href="/Communications-Mathematics/index.html#final"><span class="toc-no">02</span><span class="toc-text"><b>기말고사</b><small>푸리에 해석 · 복소해석</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          </ol>
-          <button class="close" type="button">책장에 다시 꽂기</button>
-        </section>
-        <div class="cover">
-          <div class="cover-front cv" aria-hidden="true">
-            <p class="cv-label">COMMUNICATIONS MATHEMATICS</p>
-            <svg class="cv-seal" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1" />
-              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width=".6" stroke-opacity=".55" />
-              <line x1="26" y1="100" x2="174" y2="100" stroke="currentColor" stroke-width=".75" stroke-opacity=".5" />
-              <line x1="100" y1="26" x2="100" y2="174" stroke="currentColor" stroke-width=".75" stroke-opacity=".5" />
-              <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="1.3" />
-              <g stroke="currentColor" stroke-width="1" stroke-opacity=".8">
-                <line x1="155" y1="100" x2="165" y2="100" /><line x1="147.6" y1="72.5" x2="156.3" y2="67.5" />
-                <line x1="127.5" y1="52.4" x2="132.5" y2="43.7" /><line x1="100" y1="45" x2="100" y2="35" />
-                <line x1="72.5" y1="52.4" x2="67.5" y2="43.7" /><line x1="52.4" y1="72.5" x2="43.7" y2="67.5" />
-                <line x1="45" y1="100" x2="35" y2="100" /><line x1="52.4" y1="127.5" x2="43.7" y2="132.5" />
-                <line x1="72.5" y1="147.6" x2="67.5" y2="156.3" /><line x1="100" y1="155" x2="100" y2="165" />
-                <line x1="127.5" y1="147.6" x2="132.5" y2="156.3" /><line x1="147.6" y1="127.5" x2="156.3" y2="132.5" />
-              </g>
-              <line x1="100" y1="100" x2="145.96" y2="61.43" stroke="currentColor" stroke-width="1.3" />
-              <line x1="145.96" y1="61.43" x2="145.96" y2="100" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3" stroke-opacity=".7" />
-              <path d="M120 100 A20 20 0 0 0 115.32 87.14" fill="none" stroke="currentColor" stroke-width="1" />
-              <circle cx="145.96" cy="61.43" r="3.2" fill="currentColor" />
-              <circle cx="100" cy="100" r="2" fill="currentColor" />
-              <text class="cv-seal-text" x="125" y="94" font-size="12" fill="currentColor">θ</text>
-              <text class="cv-seal-text" x="151" y="52" font-size="16" fill="currentColor">e<tspan font-size="10" dy="-7">iθ</tspan></text>
-            </svg>
-            <div class="cv-head">
-              <p class="cv-title">기초통신수학</p>
-              <p class="cv-mark"><span class="cv-mark-num">II</span></p>
-              <p class="cv-en">Communications Mathematics II</p>
-              <p class="cv-badge">문제 은행</p>
-            </div>
-            <div class="cv-foot">
-              <p class="cv-author">박주언 지음</p>
-              <p class="cv-imprint">KUCE26</p>
-            </div>
-          </div>
-          <div class="cover-inside">
-            <div class="page page-left">
-              <div class="label"><span class="label-num">02</span><span class="label-kind">문제 은행</span></div>
-              <h2 class="title" id="book-cm-title">기초<br>통신수학 II</h2>
-              <p class="title-desc">개념을 정리하고, 단계별로 풀고, 모의고사로 점검해요. 풀이 기록은 이 브라우저에만 저장돼요.</p>
-              <p class="title-colophon">중간고사 · 기말고사 · 벡터부터 복소해석까지</p>
-            </div>
-          </div>
-        </div>
-        <div class="gutter" aria-hidden="true"></div>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog class="open-book" id="book-ku" data-book="ku" aria-labelledby="book-ku-title">
-    <div class="book-pos">
-      <div class="book3d">
-        <div class="board" aria-hidden="true"></div>
-        <section class="page page-right">
-          <div class="page-head"><h3>목차</h3><span>CONTENTS</span></div>
-          <p class="page-mobile-title">03 고려대학교 차세대통신학과</p>
-          <ol class="toc">
-            <li><a href="http://ce.korea.ac.kr/main/main.html#HOME"><span class="toc-no">01</span><span class="toc-text"><b>공식 사이트</b><small>ce.korea.ac.kr</small></span><span class="toc-go" aria-hidden="true">→</span></a></li>
-          </ol>
-          <button class="close" type="button">책장에 다시 꽂기</button>
-        </section>
-        <div class="cover">
-          <div class="cover-front" aria-hidden="true">
-            <div class="cover-top"><span>소속</span><span>KUCE26</span></div>
-            <p class="cover-title">고려대학교<br>차세대통신학과</p>
-            <div class="cover-foot"><span class="cover-num">03</span><span class="colophon">Korea University<br>Department of<br>Communications Engineering</span></div>
-          </div>
-          <div class="cover-inside">
-            <div class="page page-left">
-              <div class="label"><span class="label-num">03</span><span class="label-kind">소속</span></div>
-              <h2 class="title" id="book-ku-title">고려대학교<br>차세대통신학과</h2>
-              <p class="title-desc">이 서가의 사이트들은 고려대학교 차세대통신학과 수업을 공부하며 만들었어요.</p>
-              <p class="title-colophon">Korea University · Department of · Communications Engineering</p>
-            </div>
-          </div>
-        </div>
-        <div class="gutter" aria-hidden="true"></div>
-      </div>
-    </div>
-  </dialog>
 </body>
 </html>
