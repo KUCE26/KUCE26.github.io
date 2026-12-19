@@ -1,49 +1,46 @@
-# KUCE26 서가
+# KUCE26 · Digital Workspace & Study Bank
 
-고려대학교 차세대통신학과 수업을 공부하며 만든 사이트를 한 책장에 모은 첫 화면이에요.
-책에 커서를 올리면 책장에서 들리고, 누르면 꺼내져 표지가 열리면서 펼쳐져요. 목차에서 바로 원하는 페이지로 이동하고, 덮으면 다시 책장에 꽂혀요.
+고려대학교 차세대통신학과에서 배운 내용을 문제 은행 · 교재 · 영상으로 정리하고, AI와 협업한 작업 과정을 기록하는 개인 학습 기록의 첫 화면이에요.
 
 주소: https://kuce26.github.io/
 
-팀 프로젝트 사이트(Right Guard, https://kuce26.github.io/Right-Guard/)는 이 책장에 넣지 않고 따로 두어요.
+## 쪽
 
-| 책 | 목차 |
+| 파일 | 내용 |
 |---|---|
-| 01 기초프로그래밍 | Python · C · Coding Test 트랙 |
-| 02 기초통신수학 II | 중간고사 · 기말고사 (고르면 그 시험의 개념 정리 · 문제 은행 · 모의고사 · 풀이 행동강령 목차로 가요) |
-| 03 고려대학교 차세대통신학과 | 공식 사이트 |
+| `index.html` | 첫 화면(대시보드). 프로젝트 카드나 목차 줄을 누르면 가운데 미리보기(FEATURED)와 오른쪽 아래 세부 칸이 그 항목으로 바뀌어요 |
+| `workspace.html` | 작업공간 소개 |
+| `department.html` | 차세대통신학과 소개 |
+| `vision.html` | 차세대 통신의 비전 (IMT-2030 공개 자료 정리) |
+| `about.html` | 내 소개 |
+
+첫 화면에서 이어지는 사이트는 따로 있는 저장소예요: 기초프로그래밍 실습(`/Basic-Programming/`), 기초통신수학 II 문제 은행(`/Communications-Mathematics/`), 팀 프로젝트 Right Guard(`/Right-Guard/`).
 
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 책장과 펼친 책(`<dialog>`)의 마크업, 목차 링크 |
-| `assets/shelf.css` | 디자인. 색은 맨 위 `:root` 토큰으로만 써요 |
-| `assets/shelf.js` | 책 꺼내기, 책장 기울이기, 책 펼치기·덮기 |
-| `assets/img/` | 파비콘 (Basic-Programming과 같은 파일) |
+| `assets/dash.css` | 대시보드 공통 양식(정본 v3.0.0). 머리띠 · 큰 제목 · 세 기둥 · 판 · 목차 줄 · 세부 칸 같은 공통 부품이에요. 색은 맨 위 `:root` 토큰으로만 써요 |
+| `assets/site.css` | 이 사이트에만 쓰는 스타일(첫 화면 미리보기, 연락 칸). 이 사이트에만 쓰는 색도 맨 위 `:root` 토큰으로 둬요 |
+| `assets/home.js` | 첫 화면의 자료와 동작. 자료는 `COURSES`(공부 은행) · `PROJECTS`(프로젝트 및 작업)에 있어요 |
+| `assets/img/` | 파비콘, 교표, 교재 표지, 그래프, Right Guard 시연 화면 |
+| `assets/shelf.css` · `assets/shelf.js` | 예전 책장 첫 화면의 파일이에요. 지우지 않고 남겨 뒀고, 지금은 어느 쪽에서도 불러오지 않아요 |
 
-## 책 추가·수정
+## 내용 고치기
 
-- 책 하나는 `index.html`의 `.book` 버튼과 펼친 책 `<dialog>` 한 쌍이에요. 버튼의 `aria-controls`가 dialog의 `id`를 가리키고, 둘 다 같은 `data-book` 값을 써요.
-- 펼친 책은 `.board`(뒤표지), `.page-right`(오른쪽 면: 목차), `.cover`(앞표지)로 되어 있어요. `.cover` 안의 `.cover-front`가 덮였을 때 보이는 앞표지이고, `.cover-inside`의 `.page-left`가 펼쳤을 때 왼쪽 면(속표지)이에요.
-- 펼치기·덮기는 dialog의 `data-phase`(enter → closed → open) 단계로 움직여요. 단계별 시간은 `assets/shelf.js`의 `T`와 `assets/shelf.css`의 transition을 함께 맞춰요.
-- 다 펼친 뒤에는 `is-settled`를 붙여 같은 모양의 평면으로 바꿔요(글자가 또렷해지고 누르는 위치가 정확해져요). 이 전환과 되돌리기는 반드시 `no-anim`으로 transition을 끈 채로 해요. 켜 두면 표지가 한 번 뒤집혀서 왼쪽 면이 잠깐 사라져요.
-- `.gutter`는 가운데 접힌 자국 그늘이에요.
-- 책 크기는 버튼의 `style`에 있는 `--w`(폭), `--h`(높이), `--fs`(책등 제목 크기)로 정해요.
-- 새 책의 색은 `assets/shelf.css`의 `:root`에 `--<id>`, `--<id>-ink` 두 줄을 더하고, 같은 파일의 색 규칙 두 곳에 한 줄씩 추가해요: 책등(`.book[data-book="<id>"] .spine`)과 펼친 책(`.open-book[data-book="<id>"] …` — 뒤표지 판·앞표지·표지 안쪽).
-- 책 색 규칙: 무광 천 장정에 어울리는 **짙고 차분한 색**을 골라요. 지금은 01 짙은 페트롤 `#1d3948`, 02 크림슨 천 `#6b1525`, 03 짙은 회색 `#24282d`(글자는 금박색)예요. 글자색 `--<id>-ink`는 책 색 위에서 대비 4.5:1 이상인 밝은 색으로 해요. 책등은 A 「고서 양장본」 모양이에요(2026-12-08 사용자 결정 — 펼친 책의 종이는 B 그대로): 둥근 가죽 등 음영(`--spine-light` `--spine-dark`), 머리·꼬리 금박 두 줄, 번호 아래·분류 위 돋은 띠(`--band-hi` `--band-lo`, 금박 선 `--gilt-line`), 어두운 가죽 제목 딱지(`--leather-label`, 금박 테 두 겹), 금박 글자(`--accent`), 로마 숫자 I · II · III.
-
-## 디자인 (책 양식 v2.0.0 「모던 클래식」)
-
-- 책등은 가죽 · 금박의 고서 양장본(위 「책 색 규칙」), 표지는 광택 없는 천, 종이는 흰 면과 가는 선, 제목은 큰 명조예요. 강조색은 크림슨(`--paper-mark`) 하나이고 포커스 표시에만 써요. 버튼·종이 모서리 반경은 `--r`(3px) 하나예요.
-- 펼친 책의 속표지(큰 책 번호 + 가는 선 + 분류 이름, 가운데 제목)와 목차(가는 실선, 명조 번호, 줄 전체가 링크)는 Basic-Programming · Communications-Mathematics의 `assets/book.css`와 같은 양식이에요.
-- 01 · 02의 앞표지(`.cover-front.cv`, 책을 펼치고 덮을 때 보여요)는 공학수학 II 교재 표지와 같은 「천 장정」 짜임이에요: 금박 이중 테 → 영문 머리 → 도장 → 큰 명조 제목 → 금박 선 사이 표지 글자(II · Python · C) → 영문 제목 → 띠 → 지은이 · KUCE26. 도장은 SVG이고 금박색(`--accent`)을 `currentColor`로 받아요. 크기는 `--u`(앞표지 높이의 1%, 폭이 좁으면 폭 기준)의 배수예요(작은 글자는 9~11px 아래로 내려가지 않고, 선은 1px). 로마 숫자 · 영문 제목 글꼴은 `--latin` 토큰 하나로 바꿔요(지금은 명조). 03 학과 책은 예전 앞표지 그대로예요.
-- `assets/shelf.css`의 `:root` 토큰 가운데 book.css와 이름이 같은 것(`--wall` `--paper*` `--bp` `--cm` `--r` `--board-y` …)은 **값도 같아야** 해요. 정본 버전이 오르면 함께 맞춰요.
+- **과목 · 자료 · 프로젝트를 더하거나 고칠 때**는 `assets/home.js`의 `COURSES` · `PROJECTS`만 고쳐요.
+  - 과목 하나는 `{ id, sem(학기), title, sub, mats: [...] }`, 자료 하나는 `{ id, label, view, feat, tags, head, rows, foot, ... }`예요.
+  - `view`는 미리보기 종류(`VIEWS`의 이름: `fourier` `green` `contour` `code` `video` `calc` `bio` `biovideo` `quiz` `list` `pipe` `demo` `soon`)예요. 새 종류가 필요하면 `VIEWS`에 함수를 하나 더하고 `assets/site.css`에 스타일을 더해요.
+  - `rows`는 세부 칸의 줄 `[이름, 값, 막대 %]`예요. 막대 %를 빼면 가는 선만 그려요.
+  - `href`가 있으면 「사이트 열기 →」 단추가, 없으면 `badge`(없으면 `meta`) 글자가 보여요. 아직 공개하지 않은 자료는 `badge`에 「준비 중」을 적어 둬요.
+- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="timeline">`에 줄을 더해요(새 것이 위).
+- **소개 쪽**은 각 HTML을 직접 고쳐요. 머리띠(`<header class="dash-top">`)는 다섯 쪽이 같은 마크업이고, 지금 보는 쪽의 메뉴 링크에만 `aria-current="page"`가 붙어요.
+- Right Guard 미리보기는 Right Guard 사이트의 메타버스 쪽을 끼워 넣은 거예요(주소에 `#` 없이 열면 자동 시연으로 시작해요). 무거운 3D 쪽이라 넓은 화면에서 Right Guard 카드를 눌렀을 때만 불러오고, 좁은 화면 · 「움직임 줄이기」 · 데이터 절약 모드에서는 정지 화면을 보여요.
 
 ## 원칙
 
 - 빌드 없는 정적 사이트예요(`.nojekyll`). `main`에 병합하면 GitHub Pages에 바로 반영돼요.
-- **`assets/shelf.css`나 `assets/shelf.js`를 바꾸면 `index.html`에서 두 파일 주소 끝의 `?v=` 숫자를 하나 올려요.** GitHub Pages는 파일을 10분 동안 캐시해서, 숫자를 그대로 두면 최근에 방문한 브라우저가 새 HTML에 옛 CSS·JS를 섞어 써서 화면이 깨져요.
+- **`assets/`의 CSS · JS를 바꾸면 그 파일을 불러오는 모든 HTML에서 주소 끝의 `?v=` 숫자를 하나 올려요.** GitHub Pages는 파일을 10분 동안 캐시해서, 숫자를 그대로 두면 최근에 방문한 브라우저가 새 HTML에 옛 CSS · JS를 섞어 써서 화면이 깨져요.
 - 외부에서 불러오는 것은 글꼴 두 가지뿐이에요: Pretendard(jsDelivr), Noto Serif KR(Google Fonts).
 - 기록이나 추적 코드가 없어요. localStorage도 쓰지 않아요. 같은 주소(kuce26.github.io)를 쓰는 다른 사이트의 풀이 기록과 섞이지 않게 하려는 거예요.
-- 디자인은 Interactive Developer(김종민)의 Form Follows Function 소개 영상에서 배운 원리(같은 틀에 다른 색, 원근으로 만드는 부피감, 작은 반동)를 바탕으로 새로 만들었어요.
+- `assets/dash.css`는 공통 양식의 정본 사본이에요. 다른 저장소의 주소로 불러오지 않고, 정본 버전이 오르면 사본을 함께 맞춰요.
