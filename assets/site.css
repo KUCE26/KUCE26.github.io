@@ -25,6 +25,9 @@
 .noscript { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
 .noscript a { text-decoration: underline; }
 
+/* 세부 칸 안의 링크는 글자와 구분되게 밑줄을 그어요 */
+.kv a.v { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+
 /* ── 가운데 미리보기(FEATURED) ── */
 .view { display: flex; flex-direction: column; gap: 10px; }
 .view.split { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 24px; }

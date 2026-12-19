@@ -335,6 +335,7 @@
   var mqWide = window.matchMedia('(min-width: 900px)');
   var mqCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mqStack = window.matchMedia('(max-width: 820px)');
+  var mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var shownView = '';
 
   function $(id) { return document.getElementById(id); }
@@ -364,7 +365,14 @@
   }
   function liveDemo() {
     var saver = navigator.connection && navigator.connection.saveData;
-    return mqWide.matches && !mqCalm.matches && !saver;
+    return mqWide.matches && mqFine.matches && !mqCalm.matches && !saver;
+  }
+  /* 목차가 있는 오른쪽 기둥이 미리보기(가운데 기둥) 아래로 내려가 있는지. 화면 폭이 아니라 실제 놓인 자리로 판단해요 */
+  function listBelowFeatured() {
+    var c = document.querySelector('.col-c');
+    var r = document.querySelector('.col-r');
+    if (!c || !r) return mqStack.matches;
+    return r.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1;
   }
 
   /* ── 미리보기 종류 ── */
@@ -547,7 +555,7 @@
     window.addEventListener('resize', refitLog);
   }
 
-  function pick(act, id) {
+  function pick(act, id, from) {
     if (act === 'sem') {
       var first = inSem(id)[0];
       if (!first) return;
@@ -570,10 +578,13 @@
     }
     render();
     /* 다시 그리면 누른 단추가 새로 만들어지니, 키보드 위치를 같은 단추로 돌려놓아요 */
-    var again = document.querySelector('[data-act="' + act + '"][data-id="' + id + '"]');
+    /* 같은 항목을 가리키는 단추가 카드와 목차 줄 두 곳에 있을 수 있으니, 누른 것과 같은 종류를 먼저 찾아요 */
+    var sel = '[data-act="' + act + '"][data-id="' + id + '"]';
+    var kind = from && from.classList.contains('row') ? '.row' : from && from.classList.contains('pcard') ? '.pcard' : '';
+    var again = (kind && document.querySelector(kind + sel)) || document.querySelector(sel);
     if (again) again.focus({ preventScroll: true });
-    /* 기둥이 위아래로 쌓인 좁은 화면에서 목차 줄을 누르면, 바뀐 미리보기가 보이게 올려 줘요 */
-    if (act === 'course' && mqStack.matches) {
+    /* 목차가 미리보기 아래에 놓인 화면에서 목차 줄을 누르면, 바뀐 미리보기가 보이게 올려 줘요 */
+    if (act === 'course' && listBelowFeatured()) {
       var box = $('featured').getBoundingClientRect();
       if (box.top < 0 || box.top > window.innerHeight * 0.5) {
         $('featured').scrollIntoView({ behavior: mqCalm.matches ? 'auto' : 'smooth', block: 'start' });
@@ -586,10 +597,10 @@
     if (!home || !$('feat-view')) return;
     home.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-act]') : null;
-      if (b && home.contains(b)) pick(b.getAttribute('data-act'), b.getAttribute('data-id'));
+      if (b && home.contains(b)) pick(b.getAttribute('data-act'), b.getAttribute('data-id'), b);
     });
     var redraw = function () { render(); };
-    if (mqWide.addEventListener) { mqWide.addEventListener('change', redraw); mqCalm.addEventListener('change', redraw); }
+    if (mqWide.addEventListener) { mqWide.addEventListener('change', redraw); mqCalm.addEventListener('change', redraw); mqFine.addEventListener('change', redraw); }
     render();
     setupLog();
   }
