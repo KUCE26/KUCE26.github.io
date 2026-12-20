@@ -4,10 +4,8 @@
   --plot-1: #57779c;
   --plot-3: #8fbbe8;
   --plot-ref: #8a96a6;
-  --axis: #4a5a6e;
   --ok-line: #6f8f6f;
   --ok-ink: #cfe6cf;
-  --ghost: #7f8a99;
   --demo-pill: rgba(14, 23, 34, .88);
   --demo-pill-ink: #f3dfae;
   /* 펼친 교재 */
@@ -24,6 +22,9 @@
 
 .noscript { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
 .noscript a { text-decoration: underline; }
+
+/* 스크립트가 꺼져 작업 기록이 모두 보일 때는 판이 늘어나지 않게 안에서 스크롤 */
+html:not(.js) #log-box { max-height: 300px; overflow-y: auto; }
 
 /* 세부 칸 안의 링크는 글자와 구분되게 밑줄을 그어요 */
 .kv a.v { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
@@ -51,12 +52,8 @@
 .diagram .gold { stroke: var(--gold-hi); }
 .diagram .gold-fill { fill: var(--gold-hi); }
 .diagram .region { fill: var(--gold-ring); stroke: var(--gold-hi); }
-.diagram .axis { stroke: var(--axis); }
-.diagram .pole { stroke: var(--ink); }
-.diagram .pole-out { stroke: var(--ghost); }
 .diagram text { font-family: var(--serif); font-style: italic; fill: var(--gold-hi); }
 .diagram text.dim { fill: var(--ink-4); }
-.diagram text.plain { font-family: var(--sans); font-style: normal; fill: var(--ink-4); }
 
 .code-task { flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .code-task .k { font-size: 11px; font-weight: 600; color: var(--gold-soft); }
@@ -83,9 +80,11 @@
 .book-row .book-btn:not(:only-child) { width: 96px; }
 .book .side-text { gap: 7px; }
 .book .desc, .view .desc { font-size: 12px; line-height: 1.65; color: var(--ink-2); }
-.shelf { display: flex; gap: 9px; }
+.shelf { flex: none; display: grid; grid-template-columns: repeat(4, 64px); gap: 10px 9px; }
+.book.many { align-items: flex-start; gap: 12px 16px; }
+.book.many .side-text { flex-basis: 110px; }
 .book-btn { flex: none; width: 112px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 5px; transition: transform .18s ease; }
-.shelf .book-btn { flex: 1 1 0; width: auto; }
+.shelf .book-btn { width: auto; }
 .book-btn img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 16px var(--shadow-2); }
 .book-btn:hover { transform: translateY(-4px); }
 .book-btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 4px; }
@@ -117,8 +116,7 @@
 @media (prefers-reduced-motion: reduce) { .demo.live .demo-pill i { animation: none; } }
 
 @media (max-width: 640px) {
-  .shelf { flex-wrap: wrap; }
-  .shelf .book-btn { flex-basis: 21%; }
+  .shelf { width: 100%; grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 480px) {
   .book-btn { width: 96px; }
@@ -169,7 +167,7 @@
   background-image: linear-gradient(90deg, var(--book-fold-a), var(--book-fold-b) 10px, transparent 40px);
   transform: translateZ(1px);
 }
-.bo-left { height: 100%; padding: 26px 36px 18px 26px; gap: 10px; border-radius: 3px 0 0 3px; background-image: linear-gradient(270deg, var(--book-fold-a), var(--book-fold-b) 10px, transparent 40px); }
+.bo-left { height: 100%; padding: 26px 36px 18px 26px; gap: 10px; overflow: hidden; border-radius: 3px 0 0 3px; background-image: linear-gradient(270deg, var(--book-fold-a), var(--book-fold-b) 10px, transparent 40px); }
 
 /* 앞표지: 책등 쪽(왼쪽 모서리)을 축으로 열려요 */
 .bo-cover { position: absolute; top: 0; left: var(--pw); width: var(--pw); height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transform: translateZ(3px) rotateY(0deg); transition: transform .8s cubic-bezier(.3, .1, .2, 1); }
@@ -193,39 +191,53 @@
 .book-open.no-anim::backdrop { transition: none !important; }
 
 /* 속표지(왼쪽 면) */
-.bo-kicker { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--cream-num); }
+.bo-kicker { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--cream-sub); }
 .bo-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 900; font-size: clamp(22px, calc(var(--pw) * .085), 34px); line-height: 1.2; letter-spacing: -.02em; color: var(--cream-on); }
 .bo-vol { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--cream-line); font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--cream-ink); }
 .bo-desc { margin: 4px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--cream-sub); }
 .bo-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--cream-ink); }
 .bo-facts li { display: flex; gap: 8px; align-items: baseline; }
 .bo-facts li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--cream-edge); transform: translateY(-2px); }
-.bo-colophon { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--cream-line); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; color: var(--cream-num); }
+.bo-colophon { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--cream-line); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; color: var(--cream-sub); }
 
 /* 차례(오른쪽 면) */
 .bo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--cream-on); }
 .bo-head h3 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 20px; color: var(--cream-on); }
-.bo-head span { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--cream-num); }
+.bo-head span { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--cream-sub); }
 .bo-mobile { display: none; margin: 0; font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--cream-ink); }
 .bo-toc { flex: 1 1 auto; min-height: 0; margin: 0; padding: 0 6px 0 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--cream-edge) transparent; }
 .bo-toc li { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px dotted var(--cream-line); font-size: 12.5px; line-height: 1.45; }
 .bo-toc .no { flex: none; min-width: 26px; font-family: var(--serif); font-weight: 700; color: var(--cream-on); }
 .bo-toc .tt { flex: 1 1 auto; min-width: 0; color: var(--cream-ink); }
-.bo-toc .pg { flex: none; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--cream-num); }
-.bo-toc .grp { padding: 10px 0 4px; border-bottom: 1px solid var(--cream-edge); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--cream-num); }
+.bo-toc .pg { flex: none; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--cream-sub); }
+.bo-toc .grp { padding: 10px 0 4px; border-bottom: 1px solid var(--cream-edge); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--cream-sub); }
 .bo-toc .grp:first-child { padding-top: 2px; }
+.bo-toc:focus-visible { outline: 2px solid var(--cream-on); outline-offset: 2px; }
 .bo-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .bo-status { font-size: 11px; font-weight: 600; color: var(--cream-sub); }
 .bo-close { min-height: 34px; padding: 6px 14px; border: 1px solid var(--cream-ink); border-radius: var(--r-s); background: none; color: var(--cream-ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .bo-close:hover { background: var(--cream-b); }
 .bo-close:focus-visible { outline: 2px solid var(--cream-on); outline-offset: 2px; }
 
-/* 휴대폰: 펼친 뒤 오른쪽 면(차례)만 화면 가운데에 둬요 */
-@media (max-width: 640px) {
+/* 세로로 든 휴대폰: 펼친 뒤 오른쪽 면(차례)만 화면 가운데에 둬요 */
+@media (max-width: 640px) and (orientation: portrait) {
   .book-open { --ph: min(640px, calc(100svh - 32px), calc((100vw - 28px) / .7077)); }
   .book-open[data-phase="open"] .bo-pos { transform: translateX(calc(var(--pw) * -.5)); }
   .bo-right { padding: 20px 18px 14px 30px; }
   .bo-mobile { display: block; }
+}
+/* 낮은 화면(가로로 든 휴대폰): 두 면을 그대로 펼치되 여백을 줄이고, 왼쪽 면은 제목과 설명만 */
+@media (max-height: 480px) {
+  .book-open { --ph: min(600px, calc(100svh - 24px), calc((100vw - 40px) / 1.4154)); }
+  .bo-right { padding: 14px 16px 10px 24px; gap: 8px; }
+  .bo-left { padding: 14px 24px 10px 16px; gap: 6px; }
+  .bo-title { margin-top: 2px; font-size: 20px; }
+  .bo-vol { padding-bottom: 6px; font-size: 13px; }
+  .bo-desc { font-size: 11.5px; line-height: 1.55; }
+  .bo-facts { display: none; }
+  .bo-head { padding-bottom: 4px; }
+  .bo-head h3 { font-size: 16px; }
+  .bo-toc li { padding: 3px 0; font-size: 12px; }
 }
 @media (pointer: coarse) { .bo-close { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) {

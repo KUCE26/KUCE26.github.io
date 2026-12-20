@@ -65,14 +65,14 @@
       status: 'PDF · 42쪽 · 준비 중',
       toc: rows(seq(1, 14), ['공간좌표와 구', '벡터와 내적', '외적과 넓이·부피', '연립일차방정식과 가우스 소거법', '공간의 직선과 평면',
         '행렬의 연산', '역행렬과 행렬식', '이차곡선', '수열·급수·수학적 귀납법', '이항정리', '극한의 계산', '미분계수와 접선',
-        '무한대에서의 극한과 수열의 극한', '곡선 아래의 넓이'], [3, 6, 8, 11, 15, 17, 19, 22, 26, 29, 32, 35, 37, 39])
+        '무한대에서의 극한과 수열의 극한', '곡선 아래의 넓이'], [3, 6, 8, 11, 15, 17, 19, 22, 26, 29, 32, 35, 37, 39]).concat([['+', '시험 직전 한 장 요약', '41']])
     },
     'calc-prob': {
       series: '기초미적분학 I', vol: '문제편', kicker: 'PRECALCULUS I · PROBLEMS', cover: 'cover-calc-problems.jpg', pages: 62,
       desc: '9–15주차 과제 105문항을 영어 원문 그대로 실은 문제집입니다.',
       facts: ['과제 105문항', '영어 원문', '한 쪽에 두 문제 · 풀이 공간'],
       status: 'PDF · 62쪽 · 준비 중',
-      toc: calcWeeks(' 과제', [3, 11, 19, 27, 35, 43, 51])
+      toc: calcWeeks(' 과제', [3, 11, 19, 27, 35, 43, 51]).concat([['+', '답안 기록표', '59']])
     },
     'calc-sol': {
       series: '기초미적분학 I', vol: '해설편', kicker: 'ANSWERS & SOLUTIONS', cover: 'cover-calc-solutions.jpg', pages: 58,
@@ -86,7 +86,7 @@
       desc: '과제 원문에 나온 영어 수학 용어를 정리한 용어집입니다.',
       facts: ['뜻 · 주의점', '나온 문항 번호', '헷갈리는 짝'],
       status: 'PDF · 8쪽 · 준비 중',
-      toc: rows(seq(1, 5), ['공간좌표 · 벡터', '연립방정식 · 행렬', '이차곡선', '수열 · 급수 · 이항정리', '극한 · 미분 · 넓이'], [3, 3, 4, 5, 6])
+      toc: rows(seq(1, 5), ['공간좌표 · 벡터', '연립방정식 · 행렬', '이차곡선', '수열 · 급수 · 이항정리', '극한 · 미분 · 넓이'], [3, 3, 4, 5, 6]).concat([['+', '헷갈리는 짝', '7']])
     },
 
     /* ── 생명과학의 세계 ── */
@@ -102,7 +102,7 @@
       desc: '전 단원의 용어를 정리한 책입니다. 기존 용어집에 없던 06–18단원 용어 약 200개를 더했습니다.',
       facts: ['개정판 네 권 가운데 2권', '18단원'],
       status: 'PDF · 69쪽 · 준비 중',
-      toc: [['00', '용어집만으로 충분한가', '4']].concat(rows(seq(1, 18), BIO_UNITS, [5, 11, 17, 24, 30, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 52, 53, 55]))
+      toc: [['00', '용어집만으로 충분한가', '4']].concat(rows(seq(1, 18), BIO_UNITS, [5, 11, 17, 24, 30, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 52, 53, 55]), [['+', '용어 빠른 점검표', '56']])
     },
     'bio-prob': {
       series: '생명과학의 세계', vol: '문제편', kicker: 'PAST EXAMS & EXPECTED PROBLEMS', cover: 'cover-bio-problems.jpg', pages: 48,
@@ -110,7 +110,7 @@
       facts: ['개정판 네 권 가운데 3권', '224문항'],
       status: 'PDF · 48쪽 · 준비 중',
       toc: [[null, 'PART A · 기출 104문항']].concat(rows(seq(1, 14), BIO_UNITS.slice(0, 14), [4, 6, 8, 9, 11, 13, 14, 15, 17, 18, 20, 22, 23, 24]),
-        [[null, 'PART B · 예상문제 120문항']], rows(seq(1, 18), BIO_UNITS, [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 43, 45]))
+        [[null, 'PART B · 예상문제 120문항']], rows(seq(1, 18), BIO_UNITS, [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 43, 45]), [['+', '답안 기록표', '47']])
     },
     'bio-sol': {
       series: '생명과학의 세계', vol: '해설편', kicker: 'ANSWERS & EXPLANATIONS', cover: 'cover-bio-solutions.jpg', pages: 64,
@@ -125,10 +125,10 @@
       desc: '자료집 필기 방식으로 다시 쓴 개념편입니다. 7 · 9 · 10 · 11주차는 새로 썼고, 24-1 범위 단원은 부록에 실었습니다.',
       facts: ['2026 강의 주차 순서', '부록 5단원'],
       status: 'PDF · 152쪽 · 준비 중',
-      toc: [[null, '본문 · 2026 강의']].concat(rows(BIO_WEEK_NO, ['세포와 물질 이동', '유전과 유전변이', '암', '면역과 알레르기', '항상성·감정·기억과 자아',
+      toc: rows(BIO_WEEK_NO, ['세포와 물질 이동', '유전과 유전변이', '암', '면역과 알레르기', '항상성·감정·기억과 자아',
         '유전체 정보의 후천적 변화', 'mRNA 치료제와 전달 시스템', '나노입자 약물전달과 생체재료', '인공장기는 어떻게 만들까?',
         '팬데믹 면역학: COVID-19', '줄기세포·재생의학·유전자 편집', '식물 생명공학과 이차대사산물', '휴먼 마이크로바이옴'],
-        [4, 11, 18, 25, 32, 43, 49, 56, 64, 71, 86, 97, 105]), [[null, '부록 · 24-1 자료집']], rows(BIO_APP_NO, BIO_APP, [112, 123, 136, 142, 151]))
+        [4, 11, 18, 25, 32, 43, 49, 56, 64, 71, 86, 97, 105]).concat([[null, '부록 · 24-1 기출 범위']], rows(BIO_APP_NO, BIO_APP, [112, 123, 136, 142, 151]))
     },
     'bio-summary': {
       series: '생명과학의 세계', vol: '핵심정리본 확장판', kicker: 'LECTURE SUMMARY · EXTENDED EDITION', cover: 'cover-bio-summary.jpg', pages: 164,
@@ -153,8 +153,8 @@
       desc: '범위 안 용어 약 1,035개와 부록 용어 79개를 정리한 용어집입니다.',
       facts: ['2026 강의 주차 순서', '부록 5단원'],
       status: 'PDF · 73쪽 · 준비 중',
-      toc: [[null, '본문 · 2026 강의']].concat(rows(BIO_WEEK_NO, BIO_WEEKS, [4, 9, 14, 18, 23, 27, 32, 38, 43, 47, 52, 57, 62]),
-        [[null, '부록 · 시험 범위 밖']], rows(BIO_APP_NO, BIO_APP, [67, 68, 70, 72, 73]))
+      toc: [[null, '본문 · 시험 범위 용어']].concat(rows(BIO_WEEK_NO, BIO_WEEKS, [4, 9, 14, 18, 23, 27, 32, 38, 43, 47, 52, 57, 62]),
+        [[null, '부록 · 시험 범위 밖 용어']], rows(BIO_APP_NO, BIO_APP, [67, 68, 70, 72, 73]))
     }
   };
 
@@ -278,9 +278,16 @@
     /* 책이 펼쳐져 있는 동안 뒤의 화면이 따라 움직이지 않게: 차례 안에서만 스크롤 */
     ['wheel', 'touchmove'].forEach(function (type) {
       dialog.addEventListener(type, function (e) {
+        /* 화면 확대(Ctrl+휠, 두 손가락)는 막지 않아요 */
+        if (e.ctrlKey || (e.touches && e.touches.length > 1)) return;
         var toc = e.target.closest ? e.target.closest('.bo-toc') : null;
         if (!toc || toc.scrollHeight <= toc.clientHeight) e.preventDefault();
       }, { passive: false });
+    });
+    /* 방향키 · PageDown 같은 스크롤 키도 차례 밖에서는 뒤 화면을 움직이지 않게 */
+    dialog.addEventListener('keydown', function (e) {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].indexOf(e.key) < 0) return;
+      if (!(e.target.closest && e.target.closest('.bo-toc'))) e.preventDefault();
     });
   }
 

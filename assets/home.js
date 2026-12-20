@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  /* 스크립트가 돌고 있음을 CSS에 알려요(꺼져 있을 때의 대비 규칙이 site.css에 있어요) */
+  document.documentElement.classList.add('js');
+
   var IMG = 'assets/img/';
 
   /* 공부 은행: 학기(sem) › 과목 › 자료(mats) */
@@ -405,7 +408,7 @@
       return lengths('영상 3편 · 길이', '합계 약 225분',
         [['개념편 설명', '95.7분', 957], ['자료집판 개념', '78분', 780], ['정리본 낭독', '51.4분', 514]], cur.desc || '');
     },
-    /* 교재: 표지를 누르면 책이 펼쳐져요(펼치는 일은 books.js). 한두 권이면 표지 옆에 설명, 여러 권이면 책꽂이 한 줄 */
+    /* 교재: 표지를 누르면 책이 펼쳐져요(펼치는 일은 books.js). 한두 권이면 표지 옆에 설명, 여러 권이면 네 칸 책꽂이 옆에 설명 */
     books: function (cur) {
       var lib = window.KUCE_BOOKS;
       var list = (cur.books || []).map(function (id) { var b = lib ? lib.get(id) : null; return b ? { id: id, b: b } : null; }).filter(Boolean);
@@ -422,7 +425,7 @@
           (cur.kicker ? '<span class="kicker">' + esc(cur.kicker) + '</span>' : '') + '<span class="desc">' + esc(cur.desc || '') + '</span>' +
           pills(cur.facts || []) + hint + '</div></div>';
       }
-      return '<div class="view"><div class="shelf">' + covers + '</div><span class="desc">' + esc(cur.desc || '') + '</span>' + hint + '</div>';
+      return '<div class="view book many"><div class="shelf">' + covers + '</div><div class="side-text"><span class="desc">' + esc(cur.desc || '') + '</span>' + hint + '</div></div>';
     },
     quiz: function (cur) {
       return '<div class="view"><span class="cap">카드 5종</span>' + pills(cur.facts || []) +
@@ -441,7 +444,7 @@
       }).join('') + '</div><span class="flow-note">단계마다 다른 에이전트가 맡고, 사이트에 반영할지는 직접 승인합니다.</span></div>';
     },
     /* Right Guard 메타버스는 주소에 # 없이 열면 자동 시연으로 시작해요. 무거운 3D 쪽이라
-       넓은 화면에서 이 카드를 눌렀을 때만 끼워 넣고, 좁은 화면 · 움직임 줄이기 · 데이터 절약에서는 정지 화면을 보여요. */
+       마우스가 있는 넓은 화면에서 이 카드를 눌렀을 때만 끼워 넣고, 좁은 화면 · 손가락 화면 · 움직임 줄이기 · 데이터 절약에서는 정지 화면을 보여요. */
     demo: function (cur) {
       var live = liveDemo();
       return '<div class="demo' + (live ? ' live' : '') + '"><img src="' + IMG + 'rg-metaverse.jpg" width="960" height="600" alt="보문역 사거리 3D 메타버스 화면">' +
@@ -550,7 +553,12 @@
     }
     btn.hidden = false;
     apply();
-    btn.addEventListener('click', function () { open = !open; apply(); });
+    btn.addEventListener('click', function () {
+      open = !open;
+      apply();
+      /* 아래로 펼쳤던 목록을 접으면 문서가 짧아져 판이 화면 밖으로 밀려요. 판이 다시 보이게 맞춰 줘요 */
+      if (!open) box.parentElement.scrollIntoView({ block: 'nearest' });
+    });
     refitLog = function () { if (open) apply(); };
     window.addEventListener('resize', refitLog);
   }
