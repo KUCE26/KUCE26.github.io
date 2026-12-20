@@ -17,9 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/dash.css?v=9">
-  <link rel="stylesheet" href="assets/site.css?v=9">
-  <script src="assets/home.js?v=9" defer></script>
+  <link rel="stylesheet" href="assets/dash.css?v=10">
+  <link rel="stylesheet" href="assets/site.css?v=10">
+  <script src="assets/books.js?v=10" defer></script>
+  <script src="assets/home.js?v=10" defer></script>
 </head>
 <body>
   <header class="dash-top">
@@ -74,14 +75,41 @@
         <section class="panel log grow" aria-labelledby="log">
           <i class="wire pr" aria-hidden="true"></i>
           <i class="wire pr b" aria-hidden="true"></i>
-          <ol class="timeline">
-            <li><span class="d">12.18</span><span class="e">기초미적분학 I 교재 5권 완성</span></li>
-            <li><span class="d">12.17</span><span class="e">생명과학의 세계 교재 · 영상 완성</span></li>
-            <li><span class="d">12.14</span><span class="e">공학수학 II 강의 영상 10편</span></li>
-            <li><span class="d">12.08</span><span class="e">공학수학 II 교재 두 권 완성</span></li>
-            <li><span class="d">12.01</span><span class="e">기말 문제 은행 · 모의고사 공개</span></li>
-            <li><span class="d">11.28</span><span class="e">KUCE26 첫 화면 공개</span></li>
-          </ol>
+          <!-- 새 기록은 맨 위에 더해요. data-fold 개수보다 많으면 최근 것만 보이고 단추로 펼쳐요 -->
+          <div class="fold-box" id="log-box">
+            <ol class="timeline" id="log-list" data-fold="6">
+              <li><time class="d" datetime="2026-12-20">12.20</time><span class="e">첫 화면을 대시보드로 개편</span></li>
+              <li><time class="d" datetime="2026-12-18">12.18</time><span class="e">기초미적분학 I 교재 5권 완성</span></li>
+              <li><time class="d" datetime="2026-12-17">12.17</time><span class="e">생명과학의 세계 교재 · 영상 완성</span></li>
+              <li><time class="d" datetime="2026-12-14">12.14</time><span class="e">공학수학 II 강의 영상 10편</span></li>
+              <li><time class="d" datetime="2026-12-10">12.10</time><span class="e">기초프로그래밍 C0 입문 세트</span></li>
+              <li><time class="d" datetime="2026-12-09">12.09</time><span class="e">기초프로그래밍 C 모의고사 1~3회</span></li>
+              <li><time class="d" datetime="2026-12-08">12.08</time><span class="e">공학수학 II 교재 두 권 완성</span></li>
+              <li><time class="d" datetime="2026-12-08">12.08</time><span class="e">세 사이트 디자인 개편</span></li>
+              <li><time class="d" datetime="2026-12-03">12.03</time><span class="e">Right Guard 메타버스 휴대폰 조작</span></li>
+              <li><time class="d" datetime="2026-12-01">12.01</time><span class="e">기말 문제 은행 · 모의고사 공개</span></li>
+              <li><time class="d" datetime="2026-12-01">12.01</time><span class="e">공부 사이트에 책 양식 적용</span></li>
+              <li><time class="d" datetime="2026-11-29">11.29</time><span class="e">Right Guard 첫 화면 개편</span></li>
+              <li><time class="d" datetime="2026-11-28">11.28</time><span class="e">KUCE26 첫 화면 공개</span></li>
+              <li><time class="d" datetime="2026-11-26">11.26</time><span class="e">사이트 정리 시작 · 백업 규칙 마련</span></li>
+              <li><time class="d" datetime="2026-11-24">11.24</time><span class="e">기초프로그래밍 포인터 문제 · 세트 통합</span></li>
+              <li><time class="d" datetime="2026-11-20">11.20</time><span class="e">기초프로그래밍 21~24차시 문제 추가</span></li>
+              <li><time class="d" datetime="2026-11-04">11.04</time><span class="e">기초프로그래밍 19 · 20차시 문제 추가</span></li>
+              <li><time class="d" datetime="2026-11-03">11.03</time><span class="e">Right Guard 메타버스에 현실 보행자 표시</span></li>
+              <li><time class="d" datetime="2026-10-27">10.27</time><span class="e">기초프로그래밍 17 · 18차시 문제 추가</span></li>
+              <li><time class="d" datetime="2026-10-26">10.26</time><span class="e">기초프로그래밍 3트랙 · C/C++ 실행</span></li>
+              <li><time class="d" datetime="2026-10-21">10.21</time><span class="e">Right Guard 운전자 시점 · LED 위치 비교</span></li>
+              <li><time class="d" datetime="2026-10-18">10.18</time><span class="e">기초프로그래밍 실습 사이트 공개</span></li>
+              <li><time class="d" datetime="2026-10-18">10.18</time><span class="e">기초통신수학 II 모의고사 5세트 · 행동강령</span></li>
+              <li><time class="d" datetime="2026-10-17">10.17</time><span class="e">Right Guard 메타버스 실사화</span></li>
+              <li><time class="d" datetime="2026-10-15">10.15</time><span class="e">기초통신수학 II 문제 은행 480문제</span></li>
+              <li><time class="d" datetime="2026-10-12">10.12</time><span class="e">기초통신수학 II 문제 은행 사이트 공개</span></li>
+              <li><time class="d" datetime="2026-10-10">10.10</time><span class="e">Right Guard 효과 비교 · 소개 쪽 추가</span></li>
+              <li><time class="d" datetime="2026-10-08">10.08</time><span class="e">Right Guard 메타버스 시연 공개</span></li>
+              <li><time class="d" datetime="2026-06-07">06.07</time><span class="e">Right Guard 팀 사이트 시작</span></li>
+            </ol>
+          </div>
+          <button class="fold-btn" type="button" id="log-toggle" aria-expanded="false" aria-controls="log-list" hidden>전체 기록 보기</button>
         </section>
       </div>
 
@@ -123,5 +151,34 @@
       </div>
     </div>
   </main>
+
+  <!-- 펼친 교재: 미리보기의 표지(.book-btn)를 누르면 books.js 가 내용을 채우고 표지를 열어요 -->
+  <dialog class="book-open" id="book-dialog" aria-labelledby="book-title book-vol">
+    <div class="bo-pos">
+      <div class="bo-book">
+        <div class="bo-board" aria-hidden="true"></div>
+        <section class="bo-page bo-right">
+          <div class="bo-head"><h3>차례</h3><span>CONTENTS</span></div>
+          <p class="bo-mobile" id="book-mobile"></p>
+          <ul class="bo-toc" id="book-toc" tabindex="0" aria-label="차례"></ul>
+          <div class="bo-foot"><span class="bo-status" id="book-status"></span><button class="bo-close" type="button">책 덮기</button></div>
+        </section>
+        <div class="bo-cover">
+          <div class="bo-front" aria-hidden="true"><img id="book-cover" width="368" height="520" alt=""></div>
+          <div class="bo-inside">
+            <div class="bo-page bo-left">
+              <span class="bo-kicker" id="book-kicker"></span>
+              <h2 class="bo-title" id="book-title"></h2>
+              <p class="bo-vol" id="book-vol"></p>
+              <p class="bo-desc" id="book-desc"></p>
+              <ul class="bo-facts" id="book-facts"></ul>
+              <p class="bo-colophon">박주언 지음 · KUCE26</p>
+            </div>
+          </div>
+        </div>
+        <div class="bo-gutter" aria-hidden="true"></div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

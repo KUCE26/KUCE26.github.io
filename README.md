@@ -20,9 +20,10 @@
 
 | 파일 | 내용 |
 |---|---|
-| `assets/dash.css` | 대시보드 공통 양식(정본 v3.0.0). 머리띠 · 큰 제목 · 세 기둥 · 판 · 목차 줄 · 세부 칸 같은 공통 부품이에요. 색은 맨 위 `:root` 토큰으로만 써요 |
+| `assets/dash.css` | 대시보드 공통 양식(정본 v3.1.0). 머리띠 · 큰 제목 · 세 기둥 · 판 · 목차 줄 · 세부 칸 같은 공통 부품이에요. 색은 맨 위 `:root` 토큰으로만 써요 |
 | `assets/site.css` | 이 사이트에만 쓰는 스타일(첫 화면 미리보기, 연락 칸). 이 사이트에만 쓰는 색도 맨 위 `:root` 토큰으로 둬요 |
 | `assets/home.js` | 첫 화면의 자료와 동작. 자료는 `COURSES`(공부 은행) · `PROJECTS`(프로젝트 및 작업)에 있어요 |
+| `assets/books.js` | 교재 펼치기. 책마다 표지 · 속표지 글 · 차례가 `BOOKS`에 있어요. 미리보기의 표지를 누르면 `index.html` 끝의 `<dialog id="book-dialog">`에 채워 넣고 표지를 열어요 |
 | `assets/img/` | 파비콘, 교표, 교재 표지, 그래프, Right Guard 시연 화면 |
 | `assets/shelf.css` · `assets/shelf.js` | 예전 책장 첫 화면의 파일이에요. 지우지 않고 남겨 뒀고, 지금은 어느 쪽에서도 불러오지 않아요 |
 
@@ -30,12 +31,13 @@
 
 - **과목 · 자료 · 프로젝트를 더하거나 고칠 때**는 `assets/home.js`의 `COURSES` · `PROJECTS`만 고쳐요.
   - 과목 하나는 `{ id, sem(학기), title, sub, mats: [...] }`, 자료 하나는 `{ id, label, view, feat, tags, head, rows, foot, ... }`예요.
-  - `view`는 미리보기 종류(`VIEWS`의 이름: `fourier` `green` `contour` `code` `video` `calc` `bio` `biovideo` `quiz` `list` `pipe` `demo` `soon`)예요. 새 종류가 필요하면 `VIEWS`에 함수를 하나 더하고 `assets/site.css`에 스타일을 더해요.
+  - `view`는 미리보기 종류(`VIEWS`의 이름: `fourier` `green` `code` `video` `biovideo` `books` `quiz` `list` `pipe` `demo` `soon`)예요. 새 종류가 필요하면 `VIEWS`에 함수를 하나 더하고 `assets/site.css`에 스타일을 더해요.
   - `rows`는 세부 칸의 줄 `[이름, 값, 막대 %]`예요. 막대 %를 빼면 가는 선만 그려요.
   - `href`가 있으면 「사이트 열기 →」 단추가, 없으면 `badge`(없으면 `meta`) 글자가 보여요. 아직 공개하지 않은 자료는 `badge`에 「준비 중」을 적어 둬요.
-- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="timeline">`에 줄을 더해요(새 것이 위).
+- **교재를 더할 때**는 표지 그림(368×520 JPG)을 `assets/img/`에 넣고 `assets/books.js`의 `BOOKS`에 책을 더한 뒤, `home.js`에서 그 자료의 `view: 'books'`와 `books: ['책 id', …]`를 적어요. 한두 권이면 표지 옆에 설명이, 세 권 이상이면 네 칸 책꽂이와 그 옆에 설명이 나와요. 차례(`toc`)는 `[번호, 제목, 쪽]` 줄이고 번호가 `null`이면 묶음 제목이에요. 차례와 쪽 번호는 교재 PDF의 차례 쪽에서 옮겨 적어요.
+- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="timeline" id="log-list">`에 줄을 더해요(새 것이 위, 날짜는 `<time datetime>`). 네 저장소(이 저장소 · Basic-Programming · Communications-Mathematics · Right-Guard)의 병합 기록과 교재 · 영상 완성일을 모은 전체 일정이에요. 줄이 `data-fold`(지금 6)보다 많으면 최근 것만 보이고 「전체 기록 보기」 단추로 펼쳐요.
 - **소개 쪽**은 각 HTML을 직접 고쳐요. 머리띠(`<header class="dash-top">`)는 다섯 쪽이 같은 마크업이고, 지금 보는 쪽의 메뉴 링크에만 `aria-current="page"`가 붙어요.
-- Right Guard 미리보기는 Right Guard 사이트의 메타버스 쪽을 끼워 넣은 거예요(주소에 `#` 없이 열면 자동 시연으로 시작해요). 무거운 3D 쪽이라 넓은 화면에서 Right Guard 카드를 눌렀을 때만 불러오고, 좁은 화면 · 「움직임 줄이기」 · 데이터 절약 모드에서는 정지 화면을 보여요.
+- Right Guard 미리보기는 Right Guard 사이트의 메타버스 쪽을 끼워 넣은 거예요(주소에 `#` 없이 열면 자동 시연으로 시작해요). 무거운 3D 쪽이라 마우스가 있는 넓은 화면에서 Right Guard 카드를 눌렀을 때만 불러오고, 좁은 화면 · 「움직임 줄이기」 · 데이터 절약 모드에서는 정지 화면을 보여요.
 
 ## 원칙
 

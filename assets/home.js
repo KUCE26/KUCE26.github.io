@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  /* 스크립트가 돌고 있음을 CSS에 알려요(꺼져 있을 때의 대비 규칙이 site.css에 있어요) */
+  document.documentElement.classList.add('js');
+
   var IMG = 'assets/img/';
 
   /* 공부 은행: 학기(sem) › 과목 › 자료(mats) */
@@ -83,7 +86,11 @@
           id: 'cm-book',
           label: '공학수학 II 교재',
           meta: 'PDF · 644쪽',
-          view: 'contour',
+          view: 'books',
+          books: ['em2-main', 'em2-answers'],
+          kicker: 'TEXTBOOK · 본책과 답지',
+          desc: '기말 범위를 절마다 개념 · 예제 → 그 절의 문제 순서로 엮은 본책과, 같은 순서로 풀이를 실은 답지입니다.',
+          facts: ['본책 401쪽', '정답과 풀이 243쪽'],
           feat: '공학수학 II 「개념+유형」 교재',
           tags: '절별 개념 • 예제 • 유형 문제 • 풀이',
           head: 'TEXTBOOK (교재 구성)',
@@ -119,12 +126,12 @@
           kicker: 'CONCEPTS · 개념편',
           desc: '9–15주차 과제 풀이에 필요한 개념과 유형을 장별로 정리한 개념서입니다.',
           facts: ['9–15주차', '장별 개념 · 유형', '보충 19쪽'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-concept'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-concept.jpg',
           badge: 'PDF · 42쪽 · 준비 중'
         },
         {
@@ -135,12 +142,12 @@
           kicker: 'PROBLEMS · 문제편',
           desc: '9–15주차 과제 105문항을 영어 원문 그대로 실은 문제집입니다.',
           facts: ['과제 105문항', '영어 원문', '한 쪽 두 문제'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-prob'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-problems.jpg',
           badge: 'PDF · 62쪽 · 준비 중'
         },
         {
@@ -151,12 +158,12 @@
           kicker: 'SOLUTIONS · 해설편',
           desc: '문항마다 영어 원문, 단어 · 풀이법 상자, 줄글 풀이, 정답 순으로 정리한 해설서입니다.',
           facts: ['단어 · 풀이법 상자', '줄글 풀이', '정답'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-sol'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-solutions.jpg',
           badge: 'PDF · 58쪽 · 준비 중'
         },
         {
@@ -167,12 +174,12 @@
           kicker: 'GLOSSARY · 용어집',
           desc: '과제 원문에 나온 영어 수학 용어를 정리한 용어집입니다.',
           facts: ['뜻 · 주의점', '나온 문항 번호', '헷갈리는 짝'],
-          view: 'calc',
+          view: 'books',
+          books: ['calc-gloss'],
           tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
           head: 'BOOK SET (교재 구성)',
           rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
           foot: '합계 189쪽 · 17장 통합본은 참고용',
-          cover: 'cover-calc-glossary.jpg',
           badge: 'PDF · 8쪽 · 준비 중'
         }
       ]
@@ -187,7 +194,8 @@
           id: 'bio-books',
           label: '교재 8권',
           meta: 'PDF · 737쪽',
-          view: 'bio',
+          view: 'books',
+          books: ['bio-concept', 'bio-terms', 'bio-prob', 'bio-sol', 'bio-source', 'bio-summary', 'bio-past', 'bio-gloss'],
           feat: '생명과학의 세계 · 교재',
           tags: '개념 • 용어 • 문제 • 해설 • 기출',
           desc: '2026 학습자료 52강을 담은 개념편부터 용어편 · 문제편 · 해설편, 자료집판, 핵심정리본, 기출편, 용어집까지 8권입니다.',
@@ -330,6 +338,7 @@
   var mqWide = window.matchMedia('(min-width: 900px)');
   var mqCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mqStack = window.matchMedia('(max-width: 820px)');
+  var mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var shownView = '';
 
   function $(id) { return document.getElementById(id); }
@@ -359,7 +368,14 @@
   }
   function liveDemo() {
     var saver = navigator.connection && navigator.connection.saveData;
-    return mqWide.matches && !mqCalm.matches && !saver;
+    return mqWide.matches && mqFine.matches && !mqCalm.matches && !saver;
+  }
+  /* 목차가 있는 오른쪽 기둥이 미리보기(가운데 기둥) 아래로 내려가 있는지. 화면 폭이 아니라 실제 놓인 자리로 판단해요 */
+  function listBelowFeatured() {
+    var c = document.querySelector('.col-c');
+    var r = document.querySelector('.col-r');
+    if (!c || !r) return mqStack.matches;
+    return r.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 1;
   }
 
   /* ── 미리보기 종류 ── */
@@ -378,19 +394,6 @@
         '<span class="formula">∮<sub>C</sub> P dx + Q dy<br>= ∬<sub>D</sub> (∂Q/∂x − ∂P/∂y) dA</span>' +
         '<span class="cap">범위 · 벡터 미적분부터 그린 정리까지</span></div></div>';
     },
-    contour: function () {
-      return '<div class="view split"><svg class="diagram" role="img" aria-label="실수축과 위쪽 반원으로 이루어진 적분 경로와 그 안의 극점 두 개" viewBox="0 0 240 150" fill="none" stroke-linecap="round">' +
-        '<path class="axis" d="M12 115H228M120 138V14" stroke-width="1"></path>' +
-        '<path class="gold" d="M40 115H200A80 80 0 0 0 40 115" stroke-width="2"></path>' +
-        '<path class="gold-fill" d="M112 115l-9-5v10zM126 35l9-5v10z"></path>' +
-        '<path class="pole" d="M90 76l8 8M98 76l-8 8M146 62l8 8M154 62l-8 8" stroke-width="1.8"></path>' +
-        '<path class="pole-out" d="M92 126l7 7M99 126l-7 7" stroke-width="1.6"></path>' +
-        '<text x="184" y="52" font-size="13">C</text><text x="194" y="56" font-size="9">R</text>' +
-        '<text class="plain" x="28" y="130" font-size="10">−R</text><text class="plain" x="196" y="130" font-size="10">R</text></svg>' +
-        '<div class="side-text"><span class="cap">19장 · 유수 정리로 실수 적분 계산</span>' +
-        '<span class="strong">반원 경로를 잡고, 경로 안쪽 극점의 유수를 더합니다.</span>' +
-        '<span class="cap">풀이 54곳에 경로 그림을 실었습니다.</span></div></div>';
-    },
     code: function () {
       return '<div class="view code"><div class="code-task"><span class="k">문제 (예시)</span><span class="q">두 정수를 입력받아 합을 출력합니다.</span>' +
         '<span class="io">입력&nbsp; 3 5<br>출력&nbsp; 8</span><span class="ok">제출 → 자동 채점</span></div>' +
@@ -405,15 +408,24 @@
       return lengths('영상 3편 · 길이', '합계 약 225분',
         [['개념편 설명', '95.7분', 957], ['자료집판 개념', '78분', 780], ['정리본 낭독', '51.4분', 514]], cur.desc || '');
     },
-    calc: function (cur) {
-      return '<div class="view book"><img src="' + IMG + esc(cur.cover) + '" width="368" height="520" alt="기초미적분학 I ' + esc(cur.label) + ' 표지">' +
-        '<div class="side-text"><span class="kicker">' + esc(cur.kicker) + '</span><span class="desc">' + esc(cur.desc) + '</span>' + pills(cur.facts || []) + '</div></div>';
-    },
-    bio: function (cur) {
-      var books = [['cover-bio-concept.jpg', '개념편', '86쪽'], ['cover-bio-problems.jpg', '문제편', '48쪽'], ['cover-bio-solutions.jpg', '해설편', '64쪽'], ['cover-bio-summary.jpg', '핵심정리본', '164쪽']];
-      return '<div class="view"><div class="shelf">' + books.map(function (b) {
-        return '<figure><img src="' + IMG + b[0] + '" width="368" height="520" alt="생명과학의 세계 ' + b[1] + ' 표지"><figcaption>' + b[1] + '<br><b>' + b[2] + '</b></figcaption></figure>';
-      }).join('') + '</div><span class="desc">' + esc(cur.desc) + '</span></div>';
+    /* 교재: 표지를 누르면 책이 펼쳐져요(펼치는 일은 books.js). 한두 권이면 표지 옆에 설명, 여러 권이면 네 칸 책꽂이 옆에 설명 */
+    books: function (cur) {
+      var lib = window.KUCE_BOOKS;
+      var list = (cur.books || []).map(function (id) { var b = lib ? lib.get(id) : null; return b ? { id: id, b: b } : null; }).filter(Boolean);
+      if (!list.length) return VIEWS.soon();
+      var few = list.length <= 2;
+      var covers = list.map(function (x) {
+        return '<button class="book-btn" type="button" data-book="' + esc(x.id) + '" aria-haspopup="dialog" aria-label="' + esc(x.b.series + ' ' + x.b.vol) + ' 펼치기">' +
+          '<img src="' + IMG + esc(x.b.cover) + '" width="368" height="520" alt="">' +
+          (list.length > 1 ? '<span class="book-cap"><b>' + esc(x.b.vol) + '</b>' + x.b.pages + '쪽</span>' : '') + '</button>';
+      }).join('');
+      var hint = '<span class="cap book-hint">표지를 누르면 책이 펼쳐집니다.</span>';
+      if (few) {
+        return '<div class="view book"><div class="book-row">' + covers + '</div><div class="side-text">' +
+          (cur.kicker ? '<span class="kicker">' + esc(cur.kicker) + '</span>' : '') + '<span class="desc">' + esc(cur.desc || '') + '</span>' +
+          pills(cur.facts || []) + hint + '</div></div>';
+      }
+      return '<div class="view book many"><div class="shelf">' + covers + '</div><div class="side-text"><span class="desc">' + esc(cur.desc || '') + '</span>' + hint + '</div></div>';
     },
     quiz: function (cur) {
       return '<div class="view"><span class="cap">카드 5종</span>' + pills(cur.facts || []) +
@@ -432,7 +444,7 @@
       }).join('') + '</div><span class="flow-note">단계마다 다른 에이전트가 맡고, 사이트에 반영할지는 직접 승인합니다.</span></div>';
     },
     /* Right Guard 메타버스는 주소에 # 없이 열면 자동 시연으로 시작해요. 무거운 3D 쪽이라
-       넓은 화면에서 이 카드를 눌렀을 때만 끼워 넣고, 좁은 화면 · 움직임 줄이기 · 데이터 절약에서는 정지 화면을 보여요. */
+       마우스가 있는 넓은 화면에서 이 카드를 눌렀을 때만 끼워 넣고, 좁은 화면 · 손가락 화면 · 움직임 줄이기 · 데이터 절약에서는 정지 화면을 보여요. */
     demo: function (cur) {
       var live = liveDemo();
       return '<div class="demo' + (live ? ' live' : '') + '"><img src="' + IMG + 'rg-metaverse.jpg" width="960" height="600" alt="보문역 사거리 3D 메타버스 화면">' +
@@ -502,9 +514,56 @@
         (r.length > 2 ? '<div class="kv-bar"><i style="width: ' + r[2] + '%"></i></div>' : '<div class="kv-hair"></div>') + '</div>';
     }).join('');
     $('detail-foot').textContent = cur.foot || '';
+    refitLog();
   }
 
-  function pick(act, id) {
+  /* ── 작업 기록 접기 ──
+     줄이 data-fold 개수보다 많으면 최근 것만 보이고, 단추로 전체를 펼쳐요.
+     넓은 화면에서는 판 크기를 그대로 두고 그 안에서 스크롤하고, 기둥이 쌓인 좁은 화면에서는 아래로 펼쳐요. */
+  var refitLog = function () {};
+  function setupLog() {
+    var box = $('log-box'), list = $('log-list'), btn = $('log-toggle');
+    if (!box || !list || !btn) return;
+    var keep = parseInt(list.getAttribute('data-fold'), 10) || 6;
+    var items = list.children;
+    if (items.length <= keep) return;
+    var open = false;
+    function show(all) { for (var i = keep; i < items.length; i++) items[i].hidden = !all; }
+    function room() { /* 접힌 상태에서 판 안에 목록이 쓸 수 있는 높이 */
+      show(false);
+      box.style.maxHeight = '';
+      var panel = box.parentElement, cs = getComputedStyle(panel);
+      return panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (parseFloat(cs.rowGap) || 0) - btn.offsetHeight;
+    }
+    function apply() {
+      var inside = open && !mqStack.matches;
+      var top = box.scrollTop;
+      var h = inside ? room() : 0;
+      show(open);
+      box.classList.toggle('scrolls', inside);
+      box.style.maxHeight = inside ? Math.max(h, 120) + 'px' : '';
+      if (inside) {
+        box.tabIndex = 0; box.setAttribute('role', 'group'); box.setAttribute('aria-label', '작업 기록 전체');
+        box.scrollTop = top;
+      } else {
+        box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label');
+      }
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '최근 ' + keep + '건만 보기' : '전체 기록 보기 (' + items.length + '건)';
+    }
+    btn.hidden = false;
+    apply();
+    btn.addEventListener('click', function () {
+      open = !open;
+      apply();
+      /* 아래로 펼쳤던 목록을 접으면 문서가 짧아져 판이 화면 밖으로 밀려요. 판이 다시 보이게 맞춰 줘요 */
+      if (!open) box.parentElement.scrollIntoView({ block: 'nearest' });
+    });
+    refitLog = function () { if (open) apply(); };
+    window.addEventListener('resize', refitLog);
+  }
+
+  function pick(act, id, from) {
     if (act === 'sem') {
       var first = inSem(id)[0];
       if (!first) return;
@@ -527,10 +586,13 @@
     }
     render();
     /* 다시 그리면 누른 단추가 새로 만들어지니, 키보드 위치를 같은 단추로 돌려놓아요 */
-    var again = document.querySelector('[data-act="' + act + '"][data-id="' + id + '"]');
+    /* 같은 항목을 가리키는 단추가 카드와 목차 줄 두 곳에 있을 수 있으니, 누른 것과 같은 종류를 먼저 찾아요 */
+    var sel = '[data-act="' + act + '"][data-id="' + id + '"]';
+    var kind = from && from.classList.contains('row') ? '.row' : from && from.classList.contains('pcard') ? '.pcard' : '';
+    var again = (kind && document.querySelector(kind + sel)) || document.querySelector(sel);
     if (again) again.focus({ preventScroll: true });
-    /* 기둥이 위아래로 쌓인 좁은 화면에서 목차 줄을 누르면, 바뀐 미리보기가 보이게 올려 줘요 */
-    if (act === 'course' && mqStack.matches) {
+    /* 목차가 미리보기 아래에 놓인 화면에서 목차 줄을 누르면, 바뀐 미리보기가 보이게 올려 줘요 */
+    if (act === 'course' && listBelowFeatured()) {
       var box = $('featured').getBoundingClientRect();
       if (box.top < 0 || box.top > window.innerHeight * 0.5) {
         $('featured').scrollIntoView({ behavior: mqCalm.matches ? 'auto' : 'smooth', block: 'start' });
@@ -543,11 +605,12 @@
     if (!home || !$('feat-view')) return;
     home.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-act]') : null;
-      if (b && home.contains(b)) pick(b.getAttribute('data-act'), b.getAttribute('data-id'));
+      if (b && home.contains(b)) pick(b.getAttribute('data-act'), b.getAttribute('data-id'), b);
     });
     var redraw = function () { render(); };
-    if (mqWide.addEventListener) { mqWide.addEventListener('change', redraw); mqCalm.addEventListener('change', redraw); }
+    if (mqWide.addEventListener) { mqWide.addEventListener('change', redraw); mqCalm.addEventListener('change', redraw); mqFine.addEventListener('change', redraw); }
     render();
+    setupLog();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
