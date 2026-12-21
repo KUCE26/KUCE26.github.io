@@ -61,9 +61,12 @@
     });
   }
 
+  /* 시연 문(data-demo)마다: 넓은 화면 · 마우스에서 처음 올리거나 초점이 가면 그 시연을 끼워 넣어요 */
   function setupDemo() {
-    var door = document.querySelector('.p-door[data-demo]');
-    if (!door) return;
+    var doors = document.querySelectorAll('.p-door[data-demo]');
+    for (var i = 0; i < doors.length; i++) setupDemoDoor(doors[i]);
+  }
+  function setupDemoDoor(door) {
     var media = door.querySelector('.p-media');
     var pill = door.querySelector('.p-live span');
     var mq = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)');
@@ -78,7 +81,7 @@
       done = true;
       var f = document.createElement('iframe');
       f.src = door.getAttribute('data-demo');
-      f.title = 'Right Guard 메타버스 자동 시연';
+      f.title = door.getAttribute('data-demo-title') || 'Right Guard 메타버스 자동 시연';
       f.loading = 'lazy';
       f.tabIndex = -1;
       f.setAttribute('aria-hidden', 'true');
