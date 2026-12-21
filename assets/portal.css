@@ -13,7 +13,7 @@ body.portal {
   --p-line-2: rgba(255, 255, 255, .14);
   --p-red: #9e1b2c;
   --p-red-2: #b8243a;
-  --p-red-ink: #ff6b78;
+  --p-red-ink: var(--gold-hi); /* 정본 강조색과 같은 분홍으로 */
   --p-red-line: rgba(190, 40, 60, .5);
   --p-red-glow: rgba(190, 40, 60, .22);
   --p-red-wash: rgba(158, 27, 44, .16);
