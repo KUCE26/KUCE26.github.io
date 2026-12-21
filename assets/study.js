@@ -27,7 +27,8 @@
   var VIDEO_IDS = Object.keys(VIDEOS);
   var RATES = [0.75, 1, 1.25, 1.5, 2];
   var vid = { id: 'em2-concept-12', rate: 1 };
-  function vidName(id) { var v = VIDEOS[id]; return '공학수학 II ' + v[0] + ' ' + v[1] + '.mp4'; }
+  function vidTitle(id) { var v = VIDEOS[id]; return '공학수학 II ' + v[0] + ' ' + v[1]; }
+  function vidName(id) { return vidTitle(id) + '.mp4'; }   /* 받을 때 파일 이름 */
 
   /* 공부 은행: 학기(sem) › 과목 › 자료(mats) */
   var COURSES = [
@@ -359,7 +360,7 @@
     /* 강의 영상: 묶음 · 장을 고르고, 속도를 0.75~2배로 바꿔 봐요(소리 높이는 그대로) */
     player: function () {
       var groups = ['개념편', '풀이편'];
-      return '<div class="view vid"><video id="vid-el" controls preload="metadata" playsinline poster="' + IMG + 'poster-' + vid.id + '.jpg" src="media/' + vid.id + '.mp4" aria-label="' + esc(vidName(vid.id)) + '"></video>' +
+      return '<div class="view vid"><video id="vid-el" controls preload="metadata" playsinline poster="' + IMG + 'poster-' + vid.id + '.jpg" src="media/' + vid.id + '.mp4" aria-label="' + esc(vidTitle(vid.id)) + '"></video>' +
         '<div class="vid-ctl">' + groups.map(function (g) {
           return '<div class="tabs" role="group" aria-label="' + g + '"><span class="lbl">' + g + '</span>' + VIDEO_IDS.filter(function (id) { return VIDEOS[id][0] === g; }).map(function (id) {
             return '<button class="tab" type="button" data-vid="' + id + '" aria-pressed="' + (id === vid.id) + '" aria-label="' + g + ' ' + VIDEOS[id][1] + ' · ' + VIDEOS[id][2] + '">' + VIDEOS[id][1].replace('장', '') + '</button>';
@@ -558,7 +559,7 @@
     if (v) {
       v.poster = IMG + 'poster-' + id + '.jpg';
       v.src = 'media/' + id + '.mp4';
-      v.setAttribute('aria-label', vidName(id));
+      v.setAttribute('aria-label', vidTitle(id));
       applyRate(v);
     }
     document.querySelectorAll('[data-vid]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vid') === id)); });

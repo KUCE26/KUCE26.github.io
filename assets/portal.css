@@ -174,8 +174,6 @@ a.p-door:hover .p-btn, a.p-btn:hover { background: var(--p-red-2); color: var(--
 .p-dl-list a:hover { background: var(--p-surface-2); color: var(--ink); }
 .p-dl-list .t { min-width: 0; font-size: 12px; font-weight: 600; }
 .p-dl-list .m { flex: none; font-size: 11px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
-.panel-foot .p-dl { flex: 0 1 300px; }
-.panel-foot .p-dl[open] { flex-basis: 100%; }
 .btn-link svg, .p-btn svg { stroke: currentColor; vertical-align: -2px; }
 /* 강의 영상 */
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--well-2); border: 1px solid var(--well-line); border-radius: var(--r-s); }
