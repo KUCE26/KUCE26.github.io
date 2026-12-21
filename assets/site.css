@@ -92,8 +92,8 @@ html:not(.js) #log-box { max-height: 300px; overflow-y: auto; }
 .doc-list .t { font-weight: 600; color: var(--ink); }
 .doc-list .m { flex: none; font-size: 11px; color: var(--ink-4); }
 
-.soon { align-items: center; text-align: center; gap: 6px; font-size: 12px; color: var(--ink-4); }
-.soon b { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--gold-hi); }
+.view.soon { align-items: center; text-align: center; gap: 6px; font-size: 12px; color: var(--ink-4); }
+.view.soon b { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--gold-hi); }
 
 /* Right Guard 자동 시연: 넓은 화면에서만 실제 쪽을 끼워 넣고, 그 밖에는 정지 화면 */
 .demo { position: relative; aspect-ratio: 2 / 1; border: 1px solid var(--well-line); border-radius: var(--r-s); overflow: hidden; background: var(--well-2); }
