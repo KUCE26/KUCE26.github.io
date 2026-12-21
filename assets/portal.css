@@ -178,6 +178,13 @@ a.p-door:hover .p-btn, a.p-btn:hover { background: var(--p-red-2); color: var(--
 /* 강의 영상 */
 .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--well-2); border: 1px solid var(--well-line); border-radius: var(--r-s); }
 .vid-ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+/* 긴 영상의 목차: 누르면 그 자리로 */
+.vid-chap { margin: 0; padding: 4px; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 8px; background: var(--well); border: 1px solid var(--p-line); border-radius: var(--r-m); }
+.vid-chap button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 8px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.vid-chap button:hover { background: var(--p-surface-2); }
+.vid-chap button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 1px; }
+.vid-chap .t { min-width: 0; font-weight: 600; }
+.vid-chap .m { flex: none; font-size: 11px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
 /* 펼친 교재: 받기 단추 · 받을 수 없는 까닭 */
 .bo-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .bo-dl { min-height: 34px; padding: 6px 14px; border: 1px solid var(--cream-on); border-radius: var(--r-s); background: var(--cream-on); color: var(--cream-a); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }

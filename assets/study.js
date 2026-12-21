@@ -15,19 +15,30 @@
 
   var IMG = 'assets/img/';
 
-  /* 공학수학 II 강의 영상: id → [묶음, 장, 길이, 크기]. 파일은 media/<id>.mp4, 미리보기 그림은 assets/img/poster-<id>.jpg */
+  /* 강의 영상: id → [묶음, 장, 길이, 크기, (과목 — 없으면 공학수학 II), (목차 [[초, 이름], …])].
+     파일은 media/<id>.mp4, 미리보기 그림은 assets/img/poster-<id>.jpg */
   var VIDEOS = {
     'em2-concept-12': ['개념편', '12장', '12:38', '37.9MB'], 'em2-concept-15': ['개념편', '15장', '9:25', '29.0MB'],
     'em2-concept-17': ['개념편', '17장', '15:57', '49.5MB'], 'em2-concept-18': ['개념편', '18장', '8:52', '27.6MB'],
     'em2-concept-19': ['개념편', '19장', '12:43', '39.0MB'],
     'em2-solution-12': ['풀이편', '12장', '5:50', '16.0MB'], 'em2-solution-15': ['풀이편', '15장', '4:08', '10.7MB'],
     'em2-solution-17': ['풀이편', '17장', '6:03', '16.7MB'], 'em2-solution-18': ['풀이편', '18장', '5:13', '13.4MB'],
-    'em2-solution-19': ['풀이편', '19장', '6:26', '16.6MB']
+    'em2-solution-19': ['풀이편', '19장', '6:26', '16.6MB'],
+    /* 생명과학의 세계: 정리본 낭독 영상만 올림(개념편 설명 · 자료집판 개념 영상은 받기를 닫은 책의 쪽을 보여 줘서 올리지 않음).
+       원본 125MB → 소리만 64kbps 모노로 다시 담아 100MB 아래로(화면은 그대로) */
+    'bio-summary-reading': ['정리본 낭독 영상', '', '51:25', '88.6MB', '생명과학의 세계', [[0, '2주차 세포의 기본 개념과 세포 소통'], [400.6, '3주차 유전과 유전질환'], [780.2, '4주차 암'], [1236.4, '5주차 면역과 알레르기'], [1660.8, '6주차 항상성·감정·기억과 자아'], [2055.1, '7주차 유전체 정보의 후천적 변화'], [2314.2, '10주차 생체재료와 재생의학'], [2446.7, '11주차① 인공장기는 어떻게 만들까'], [2797.7, '11주차② 팬데믹 면역학과 첨단 바이오 기술']]]
   };
-  var VIDEO_IDS = Object.keys(VIDEOS);
+  var VIDEO_IDS = Object.keys(VIDEOS).filter(function (id) { return id.indexOf('em2-') === 0; });   /* 공학수학 II 10편 */
   var RATES = [0.75, 1, 1.25, 1.5, 2];
   var vid = { id: 'em2-concept-12', rate: 1 };
-  function vidTitle(id) { var v = VIDEOS[id]; return '공학수학 II ' + v[0] + ' ' + v[1]; }
+  function vidLabel(id) { var v = VIDEOS[id]; return v[0] + (v[1] ? ' ' + v[1] : ''); }
+  function vidTitle(id) { return (VIDEOS[id][4] || '공학수학 II') + ' ' + vidLabel(id); }
+  function vidIds(m) {   /* 이 판의 영상 목록. 지금 고른 영상이 없으면 첫 영상으로 */
+    var ids = (m && m.videos) || VIDEO_IDS;
+    if (ids.indexOf(vid.id) < 0) vid.id = ids[0];
+    return ids;
+  }
+  function clock(t) { t = Math.floor(t); var m = Math.floor(t / 60), h = Math.floor(m / 60); return (h ? h + ':' + ('0' + m % 60).slice(-2) : m) + ':' + ('0' + t % 60).slice(-2); }
   function vidName(id) { return vidTitle(id) + '.mp4'; }   /* 받을 때 파일 이름 */
 
   /* 공부 은행: 학기(sem) › 과목 › 자료(mats) */
@@ -123,6 +134,7 @@
           label: '강의 영상',
           meta: '영상 10편',
           view: 'player',
+          videos: VIDEO_IDS,
           feat: '공학수학 II 강의 영상',
           tags: '개념편 5편 • 풀이편 5편 • 자막 • 합성 음성',
           head: 'VIDEOS (영상 10편)',
@@ -209,7 +221,7 @@
       sem: '1-2',
       title: '생명과학의 세계',
       sub: '교재 8권 · 영상 3편 · 퀴즈',
-      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '3편'], ['퀴즈', '웹 앱']], files: ['bio-terms', 'bio-summary', 'bio-gloss'], docs: ['bio-doc-revision', 'bio-doc-extended', 'bio-doc-source-cov', 'bio-doc-concept-cov', 'bio-doc-captions'], videosSoon: true },
+      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '3편'], ['퀴즈', '웹 앱']], files: ['bio-terms', 'bio-summary', 'bio-gloss'], docs: ['bio-doc-revision', 'bio-doc-extended', 'bio-doc-source-cov', 'bio-doc-concept-cov', 'bio-doc-captions'], videos: ['bio-summary-reading'] },
       mats: [
         {
           id: 'bio-books',
@@ -228,15 +240,14 @@
         {
           id: 'bio-videos',
           label: '설명 영상',
-          meta: '영상 3편 · 약 225분',
-          view: 'biovideo',
+          meta: '영상 3편 · 1편 받기',
+          view: 'player',
+          videos: ['bio-summary-reading'],
           feat: '생명과학의 세계 · 설명 영상',
-          tags: '교재 설명 • 자막 • 목차',
-          desc: '교재를 풀어 설명하는 영상입니다. 자막과 목차 파일이 함께 있습니다.',
+          tags: '정리본 낭독 • 자막 • 목차 9개',
           head: 'VIDEOS (영상 3편)',
-          rows: [['개념편 설명 영상 · 19챕터', '95.7분', 100], ['자료집판 개념 영상 · 18편', '78분', 81.5], ['정리본 낭독 영상 · 9챕터', '51.4분', 53.7]],
-          foot: '합계 약 225분',
-          badge: '영상 3편 · 약 225분 · 준비 중'
+          rows: [['정리본 낭독 영상 · 목차 9개', '51:25'], ['개념편 설명 영상 · 95.7분', '받기 없음'], ['자료집판 개념 영상 · 78분', '받기 없음']],
+          foot: '개념편 설명 영상과 자료집판 개념 영상은 받기를 닫은 두 책의 쪽을 화면에 보여 주어 올리지 않았습니다. 목차를 누르면 그 자리로 가고, 속도는 0.75~2배로 바꿀 수 있습니다'
         },
         {
           id: 'bio-quiz',
@@ -359,18 +370,23 @@
         '<pre class="code-box">#include &lt;stdio.h&gt;\n\nint main(void) {\n    int a, b;\n    scanf("%d %d", &amp;a, &amp;b);\n    printf("%d\\n", a + b);\n    return 0;\n}</pre></div>';
     },
     /* 강의 영상: 묶음 · 장을 고르고, 속도를 0.75~2배로 바꿔 봐요(소리 높이는 그대로) */
-    player: function () {
-      var groups = ['개념편', '풀이편'];
+    player: function (cur) {
+      var ids = vidIds(cur), groups = [], chap = VIDEOS[vid.id][5];
+      ids.forEach(function (id) { if (groups.indexOf(VIDEOS[id][0]) < 0) groups.push(VIDEOS[id][0]); });
+      if (ids.length < 2) groups = [];   /* 한 편이면 고르기 단추 없음 */
       return '<div class="view vid"><video id="vid-el" controls preload="metadata" playsinline poster="' + IMG + 'poster-' + vid.id + '.jpg" src="media/' + vid.id + '.mp4" aria-label="' + esc(vidTitle(vid.id)) + '"></video>' +
         '<div class="vid-ctl">' + groups.map(function (g) {
-          return '<div class="tabs" role="group" aria-label="' + g + '"><span class="lbl">' + g + '</span>' + VIDEO_IDS.filter(function (id) { return VIDEOS[id][0] === g; }).map(function (id) {
+          return '<div class="tabs" role="group" aria-label="' + g + '"><span class="lbl">' + g + '</span>' + ids.filter(function (id) { return VIDEOS[id][0] === g; }).map(function (id) {
             return '<button class="tab" type="button" data-vid="' + id + '" aria-pressed="' + (id === vid.id) + '" aria-label="' + g + ' ' + VIDEOS[id][1] + ' · ' + VIDEOS[id][2] + '">' + VIDEOS[id][1].replace('장', '') + '</button>';
           }).join('') + '</div>';
         }).join('') +
         '<div class="tabs" role="group" aria-label="재생 속도"><span class="lbl">속도</span>' + RATES.map(function (r) {
           return '<button class="tab" type="button" data-rate="' + r + '" aria-pressed="' + (r === vid.rate) + '">' + r + '×</button>';
         }).join('') + '</div></div>' +
-        '<span class="cap" id="vid-cap">' + esc(VIDEOS[vid.id][0] + ' ' + VIDEOS[vid.id][1] + ' · ' + VIDEOS[vid.id][2]) + '</span></div>';
+        '<span class="cap" id="vid-cap">' + esc(vidLabel(vid.id) + ' · ' + VIDEOS[vid.id][2]) + '</span>' +
+        (chap ? '<ol class="vid-chap" aria-label="목차">' + chap.map(function (c) {
+          return '<li><button type="button" data-seek="' + c[0] + '"><span class="t">' + esc(c[1]) + '</span><span class="m">' + clock(c[0]) + '</span></button></li>';
+        }).join('') + '</ol>' : '') + '</div>';
     },
     biovideo: function (cur) {
       return lengths('영상 3편 · 길이', '합계 약 225분',
@@ -428,7 +444,7 @@
   function videoMenu(label, ids) {
     return dlMenu(label, ids.map(function (id) {
       var v = VIDEOS[id];
-      return { href: 'media/' + id + '.mp4', name: vidName(id), label: v[0] + ' ' + v[1], meta: v[2] + ' · ' + v[3] };
+      return { href: 'media/' + id + '.mp4', name: vidName(id), label: vidLabel(id), meta: v[2] + ' · ' + v[3] };
     }));
   }
 
@@ -457,6 +473,7 @@
   /* 자료 판 아래쪽 동작: 사이트 링크, 받을 PDF(한 권이면 단추, 여러 권이면 목록), 영상이면 지금 영상 받기 */
   function matAction(m) {
     if (m.href) return '<a class="btn-link" href="' + esc(m.href) + '"' + (/^https?:/.test(m.href) ? ' rel="noopener"' : '') + '>' + esc(m.link || '사이트 열기 →') + '</a>';
+    if (m.view === 'player') vidIds(m);
     if (m.view === 'player') return '<a class="btn-link" id="vid-dl" href="media/' + vid.id + '.mp4" download="' + esc(vidName(vid.id)) + '">' + DL_ICON + ' 이 영상 받기 · ' + esc(VIDEOS[vid.id][3]) + '</a>';
     if (m.docs) return fileMenu('문서 ' + m.docs.length + '건 받기', m.docs);
     var lib = window.KUCE_BOOKS, books = m.books || [];
@@ -566,7 +583,7 @@
       applyRate(v);
     }
     document.querySelectorAll('[data-vid]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vid') === id)); });
-    var cap = $('vid-cap'); if (cap) cap.textContent = VIDEOS[id][0] + ' ' + VIDEOS[id][1] + ' · ' + VIDEOS[id][2];
+    var cap = $('vid-cap'); if (cap) cap.textContent = vidLabel(id) + ' · ' + VIDEOS[id][2];
     var dl = $('vid-dl');
     if (dl) { dl.href = 'media/' + id + '.mp4'; dl.setAttribute('download', vidName(id)); dl.lastChild.textContent = ' 이 영상 받기 · ' + VIDEOS[id][3]; }
   }
@@ -581,9 +598,12 @@
     var page = $('study');
     if (!page || !$('feat-view')) return;
     page.addEventListener('click', function (e) {
-      var vb = e.target.closest ? e.target.closest('[data-vid],[data-rate]') : null;
+      var vb = e.target.closest ? e.target.closest('[data-vid],[data-rate],[data-seek]') : null;
       if (vb) {
-        if (vb.hasAttribute('data-vid')) pickVideo(vb.getAttribute('data-vid'));
+        if (vb.hasAttribute('data-seek')) {   /* 목차: 그 자리로 가서 재생 */
+          var ve = $('vid-el');
+          if (ve) { ve.currentTime = +vb.getAttribute('data-seek'); var pr = ve.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        } else if (vb.hasAttribute('data-vid')) pickVideo(vb.getAttribute('data-vid'));
         else pickRate(+vb.getAttribute('data-rate'));
         return;
       }
