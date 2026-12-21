@@ -1,0 +1,492 @@
+/* KUCE26 학습 자료(공부 은행) 쪽 — 학기 › 과목 카드 › 자료 미리보기.
+   - 학기 단추로 과목 카드를 바꾸고, 카드를 누르면 아래 판(FEATURED)과 오른쪽 세부 칸이 그 과목의 자료로 바뀌어요.
+   - 카드의 「… 열기」는 그 과목의 사이트로 바로 가요.
+   - 주소 끝에 #1-1 · #1-2 · #2-1(학기)이나 #bp · #cm · #calc · #bio(과목)를 붙이면 그 자리에서 열려요.
+   - 기록을 남기지 않아요(localStorage 안 씀).
+   - 자료를 더하거나 고칠 때는 아래 COURSES 만 고치면 돼요. card 는 과목 카드(그림 칸 · 수치 · 사이트 링크),
+     mats 는 자료(view 는 미리보기 종류, rows 는 세부 칸 줄 [이름, 값, 막대 %(없으면 가는 선)])예요.
+   - 교재 표지를 누르면 책이 펼쳐지는 일은 books.js 가 해요. */
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('js');
+
+  var IMG = 'assets/img/';
+
+  /* 공부 은행: 학기(sem) › 과목 › 자료(mats) */
+  var COURSES = [
+    {
+      id: 'm1',
+      sem: '1-1',
+      title: '기초통신수학 I',
+      sub: '기말 연습 문제 · 정리 예정',
+      card: { media: 'soon', chips: [['상태', '정리 예정']], off: '정리 예정' },
+      mats: [
+        {
+          id: 'm1-a',
+          label: '기말 연습 문제',
+          meta: '정리 예정',
+          view: 'soon',
+          feat: '기초통신수학 I',
+          tags: '1학년 1학기',
+          head: 'ARCHIVE (보관 자료)',
+          rows: [['상태', '정리 예정'], ['자료', '기말 연습 문제']],
+          foot: '정리가 끝나면 공개합니다'
+        }
+      ]
+    },
+    {
+      id: 'bp',
+      sem: '1-2',
+      title: '기초프로그래밍',
+      sub: 'Python · C · C++ 실습 · 자동 채점',
+      card: { media: 'code', chips: [['언어', 'Python · C · C++'], ['채점', '자동']], href: '/Basic-Programming/', go: '실습 열기' },
+      mats: [
+        {
+          id: 'bp-site',
+          label: '실습 사이트',
+          meta: '웹 실습',
+          view: 'code',
+          feat: '기초프로그래밍 실습',
+          tags: 'Python • C • C++ • 브라우저 자동 채점',
+          href: '/Basic-Programming/',
+          head: 'TRACKS (실습 트랙)',
+          rows: [['Python 중간고사', '모의테스트'], ['C 기말고사', '기본 · 응용 · 심화'], ['Coding Test', 'C++ 워밍업 · SWEA']],
+          foot: '브라우저에서 실행하고 바로 채점합니다'
+        }
+      ]
+    },
+    {
+      id: 'cm',
+      sem: '1-2',
+      title: '기초통신수학 II',
+      sub: '문제 은행 · 교재 · 강의 영상',
+      card: { media: 'fourier', chips: [['문제', '972'], ['교재', '2권'], ['영상', '10편']], href: '/Communications-Mathematics/', go: '문제 은행 열기' },
+      mats: [
+        {
+          id: 'cm-mid',
+          label: '중간 문제 은행',
+          meta: '웹 · 492문제',
+          view: 'green',
+          feat: '기초통신수학 II · 중간 문제 은행',
+          tags: '벡터 미적분 • 그린 정리 • 1–4단계',
+          href: '/Communications-Mathematics/',
+          head: 'MIDTERM BANK (중간 문제 은행)',
+          rows: [['문제 은행', '492문제'], ['모의고사', '5세트'], ['개념 유형', '57개'], ['행동강령 카드', '44장']],
+          foot: '1–4단계로 나눈 문제 은행입니다'
+        },
+        {
+          id: 'cm-final',
+          label: '기말 문제 은행',
+          meta: '웹 · 480문제',
+          view: 'fourier',
+          feat: '기초통신수학 II · 기말 문제 은행',
+          tags: '푸리에 급수 • 적분변환 • 복소해석 • 유수 정리',
+          href: '/Communications-Mathematics/#final',
+          head: 'FINAL EXAM BANK (기말 문제 은행)',
+          rows: [['12장 · 직교함수와 푸리에 급수', '96', 85.7], ['15장 · 푸리에 적분과 변환', '80', 71.4], ['17장 · 복소함수', '96', 85.7], ['18장 · 복소 적분', '96', 85.7], ['19장 · 급수와 유수', '112', 100]],
+          foot: '합계 480문제 · 단원별 문제 수'
+        },
+        {
+          id: 'cm-book',
+          label: '공학수학 II 교재',
+          meta: 'PDF · 644쪽',
+          view: 'books',
+          books: ['em2-main', 'em2-answers'],
+          kicker: 'TEXTBOOK · 본책과 답지',
+          desc: '기말 범위를 절마다 개념 · 예제 → 그 절의 문제 순서로 엮은 본책과, 같은 순서로 풀이를 실은 답지입니다.',
+          facts: ['본책 401쪽', '정답과 풀이 243쪽'],
+          feat: '공학수학 II 「개념+유형」 교재',
+          tags: '절별 개념 • 예제 • 유형 문제 • 풀이',
+          head: 'TEXTBOOK (교재 구성)',
+          rows: [['본책', '401쪽'], ['정답과 풀이', '243쪽'], ['예제', '70개'], ['경로 그림', '54곳']],
+          foot: 'Zill 12 · 15 · 17 · 18 · 19장 기준',
+          badge: 'PDF · 644쪽 · 준비 중'
+        },
+        {
+          id: 'cm-video',
+          label: '강의 영상',
+          meta: '영상 10편',
+          view: 'video',
+          feat: '공학수학 II 강의 영상',
+          tags: '개념편 5편 • 풀이편 5편 • 자막 • 합성 음성',
+          badge: '영상 10편 · 공개 준비 중',
+          head: 'VIDEOS (풀이편 길이)',
+          rows: [['12장', '5:50', 90.7], ['15장', '4:08', 64.2], ['17장', '6:03', 94], ['18장', '5:13', 81.1], ['19장', '6:26', 100]],
+          foot: '풀이편 5편 · 대표 문제 19개'
+        }
+      ]
+    },
+    {
+      id: 'calc',
+      sem: '1-2',
+      title: '기초미적분학 I',
+      sub: '개념편 · 문제편 · 해설편 · 용어집',
+      card: { media: 'calc', chips: [['교재', '5권'], ['쪽', '189']], off: '사이트 준비 중' },
+      mats: [
+        {
+          id: 'calc-concept',
+          label: '개념편',
+          meta: 'PDF · 42쪽',
+          feat: '기초미적분학 I · 개념편',
+          kicker: 'CONCEPTS · 개념편',
+          desc: '9–15주차 과제 풀이에 필요한 개념과 유형을 장별로 정리한 개념서입니다.',
+          facts: ['9–15주차', '장별 개념 · 유형', '보충 19쪽'],
+          view: 'books',
+          books: ['calc-concept'],
+          tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
+          head: 'BOOK SET (교재 구성)',
+          rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
+          foot: '합계 189쪽 · 17장 통합본은 참고용',
+          badge: 'PDF · 42쪽 · 준비 중'
+        },
+        {
+          id: 'calc-prob',
+          label: '문제편',
+          meta: 'PDF · 62쪽',
+          feat: '기초미적분학 I · 문제편',
+          kicker: 'PROBLEMS · 문제편',
+          desc: '9–15주차 과제 105문항을 영어 원문 그대로 실은 문제집입니다.',
+          facts: ['과제 105문항', '영어 원문', '한 쪽 두 문제'],
+          view: 'books',
+          books: ['calc-prob'],
+          tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
+          head: 'BOOK SET (교재 구성)',
+          rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
+          foot: '합계 189쪽 · 17장 통합본은 참고용',
+          badge: 'PDF · 62쪽 · 준비 중'
+        },
+        {
+          id: 'calc-sol',
+          label: '해설편',
+          meta: 'PDF · 58쪽',
+          feat: '기초미적분학 I · 해설편',
+          kicker: 'SOLUTIONS · 해설편',
+          desc: '문항마다 영어 원문, 단어 · 풀이법 상자, 줄글 풀이, 정답 순으로 정리한 해설서입니다.',
+          facts: ['단어 · 풀이법 상자', '줄글 풀이', '정답'],
+          view: 'books',
+          books: ['calc-sol'],
+          tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
+          head: 'BOOK SET (교재 구성)',
+          rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
+          foot: '합계 189쪽 · 17장 통합본은 참고용',
+          badge: 'PDF · 58쪽 · 준비 중'
+        },
+        {
+          id: 'calc-gloss',
+          label: '영어 용어집',
+          meta: 'PDF · 8쪽',
+          feat: '기초미적분학 I · 영어 용어집',
+          kicker: 'GLOSSARY · 용어집',
+          desc: '과제 원문에 나온 영어 수학 용어를 정리한 용어집입니다.',
+          facts: ['뜻 · 주의점', '나온 문항 번호', '헷갈리는 짝'],
+          view: 'books',
+          books: ['calc-gloss'],
+          tags: 'Precalculus • 9–15주차 과제 • 영어 원문',
+          head: 'BOOK SET (교재 구성)',
+          rows: [['개념편', '42쪽', 67.7], ['개념편 보충', '19쪽', 30.6], ['문제편 · 105문항', '62쪽', 100], ['해설편', '58쪽', 93.5], ['영어 용어집', '8쪽', 12.9]],
+          foot: '합계 189쪽 · 17장 통합본은 참고용',
+          badge: 'PDF · 8쪽 · 준비 중'
+        }
+      ]
+    },
+    {
+      id: 'bio',
+      sem: '1-2',
+      title: '생명과학의 세계',
+      sub: '교재 8권 · 영상 3편 · 퀴즈',
+      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '3편'], ['퀴즈', '웹 앱']], off: '사이트 준비 중' },
+      mats: [
+        {
+          id: 'bio-books',
+          label: '교재 8권',
+          meta: 'PDF · 737쪽',
+          view: 'books',
+          books: ['bio-concept', 'bio-terms', 'bio-prob', 'bio-sol', 'bio-source', 'bio-summary', 'bio-past', 'bio-gloss'],
+          feat: '생명과학의 세계 · 교재',
+          tags: '개념 • 용어 • 문제 • 해설 • 기출',
+          desc: '2026 학습자료 52강을 담은 개념편부터 용어편 · 문제편 · 해설편, 자료집판, 핵심정리본, 기출편, 용어집까지 8권입니다.',
+          head: 'BOOKS (교재 8권)',
+          rows: [['개정판 4권 · 개념 · 용어 · 문제 · 해설', '267쪽', 100], ['개념편 자료집판', '152쪽', 56.9], ['핵심정리본 확장판', '164쪽', 61.4], ['기출편', '81쪽', 30.3], ['용어집', '73쪽', 27.3]],
+          foot: '합계 8권 · 737쪽',
+          badge: 'PDF · 737쪽 · 준비 중'
+        },
+        {
+          id: 'bio-videos',
+          label: '설명 영상',
+          meta: '영상 3편 · 약 225분',
+          view: 'biovideo',
+          feat: '생명과학의 세계 · 설명 영상',
+          tags: '교재 설명 • 자막 • 목차',
+          desc: '교재를 풀어 설명하는 영상입니다. 자막과 목차 파일이 함께 있습니다.',
+          head: 'VIDEOS (영상 3편)',
+          rows: [['개념편 설명 영상 · 19챕터', '95.7분', 100], ['자료집판 개념 영상 · 18편', '78분', 81.5], ['정리본 낭독 영상 · 9챕터', '51.4분', 53.7]],
+          foot: '합계 약 225분',
+          badge: '영상 3편 · 약 225분 · 준비 중'
+        },
+        {
+          id: 'bio-quiz',
+          label: '기출 암기 퀴즈',
+          meta: '웹 앱',
+          view: 'quiz',
+          feat: '생명과학의 세계 · 기출 암기 퀴즈',
+          tags: '카드 • 모의고사 • 오답 노트',
+          href: 'https://claude.ai/artifact/7jyy1TeDarfo5S12RXKFSb',
+          link: '퀴즈 열기 →',
+          facts: ['기출', '예상 문제', '원인 · 기전', 'OX', '용어'],
+          head: 'QUIZ (퀴즈 구성)',
+          rows: [['카드', '5종'], ['모의고사', '35문항'], ['오답 노트', '있음']],
+          foot: '카드를 골라 푸는 퀴즈 앱입니다'
+        },
+        {
+          id: 'bio-docs',
+          label: '문서 · 자료',
+          meta: '6건',
+          view: 'list',
+          feat: '생명과학의 세계 · 문서와 자료',
+          tags: '자막 교정 • 범위 검토',
+          list: [['강의 자막 교정본', '48편'], ['2026 개정 보고서', '문서'], ['자료집 수업자료 커버리지', '문서'], ['개념편 수업자료 커버리지', '문서'], ['자막 정리본 자막 교정 목록', '문서'], ['2026 확장판 보고', '문서']],
+          head: 'DOCUMENTS (문서)',
+          rows: [['자막 교정본', '48편'], ['검토 · 보고 문서', '5건']],
+          foot: '교재를 만들며 남긴 검토 기록입니다'
+        }
+      ]
+    },
+    {
+      id: 'next',
+      sem: '2-1',
+      title: '2학년 1학기 과목',
+      sub: '2027년 1학기 · 추가 예정',
+      card: { media: 'soon', chips: [['상태', '추가 예정']], off: '추가 예정' },
+      mats: [
+        {
+          id: 'next-a',
+          label: '추가 예정',
+          meta: '추가 예정',
+          view: 'soon',
+          feat: '2학년 1학기',
+          tags: '2027년 1학기',
+          head: 'COMING SOON (추가 예정)',
+          rows: [['상태', '추가 예정']],
+          foot: '새 학기 과목이 여기에 쌓입니다'
+        }
+      ]
+    }
+  ];
+
+  var SEMS = ['1-1', '1-2', '2-1'];
+  var ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>';
+  var SOON_ICON = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z M9.6 14.4L8 22.5l5-2.5 5 2.5-1.6-8.1"></path></svg>';
+
+  /* 처음 보이는 상태: 1-2 › 기초통신수학 II › 기말 문제 은행 */
+  var state = { sem: '1-2', course: 'cm', mat: 'cm-final' };
+  var mqCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var shownView = '';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function inSem(s) { return COURSES.filter(function (c) { return c.sem === s; }); }
+  function tab(act, id, label, on) {
+    return '<button class="tab" type="button" data-act="' + act + '" data-id="' + esc(id) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+  }
+  function pills(items) {
+    return '<div class="pills">' + items.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</div>';
+  }
+  function lengths(head, total, parts, note) {
+    /* parts: [이름, 길이 글자, 비율] */
+    return '<div class="view"><div class="len-head"><span>' + head + '</span><b>' + total + '</b></div>' +
+      '<div class="len-bar" aria-hidden="true">' + parts.map(function (p) { return '<span style="flex: ' + p[2] + ' 1 0"></span>'; }).join('') + '</div>' +
+      '<div class="len-keys">' + parts.map(function (p) { return '<span style="flex: ' + p[2] + ' 1 0">' + p[0] + '<br><b>' + p[1] + '</b></span>'; }).join('') + '</div>' +
+      '<span class="cap">' + esc(note) + '</span></div>';
+  }
+  /* 과목 카드의 그림 칸 */
+  var CARD_MEDIA = {
+    code: function () {
+      return '<div class="p-media p-code" aria-hidden="true"><pre><span class="k">#include</span> &lt;stdio.h&gt;\n\n<span class="k">int</span> main(<span class="k">void</span>) {\n' +
+        '    int a, b;\n    scanf(<span class="s">"%d %d"</span>, &amp;a, &amp;b);\n    printf(<span class="s">"%d\\n"</span>, a + b);\n    <span class="k">return</span> 0;\n}</pre><span class="p-pass">자동 채점</span></div>';
+    },
+    fourier: function () {
+      return '<div class="p-media" aria-hidden="true"><img class="contain" src="' + IMG + 'fourier.svg" width="760" height="250" alt=""></div>';
+    },
+    calc: function () { return fan(['cover-calc-problems.jpg', 'cover-calc-concept.jpg', 'cover-calc-solutions.jpg']); },
+    bio: function () { return fan(['cover-bio-problems.jpg', 'cover-bio-concept.jpg', 'cover-bio-summary.jpg']); },
+    soon: function () { return '<div class="p-media p-soon" aria-hidden="true">' + SOON_ICON + '<span>준비 중</span></div>'; }
+  };
+  function fan(files) {
+    return '<div class="p-media p-fan" aria-hidden="true">' + files.map(function (f) { return '<img src="' + IMG + f + '" width="368" height="520" alt="">'; }).join('') + '</div>';
+  }
+
+  /* ── 미리보기 종류 ── */
+  var VIEWS = {
+    fourier: function () {
+      return '<div class="view fourier"><div class="fourier-head"><span>시간 영역 · 구형파의 푸리에 급수 부분합</span><span>주파수 영역 · 고조파 크기</span></div>' +
+        '<img src="' + IMG + 'fourier.svg" width="760" height="250" alt="구형파를 푸리에 급수 1항, 3항, 8항으로 근사한 곡선과 홀수 고조파의 크기 그래프">' +
+        '<div class="plot-legend"><span><i></i>1항</span><span><i class="k3"></i>3항</span><span><i class="k8"></i>8항</span><span><i class="ref"></i>구형파</span></div></div>';
+    },
+    green: function () {
+      return '<div class="view split"><svg class="diagram" role="img" aria-label="닫힌 곡선 C와 그 안쪽 영역 D" viewBox="0 0 220 170" fill="none">' +
+        '<path class="region" d="M40 95 C 35 50, 85 25, 125 35 S 195 60, 180 105 S 110 150, 75 140 S 45 125, 40 95 Z" stroke-width="2"></path>' +
+        '<path class="gold-fill" d="M168 52L178.6 55.6 171.6 62.6zM141 141.7L132.2 148.7 130.1 138.9z"></path>' +
+        '<text x="186" y="46" font-size="15">C</text><text class="dim" x="104" y="98" font-size="15">D</text></svg>' +
+        '<div class="side-text"><span class="cap">그린 정리 · 선적분을 이중적분으로</span>' +
+        '<span class="formula">∮<sub>C</sub> P dx + Q dy<br>= ∬<sub>D</sub> (∂Q/∂x − ∂P/∂y) dA</span>' +
+        '<span class="cap">범위 · 벡터 미적분부터 그린 정리까지</span></div></div>';
+    },
+    code: function () {
+      return '<div class="view code"><div class="code-task"><span class="k">문제 (예시)</span><span class="q">두 정수를 입력받아 합을 출력합니다.</span>' +
+        '<span class="io">입력&nbsp; 3 5<br>출력&nbsp; 8</span><span class="ok">제출 → 자동 채점</span></div>' +
+        '<pre class="code-box">#include &lt;stdio.h&gt;\n\nint main(void) {\n    int a, b;\n    scanf("%d %d", &amp;a, &amp;b);\n    printf("%d\\n", a + b);\n    return 0;\n}</pre></div>';
+    },
+    video: function () {
+      return lengths('개념편 · 장별 길이', '합계 59분 34초',
+        [['12장', '12:38', 758], ['15장', '9:25', 565], ['17장', '15:57', 957], ['18장', '8:52', 532], ['19장', '12:43', 763]],
+        '교재를 화면에 띄우고 자막과 합성 음성으로 설명합니다.');
+    },
+    biovideo: function (cur) {
+      return lengths('영상 3편 · 길이', '합계 약 225분',
+        [['개념편 설명', '95.7분', 957], ['자료집판 개념', '78분', 780], ['정리본 낭독', '51.4분', 514]], cur.desc || '');
+    },
+    /* 교재: 표지를 누르면 책이 펼쳐져요(펼치는 일은 books.js). 한두 권이면 표지 옆에 설명, 여러 권이면 네 칸 책꽂이 옆에 설명 */
+    books: function (cur) {
+      var lib = window.KUCE_BOOKS;
+      var list = (cur.books || []).map(function (id) { var b = lib ? lib.get(id) : null; return b ? { id: id, b: b } : null; }).filter(Boolean);
+      if (!list.length) return VIEWS.soon();
+      var few = list.length <= 2;
+      var covers = list.map(function (x) {
+        return '<button class="book-btn" type="button" data-book="' + esc(x.id) + '" aria-haspopup="dialog" aria-label="' + esc(x.b.series + ' ' + x.b.vol) + ' 펼치기">' +
+          '<img src="' + IMG + esc(x.b.cover) + '" width="368" height="520" alt="">' +
+          (list.length > 1 ? '<span class="book-cap"><b>' + esc(x.b.vol) + '</b>' + x.b.pages + '쪽</span>' : '') + '</button>';
+      }).join('');
+      var hint = '<span class="cap book-hint">표지를 누르면 책이 펼쳐집니다.</span>';
+      if (few) {
+        return '<div class="view book"><div class="book-row">' + covers + '</div><div class="side-text">' +
+          (cur.kicker ? '<span class="kicker">' + esc(cur.kicker) + '</span>' : '') + '<span class="desc">' + esc(cur.desc || '') + '</span>' +
+          pills(cur.facts || []) + hint + '</div></div>';
+      }
+      return '<div class="view book many"><div class="shelf">' + covers + '</div><div class="side-text"><span class="desc">' + esc(cur.desc || '') + '</span>' + hint + '</div></div>';
+    },
+    quiz: function (cur) {
+      return '<div class="view"><span class="cap">카드 5종</span>' + pills(cur.facts || []) +
+        '<div class="quiz-stats"><span><b>35문항</b>모의고사</span><span><b>오답 노트</b>틀린 문제 모음</span></div></div>';
+    },
+    list: function (cur) {
+      return '<div class="view doc-list">' + (cur.list || []).map(function (x) {
+        return '<div><span class="t">' + esc(x[0]) + '</span><span class="m">' + esc(x[1]) + '</span></div>';
+      }).join('') + '</div>';
+    },
+    soon: function () {
+      return '<div class="view soon"><b>준비 중</b><span>자료가 추가되면 여기에 미리보기가 표시됩니다.</span></div>';
+    }
+  };
+
+  function card(c, i) {
+    var k = c.card || {};
+    var on = c.id === state.course;
+    var chips = (k.chips || []).map(function (x) { return '<span class="p-stat">' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></span>'; }).join('');
+    var act = k.href
+      ? '<a class="p-btn" href="' + esc(k.href) + '">' + esc(k.go || '사이트 열기') + ' ' + ARROW + '</a>'
+      : '<span class="p-btn off">' + esc(k.off || '준비 중') + '</span>';
+    return '<div class="p-door p-course' + (on ? ' on' : '') + '">' +
+      '<button class="p-pick" type="button" data-act="course" data-id="' + esc(c.id) + '" aria-pressed="' + on + '" aria-label="' + esc(c.title) + ' 자료 보기"></button>' +
+      (CARD_MEDIA[k.media] || CARD_MEDIA.soon)() +
+      '<div class="p-db"><div class="p-dh"><span class="p-ds">' + esc(c.sem) + ' · 과목</span><span class="p-no">0' + (i + 1) + '</span></div>' +
+      '<h3 class="p-dt">' + esc(c.title) + '</h3><p class="p-ds">' + esc(c.sub) + '</p><div class="p-stats">' + chips + '</div>' +
+      '<span class="p-gap"></span><div class="p-acts">' + act + '</div></div></div>';
+  }
+
+  function render() {
+    var curCourse = byId(COURSES, state.course) || COURSES[0];
+    var curMat = byId(curCourse.mats, state.mat) || curCourse.mats[0];
+
+    $('sem-tabs').innerHTML = SEMS.map(function (s) {
+      return '<button type="button" data-act="sem" data-id="' + s + '" aria-pressed="' + (s === state.sem) + '">' + s + '</button>';
+    }).join('');
+    var list = inSem(state.sem);
+    var n = list.filter(function (c) { return c.id !== 'next'; }).length;
+    $('sem-count').innerHTML = state.sem + '학기 <b>' + (n ? n + '과목' : '추가 예정') + '</b>';
+    $('course-cards').innerHTML = list.map(card).join('');
+
+    $('feat-title').textContent = curMat.feat;
+    var matTabs = $('mat-tabs');
+    if (curCourse.mats.length > 1) {
+      matTabs.hidden = false;
+      matTabs.innerHTML = '<span class="lbl">자료</span>' + curCourse.mats.map(function (m) { return tab('mat', m.id, m.label, m.id === curMat.id); }).join('');
+    } else {
+      matTabs.hidden = true;
+      matTabs.innerHTML = '';
+    }
+    if (curMat.id !== shownView) {
+      shownView = curMat.id;
+      $('feat-view').innerHTML = (VIEWS[curMat.view] || VIEWS.soon)(curMat);
+    }
+    $('feat-tags').textContent = curMat.tags || '';
+    $('feat-action').innerHTML = curMat.href
+      ? '<a class="btn-link" href="' + esc(curMat.href) + '"' + (/^https?:/.test(curMat.href) ? ' rel="noopener"' : '') + '>' + esc(curMat.link || '사이트 열기 →') + '</a>'
+      : '<span class="badge">' + esc(curMat.badge || curMat.meta || '') + '</span>';
+
+    $('detail-head').textContent = curMat.head;
+    $('detail-rows').innerHTML = curMat.rows.map(function (r) {
+      return '<div class="kv"><div class="kv-line"><span class="k">' + esc(r[0]) + '</span><b class="v">' + esc(r[1]) + '</b></div>' +
+        (r.length > 2 ? '<div class="kv-bar"><i style="width: ' + r[2] + '%"></i></div>' : '<div class="kv-hair"></div>') + '</div>';
+    }).join('');
+    $('detail-foot').textContent = curMat.foot || '';
+  }
+
+  function pick(act, id, from) {
+    if (act === 'sem') {
+      var first = inSem(id)[0];
+      if (!first) return;
+      state.sem = id; state.course = first.id; state.mat = first.mats[0].id;
+    } else if (act === 'course') {
+      var c = byId(COURSES, id);
+      if (!c) return;
+      state.sem = c.sem; state.course = c.id; state.mat = c.mats[0].id;
+    } else if (act === 'mat') {
+      state.mat = id;
+    } else {
+      return;
+    }
+    render();
+    /* 다시 그리면 누른 단추가 새로 만들어지니, 키보드 위치를 같은 단추로 돌려놓아요 */
+    if (from) {
+      var again = document.querySelector('[data-act="' + act + '"][data-id="' + id + '"]');
+      if (again) again.focus({ preventScroll: true });
+    }
+    /* 과목을 고르면, 자료 판이 화면 아래쪽에 있거나 보이지 않을 때 보이게 올려 줘요 */
+    if (act === 'course' && from) {
+      var box = $('featured').getBoundingClientRect();
+      if (box.top < 0 || box.top > window.innerHeight * 0.6) {
+        $('featured').scrollIntoView({ behavior: mqCalm.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  /* 주소 끝의 #학기 · #과목 */
+  function fromHash() {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if (!h) return;
+    if (SEMS.indexOf(h) >= 0) pick('sem', h);
+    else if (byId(COURSES, h)) pick('course', h);
+  }
+
+  function start() {
+    var page = $('study');
+    if (!page || !$('feat-view')) return;
+    page.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (b && page.contains(b)) pick(b.getAttribute('data-act'), b.getAttribute('data-id'), b);
+    });
+    render();
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
