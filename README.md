@@ -29,7 +29,7 @@
 | `assets/books.js` | 교재 펼치기. 책마다 표지 · 속표지 글 · 차례가 `BOOKS`에 있어요. 미리보기의 표지를 누르면 `study.html` 끝의 `<dialog id="book-dialog">`에 채워 넣고 표지를 열어요 |
 | `assets/img/` | 파비콘, 교표, 교재 표지, 그래프, Right Guard 시연 화면, 강의 영상 미리보기 그림(`poster-<영상 id>.jpg`) |
 | `files/` | 받을 수 있는 교재 PDF 10권(공개판)과 생명과학의 세계 검토 · 보고 문서 5건(`bio-doc-*.md`). 목록 · 받을 때 이름 · 크기는 `assets/books.js`의 `FILES` |
-| `media/` | 공학수학 II 강의 영상 10편(개념편 5 · 풀이편 5, mp4 · 앞쪽 색인). 목록은 `assets/study.js`의 `VIDEOS` |
+| `media/` | 공학수학 II 강의 영상 10편(개념편 5 · 풀이편 5)과 생명과학의 세계 정리본 낭독 영상 1편(mp4 · 앞쪽 색인). 목록은 `assets/study.js`의 `VIDEOS` |
 | `assets/shelf.css` · `assets/shelf.js` · `assets/home.js` | 예전 첫 화면(책장 · 세 기둥 대시보드)의 파일이에요. 지우지 않고 남겨 뒀고, 지금은 어느 쪽에서도 불러오지 않아요 |
 
 ## 내용 고치기
@@ -53,8 +53,9 @@
 - 공학수학 II 「개념+유형」 본책과 답지는 **부록을 뺀 공개판**이에요. 부록(본책 369–457쪽, 답지 223–282쪽)은 수업 자료 원문이라 빼고 그 자리에 안내 쪽 한 장을 넣었어요. 인쇄된 쪽 번호 · 목차 · 쪽 안내는 원래 책 번호 그대로이고, 쪽 번호표(PageLabels)를 넣어 뷰어 쪽 번호도 같아요.
   - 쪽만 빼면 이름 목적지(/Dests) · 태그 구조(/StructTreeRoot)가 뺀 쪽을 붙잡아 **원문이 파일 안에 남아요.** 공개판을 다시 만들 때는 그 참조까지 끊고, 목록 밖 /Page 객체가 0인지 확인해요.
 - **새 PDF를 더할 때**: `files/`에 영문 이름으로 넣고 `books.js`의 `FILES`에 `[경로, 받을 때 이름, 크기]`를 적은 뒤, `study.js`에서 그 과목 카드의 `files`에 id를 더해요.
-- **새 영상을 더할 때**: `media/<id>.mp4`(`ffmpeg -c copy -movflags +faststart`로 앞쪽 색인을 붙인 것), `assets/img/poster-<id>.jpg`(960×540)를 넣고 `study.js`의 `VIDEOS`에 `[묶음, 장, 길이, 크기]`를 적어요.
-- GitHub에는 파일 하나가 100MB를 넘으면 올라가지 않고, Pages 사이트 전체는 1GB까지예요. 생명과학의 세계 영상 3편(약 550MB, 한 편이 100MB 넘음)은 그대로는 넣을 수 없어요.
+- **새 영상을 더할 때**: `media/<id>.mp4`(`ffmpeg -c copy -movflags +faststart`로 앞쪽 색인을 붙인 것), `assets/img/poster-<id>.jpg`(960×540)를 넣고 `study.js`의 `VIDEOS`에 `[묶음, 장, 길이, 크기, (과목), (목차 [[초, 이름], …])]`를 적고, 그 과목 카드와 영상 판의 `videos`에 id를 더해요. 목차를 적으면 영상 아래에 누르면 그 자리로 가는 목차가 생겨요.
+- GitHub에는 파일 하나가 100MB를 넘으면 올라가지 않고, Pages 사이트 전체는 1GB까지예요. 100MB가 넘는 영상은 화면은 그대로 두고 소리만 다시 담아(`ffmpeg -c:v copy -c:a aac -b:a 64k -ac 1 -map_chapters 0 -movflags +faststart`) 줄여요.
+- 생명과학의 세계 영상은 **정리본 낭독 영상만** 올렸어요(사용자 결정 2026-12-21). 개념편 설명 영상 · 자료집판 개념 영상은 받기를 닫은 두 책의 쪽을 화면에 보여 주어 올리지 않고, 영상 판에 「받기 없음」과 까닭만 적었어요.
 
 ## 원칙
 
