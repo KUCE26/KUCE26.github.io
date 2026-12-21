@@ -156,6 +156,8 @@ a.p-door:hover .p-btn, a.p-btn:hover { background: var(--p-red-2); color: var(--
 .p-semno b { font-family: var(--serif); font-size: 46px; font-weight: 700; line-height: 1; color: var(--ink); letter-spacing: .02em; }
 .p-semno span { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; color: var(--p-red-ink); }
 .p-media > img.top { object-position: center top; }
+#hero-title:focus:not(:focus-visible) { outline: none; }
+#hero-title:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 6px; border-radius: 4px; }
 /* 학습 자료 3단계 · 과목 화면의 받기 줄 */
 .p-cbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin: 4px 0 0; padding: 14px 18px; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--r-m); }
 .p-cacts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }

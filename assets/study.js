@@ -315,6 +315,7 @@
   var state = { level: 'home', sem: '1-2', course: 'cm', mat: 'cm-final' };
   var mqCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var shownView = '';
+  var ready = false;   /* 처음 열 때는 초점을 옮기지 않아요 */
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -624,7 +625,11 @@
       if (i === COURSES.length) { state.level = 'home'; render(); }   /* 빈 주소 · 모르는 주소는 학기 고르기 */
     }
     /* 단계나 과목이 바뀌었으면 맨 위에서 보여 줘요 */
-    if (before !== state.level + state.sem + state.course) window.scrollTo(0, 0);
+    if (before !== state.level + state.sem + state.course) {
+      window.scrollTo(0, 0);
+      /* 키보드로 들어온 사람도 새 화면의 제목에서 시작하게 초점을 옮겨요 */
+      if (ready) $('hero-title').focus({ preventScroll: true });
+    }
   }
 
   function applyRate(v) { if (v) { v.defaultPlaybackRate = vid.rate; v.playbackRate = vid.rate; } }
@@ -669,6 +674,7 @@
     render();
     window.addEventListener('hashchange', fromHash);
     fromHash();
+    ready = true;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
