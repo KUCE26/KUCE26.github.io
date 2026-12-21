@@ -148,6 +148,23 @@ a.p-door:hover .p-btn, a.p-btn:hover { background: var(--p-red-2); color: var(--
 .p-seg button:hover { color: var(--ink); }
 .p-seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
 .p-courses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+/* 학습 자료 1단계 · 학기 문, 팀 프로젝트 문(두 개) */
+.p-doors.p-sems { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.p-doors.p-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.p-doors.p-two .p-door .p-media { height: 200px; }
+.p-semno { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: radial-gradient(120% 90% at 50% 0%, var(--p-surface-2), var(--well)); }
+.p-semno b { font-family: var(--serif); font-size: 46px; font-weight: 700; line-height: 1; color: var(--ink); letter-spacing: .02em; }
+.p-semno span { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; color: var(--p-red-ink); }
+.p-media > img.top { object-position: center top; }
+#hero-title:focus:not(:focus-visible) { outline: none; }
+#hero-title:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 6px; border-radius: 4px; }
+/* 학습 자료 3단계 · 과목 화면의 받기 줄 */
+.p-cbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin: 4px 0 0; padding: 14px 18px; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--r-m); }
+.p-cacts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.p-cacts .p-btn { margin-top: 0; padding: 0 16px; min-height: 34px; }
+.p-cacts .p-dl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.p-cacts .p-dl { min-width: 150px; }
+.p-cacts .p-dl[open] { min-width: min(100%, 320px); }
 .p-course.p-door { cursor: pointer; }
 .p-course .p-media { height: 150px; }
 .p-course .p-code pre { padding: 12px 14px; }
@@ -226,8 +243,11 @@ html:not(.js) .p-panel { display: none; }
   .p-list { grid-template-columns: minmax(0, 1fr); }
   .p-prof, .p-log { padding: 20px 18px 18px; }
 }
+@media (max-width: 760px) {
+  .p-doors.p-two { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 560px) {
-  .p-doors, .p-courses { grid-template-columns: minmax(0, 1fr); }
+  .p-doors, .p-courses, .p-doors.p-sems { grid-template-columns: minmax(0, 1fr); }
   .p-door .p-media { height: 150px; }
   .p-name { font-size: 25px; }
 }

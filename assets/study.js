@@ -301,13 +301,21 @@
   ];
 
   var SEMS = ['1-1', '1-2', '2-1'];
+  /* 학기 이름: 1단계 문 · 2단계 큰 제목에 써요 */
+  var SEM_INFO = {
+    '1-1': { name: '1학년 1학기', when: '2026 봄', en: 'SPRING 2026', note: '기초통신수학 I 기말 연습 문제를 정리하고 있습니다.' },
+    '1-2': { name: '1학년 2학기', when: '2026 가을', en: 'FALL 2026', note: '실습 사이트 · 문제 은행과 교재 PDF · 강의 영상 · 문서를 모았습니다.' },
+    '2-1': { name: '2학년 1학기', when: '2027 봄', en: 'SPRING 2027', note: '학기가 시작되면 과목을 추가합니다.' }
+  };
   var ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>';
   var SOON_ICON = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z M9.6 14.4L8 22.5l5-2.5 5 2.5-1.6-8.1"></path></svg>';
 
-  /* 처음 보이는 상태: 1-2 › 기초통신수학 II › 기말 문제 은행 */
-  var state = { sem: '1-2', course: 'cm', mat: 'cm-final' };
+  /* 화면은 세 단계예요: home(학기 고르기) › sem(학기의 과목 카드) › course(과목 자료 판).
+     주소 끝 #1-2 는 학기, #bio · #cm 는 과목, #cm-video 같은 자료 id 는 그 자료를 연 과목 화면이에요(예전 주소 그대로). */
+  var state = { level: 'home', sem: '1-2', course: 'cm', mat: 'cm-final' };
   var mqCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var shownView = '';
+  var ready = false;   /* 처음 열 때는 초점을 옮기지 않아요 */
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -437,10 +445,11 @@
     }));
   }
 
-  function card(c, i) {
+  function chipsOf(c) {
+    return ((c.card || {}).chips || []).map(function (x) { return '<span class="p-stat">' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></span>'; }).join('');
+  }
+  function actsOf(c) {
     var k = c.card || {};
-    var on = c.id === state.course;
-    var chips = (k.chips || []).map(function (x) { return '<span class="p-stat">' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></span>'; }).join('');
     var acts = [];
     if (k.href) acts.push('<a class="p-btn" href="' + esc(k.href) + '">' + esc(k.go || '사이트 열기') + ' ' + ARROW + '</a>');
     var row = [];
@@ -449,9 +458,14 @@
     if (k.videos) row.push(videoMenu('영상 ' + k.videos.length + '편', k.videos));
     if (row.length) acts.push('<div class="p-dl-row">' + row.join('') + '</div>');
     if (!acts.length) acts.push('<span class="p-btn off">' + esc(k.off || '준비 중') + '</span>');
-    var act = acts.join('');
+    return acts.join('');
+  }
+  function card(c, i) {
+    var k = c.card || {};
+    var on = c.id === state.course;
+    var chips = chipsOf(c), act = actsOf(c);
     return '<div class="p-door p-course' + (on ? ' on' : '') + '">' +
-      '<button class="p-pick" type="button" data-act="course" data-id="' + esc(c.id) + '" aria-pressed="' + on + '" aria-label="' + esc(c.title) + ' 자료 보기"></button>' +
+      '<button class="p-pick" type="button" data-act="course" data-id="' + esc(c.id) + '" aria-pressed="' + on + '" aria-label="' + esc(c.title) + ' 과목으로 들어가기"></button>' +
       (CARD_MEDIA[k.media] || CARD_MEDIA.soon)() +
       '<div class="p-db"><div class="p-dh"><span class="p-ds">' + esc(c.sem) + ' · 과목</span><span class="p-no">0' + (i + 1) + '</span></div>' +
       '<h3 class="p-dt">' + esc(c.title) + '</h3><p class="p-ds">' + esc(c.sub) + '</p><div class="p-stats">' + chips + '</div>' +
@@ -478,9 +492,63 @@
     return '<span class="badge">' + esc(m.badge || m.meta || '') + '</span>';
   }
 
+  /* 1단계: 학기 문. 과목 수와 받을 수 있는 교재 · 영상 · 문서 수를 자료에서 세어요 */
+  function semDoor(s, i) {
+    var info = SEM_INFO[s], list = inSem(s).filter(function (c) { return c.id !== 'next'; });
+    var nFiles = 0, nVids = 0, nDocs = 0;
+    list.forEach(function (c) { var k = c.card || {}; nFiles += (k.files || []).length; nVids += (k.videos || []).length; nDocs += (k.docs || []).length; });
+    var stats = [];
+    if (list.length) stats.push(['과목', list.length + '개']);
+    if (nFiles) stats.push(['교재 PDF', nFiles + '권']);
+    if (nVids) stats.push(['영상', nVids + '편']);
+    if (nDocs) stats.push(['문서', nDocs + '건']);
+    if (!nFiles && !nVids) stats.push(['상태', list.length ? '정리 예정' : '추가 예정']);
+    var media = s === '1-2' ? '<div class="p-media p-fan" aria-hidden="true"><img src="' + IMG + 'cover-calc-concept.jpg" width="368" height="520" alt=""><img src="' + IMG + 'cover-em2-main.jpg" width="368" height="520" alt=""><img src="' + IMG + 'cover-bio-concept.jpg" width="368" height="520" alt=""></div>'
+      : '<div class="p-media p-semno" aria-hidden="true"><b>' + s + '</b><span>' + esc(info.en) + '</span></div>';
+    var body = '<div class="p-db"><div class="p-dh"><span class="p-ds">' + esc(info.when) + '</span><span class="p-no">0' + (i + 1) + '</span></div>' +
+      '<h3 class="p-dt">' + esc(info.name) + '</h3><p class="p-ds">' + esc(list.map(function (c) { return c.title; }).join(' · ') || '과목 추가 예정') + '</p>' +
+      '<p class="p-dd">' + esc(info.note) + '</p><div class="p-stats">' + stats.map(function (x) { return '<span class="p-stat">' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></span>'; }).join('') + '</div>' +
+      '<span class="p-gap"></span>';
+    if (!list.length) return '<div class="p-door soon">' + media + body + '<span class="p-btn off">추가 예정</span></div></div>';
+    return '<a class="p-door" href="#' + s + '">' + media + body + '<span class="p-btn">들어가기 ' + ARROW + '</span></div></a>';
+  }
+  /* 큰 제목 · 위치 줄: 단계마다 바꿔요 */
+  function hero(c) {
+    var crumbs = '<a href="index.html">KUCE26</a> &nbsp;›&nbsp; ', title, lead;
+    if (state.level === 'home') {
+      crumbs += '학습 자료';
+      title = '학습 자료&ensp;STUDY BANK';
+      lead = '학기별 과목 자료를 모았습니다. 학기를 고르면 그 학기 과목으로, 과목을 고르면 그 과목 자료로 들어갑니다.';
+    } else {
+      var info = SEM_INFO[state.sem];
+      crumbs += '<a href="#">학습 자료</a> &nbsp;›&nbsp; ';
+      if (state.level === 'sem') {
+        crumbs += esc(info.name);
+        title = esc(info.name) + '&ensp;' + esc(info.en);
+        lead = '과목을 고르면 그 과목 자료로 들어갑니다. 사이트가 있는 과목은 카드에서 바로 넘어갈 수 있습니다.';
+      } else {
+        crumbs += '<a href="#' + state.sem + '">' + esc(info.name) + '</a> &nbsp;›&nbsp; ' + esc(c.title);
+        title = esc(c.title);
+        lead = esc(info.name) + ' · ' + esc(c.sub);
+      }
+    }
+    $('crumbs').innerHTML = crumbs;
+    $('hero-title').innerHTML = title;
+    $('hero-lead').innerHTML = lead;
+    document.title = (state.level === 'home' ? '학습 자료' : state.level === 'sem' ? SEM_INFO[state.sem].name + ' · 학습 자료' : c.title + ' · 학습 자료') + ' · KUCE26';
+  }
+
   function render() {
     var curCourse = byId(COURSES, state.course) || COURSES[0];
     var curMat = byId(curCourse.mats, state.mat) || curCourse.mats[0];
+    hero(curCourse);
+    $('lv-home').hidden = state.level !== 'home';
+    $('lv-sem').hidden = state.level !== 'sem';
+    $('lv-course').hidden = state.level !== 'course';
+    if (state.level === 'home') { $('sem-doors').innerHTML = SEMS.map(semDoor).join(''); return; }
+    if (state.level === 'course') {
+      $('course-bar').innerHTML = '<div class="p-stats">' + chipsOf(curCourse) + '</div><div class="p-cacts">' + actsOf(curCourse) + '</div>';
+    }
 
     $('sem-tabs').innerHTML = SEMS.map(function (s) {
       return '<button type="button" data-act="sem" data-id="' + s + '" aria-pressed="' + (s === state.sem) + '">' + s + '</button>';
@@ -516,15 +584,20 @@
     $('detail-foot').textContent = curMat.foot || '';
   }
 
+  function go(h) {
+    if (location.hash.slice(1) === h) fromHash();
+    else location.hash = h;
+  }
   function pick(act, id, from) {
+    if ((act === 'sem' || act === 'course') && from) { go(id); return; }
     if (act === 'sem') {
       var first = inSem(id)[0];
       if (!first) return;
-      state.sem = id; state.course = first.id; state.mat = first.mats[0].id;
+      state.level = 'sem'; state.sem = id;
     } else if (act === 'course') {
       var c = byId(COURSES, id);
       if (!c) return;
-      state.sem = c.sem; state.course = c.id; state.mat = c.mats[0].id;
+      state.level = 'course'; state.sem = c.sem; state.course = c.id; state.mat = c.mats[0].id;
     } else if (act === 'mat') {
       state.mat = id;
     } else {
@@ -536,26 +609,26 @@
       var again = document.querySelector('[data-act="' + act + '"][data-id="' + id + '"]');
       if (again) again.focus({ preventScroll: true });
     }
-    /* 과목을 고르면, 자료 판이 화면 아래쪽에 있거나 보이지 않을 때 보이게 올려 줘요 */
-    if (act === 'course' && from) {
-      var box = $('featured').getBoundingClientRect();
-      if (box.top < 0 || box.top > window.innerHeight * 0.6) {
-        $('featured').scrollIntoView({ behavior: mqCalm.matches ? 'auto' : 'smooth', block: 'start' });
-      }
-    }
   }
 
   /* 주소 끝의 #학기 · #과목 */
   function fromHash() {
     var h;
-    try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { return; }
-    if (!h) return;
+    try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = ''; }
+    var before = state.level + state.sem + state.course;
     if (SEMS.indexOf(h) >= 0) pick('sem', h);
     else if (byId(COURSES, h)) pick('course', h);
     else {   /* 자료 id(#cm-video 등) */
       for (var i = 0; i < COURSES.length; i++) {
         if (byId(COURSES[i].mats, h)) { pick('course', COURSES[i].id); pick('mat', h); break; }
       }
+      if (i === COURSES.length) { state.level = 'home'; render(); }   /* 빈 주소 · 모르는 주소는 학기 고르기 */
+    }
+    /* 단계나 과목이 바뀌었으면 맨 위에서 보여 줘요 */
+    if (before !== state.level + state.sem + state.course) {
+      window.scrollTo(0, 0);
+      /* 키보드로 들어온 사람도 새 화면의 제목에서 시작하게 초점을 옮겨요 */
+      if (ready) $('hero-title').focus({ preventScroll: true });
     }
   }
 
@@ -601,6 +674,7 @@
     render();
     window.addEventListener('hashchange', fromHash);
     fromHash();
+    ready = true;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
