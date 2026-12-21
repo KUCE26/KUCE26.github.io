@@ -10,7 +10,7 @@
 |---|---|
 | `index.html` | 첫 화면. 위 큰 상자에 이름 카드와 작업 기록(WORK LOG), 아래에 눌러서 넘어가는 문 네 개(팀 프로젝트 · 학습 자료 · 개인 작업 · 진리장학)가 있어요 |
 | `study.html` | 학습 자료(공부 은행). 세 단계로 들어가요: 학기 문(주소 끝 없음) › 학기 화면의 과목 카드(`#1-2`) › 과목 화면의 받기 줄과 자료 판(`#bio`, 자료 id `#cm-video`도 됨). 단계는 주소 끝(#)으로 바뀌어서 뒤로 가기로 돌아올 수 있어요. 교재 표지를 누르면 책이 펼쳐져요 |
-| `team.html` | 팀 프로젝트. 프로젝트 문 두 개(CRP Right Guard → `/Right-Guard/`, 북한산 Safe-Hike Hub → 같은 쪽 `#bmi`)와 Safe-Hike Hub 프로젝트 카드(포스터 미리보기 · 설명 · 받기 · 시뮬레이션 링크) |
+| `team.html` | 팀 프로젝트. 프로젝트 문 두 개(CRP Right Guard → `/Right-Guard/`, 북한산 Safe-Hike Hub → `/Safe-Hike-Hub/`)와 Safe-Hike Hub 프로젝트 카드(포스터 미리보기 · 설명 · 받기 · 시뮬레이션 링크) |
 | `workspace.html` | 작업공간 소개(첫 화면 「개인 작업」 문) |
 | `department.html` | 차세대통신학과 소개 |
 | `vision.html` | 차세대 통신의 비전 (IMT-2030 공개 자료 정리) |
