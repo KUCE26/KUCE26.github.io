@@ -13,7 +13,7 @@ body.portal {
   --p-line-2: rgba(255, 255, 255, .14);
   --p-red: #9e1b2c;
   --p-red-2: #b8243a;
-  --p-red-ink: #ff6b78;
+  --p-red-ink: var(--gold-hi); /* 정본 강조색과 같은 분홍으로 */
   --p-red-line: rgba(190, 40, 60, .5);
   --p-red-glow: rgba(190, 40, 60, .22);
   --p-red-wash: rgba(158, 27, 44, .16);
@@ -157,8 +157,34 @@ a.p-door:hover .p-btn, a.p-btn:hover { background: var(--p-red-2); color: var(--
 /* 카드 전체를 덮는 고르기 단추(사이트 열기 링크는 그 위에 놓여요) */
 .p-pick { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .p-pick:focus-visible { outline: 2px solid var(--p-red-ink); outline-offset: 3px; }
-.p-acts { position: relative; z-index: 2; margin-top: auto; display: flex; gap: 8px; }
+.p-acts { position: relative; z-index: 2; margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .p-acts .p-btn { flex: 1; margin: 0; }
+/* 받기: 교재 PDF · 영상 목록(<details>). 여닫으면 그 칸만큼 카드가 늘어나요 */
+.p-dl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.p-btn.small { min-height: 34px; padding: 0 10px; font-size: 12px; background: var(--p-surface-2); border: 1px solid var(--p-line-2); color: var(--ink); }
+.p-btn.small.off { color: var(--ink-4); }
+.p-dl { min-width: 0; }
+.p-dl[open] { grid-column: 1 / -1; }
+.p-dl > summary { list-style: none; cursor: pointer; }
+.p-dl > summary::-webkit-details-marker { display: none; }
+.p-dl > summary:hover, .p-dl[open] > summary { border-color: var(--p-red-line); }
+.p-dl > summary:focus-visible, .p-dl-list a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.p-dl-list { margin: 6px 0 0; padding: 4px; list-style: none; background: var(--well); border: 1px solid var(--p-line); border-radius: var(--r-m); }
+.p-dl-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 8px; border-radius: 6px; color: var(--ink); }
+.p-dl-list a:hover { background: var(--p-surface-2); color: var(--ink); }
+.p-dl-list .t { min-width: 0; font-size: 12px; font-weight: 600; }
+.p-dl-list .m { flex: none; font-size: 11px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.btn-link svg, .p-btn svg { stroke: currentColor; vertical-align: -2px; }
+/* 강의 영상 */
+.vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--well-2); border: 1px solid var(--well-line); border-radius: var(--r-s); }
+.vid-ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+/* 펼친 교재: 받기 단추 · 받을 수 없는 까닭 */
+.bo-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.bo-dl { min-height: 34px; padding: 6px 14px; border: 1px solid var(--cream-on); border-radius: var(--r-s); background: var(--cream-on); color: var(--cream-a); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; }
+.bo-dl:hover { color: var(--cream-a); filter: brightness(1.12); }
+.bo-dl:focus-visible { outline: 2px solid var(--cream-on); outline-offset: 2px; }
+.bo-note { margin: 0; padding: 7px 10px; border-left: 3px solid var(--cream-on); background: var(--cream-b); font-size: 11.5px; line-height: 1.5; color: var(--cream-ink); }
+@media (pointer: coarse) { .bo-dl { min-height: 44px; } .p-dl-list a { padding: 11px 10px; } }
 .p-panel { margin-top: 22px; padding: 18px 20px 16px; background: var(--p-surface); border: 1px solid var(--p-line); border-top: 3px solid var(--p-red); border-radius: 18px; display: flex; flex-direction: column; gap: 14px; }
 .p-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .p-panel-head .sec { margin: 0; }
