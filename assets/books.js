@@ -41,8 +41,8 @@
 
   /* 받을 수 있는 PDF: id → [파일, 받을 때 이름, 크기]. 책 id 와 같으면 펼친 책에서도 받을 수 있어요 */
   var FILES = {
-    'em2-main': ['files/em2-concept-types-public.pdf', '공학수학 II 개념+유형 (공개판).pdf', '3.1MB'],
-    'em2-answers': ['files/em2-answers-public.pdf', '공학수학 II 정답과 풀이 (공개판).pdf', '3.6MB'],
+    'em2-main': ['files/em2-concept-types-public.pdf', '공학수학 II 개념+유형 (공개판).pdf', '2.8MB'],
+    'em2-answers': ['files/em2-answers-public.pdf', '공학수학 II 정답과 풀이 (공개판).pdf', '3.0MB'],
     'em2-hard': ['files/em2-hard-104.pdf', '공학수학 II 고난도 104제.pdf', '1.0MB'],
     'em2-hard-answers': ['files/em2-hard-104-answers.pdf', '공학수학 II 고난도 104제 정답과 풀이.pdf', '1.8MB'],
     'calc-concept': ['files/calc1-concept.pdf', '기초미적분학 I 개념편.pdf', '2.9MB'],
