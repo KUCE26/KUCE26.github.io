@@ -220,8 +220,8 @@
       id: 'bio',
       sem: '1-2',
       title: '생명과학의 세계',
-      sub: '교재 8권 · 영상 3편 · 퀴즈',
-      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '3편'], ['퀴즈', '웹 앱']], files: ['bio-terms', 'bio-summary', 'bio-gloss'], docs: ['bio-doc-revision', 'bio-doc-extended', 'bio-doc-source-cov', 'bio-doc-concept-cov', 'bio-doc-captions'], videos: ['bio-summary-reading'] },
+      sub: '교재 8권 · 영상 1편 · 퀴즈',
+      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '1편'], ['퀴즈', '웹 앱']], files: ['bio-terms', 'bio-summary', 'bio-gloss'], docs: ['bio-doc-revision', 'bio-doc-extended', 'bio-doc-source-cov', 'bio-doc-concept-cov', 'bio-doc-captions'], videos: ['bio-summary-reading'] },
       mats: [
         {
           id: 'bio-books',
@@ -240,12 +240,12 @@
         {
           id: 'bio-videos',
           label: '설명 영상',
-          meta: '영상 3편 · 1편 받기',
+          meta: '영상 1편',
           view: 'player',
           videos: ['bio-summary-reading'],
           feat: '생명과학의 세계 · 설명 영상',
           tags: '정리본 낭독 • 자막 • 목차 9개',
-          head: 'VIDEOS (영상 3편)',
+          head: 'VIDEOS (만든 영상 3편)',
           rows: [['정리본 낭독 영상 · 목차 9개', '51:25'], ['개념편 설명 영상 · 95.7분', '받기 없음'], ['자료집판 개념 영상 · 78분', '받기 없음']],
           foot: '개념편 설명 영상과 자료집판 개념 영상은 받기를 닫은 두 책의 쪽을 화면에 보여 주어 올리지 않았습니다. 목차를 누르면 그 자리로 가고, 속도는 0.75~2배로 바꿀 수 있습니다'
         },
@@ -324,13 +324,6 @@
   function pills(items) {
     return '<div class="pills">' + items.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</div>';
   }
-  function lengths(head, total, parts, note) {
-    /* parts: [이름, 길이 글자, 비율] */
-    return '<div class="view"><div class="len-head"><span>' + head + '</span><b>' + total + '</b></div>' +
-      '<div class="len-bar" aria-hidden="true">' + parts.map(function (p) { return '<span style="flex: ' + p[2] + ' 1 0"></span>'; }).join('') + '</div>' +
-      '<div class="len-keys">' + parts.map(function (p) { return '<span style="flex: ' + p[2] + ' 1 0">' + p[0] + '<br><b>' + p[1] + '</b></span>'; }).join('') + '</div>' +
-      '<span class="cap">' + esc(note) + '</span></div>';
-  }
   /* 과목 카드의 그림 칸 */
   var CARD_MEDIA = {
     code: function () {
@@ -387,10 +380,6 @@
         (chap ? '<ol class="vid-chap" aria-label="목차">' + chap.map(function (c) {
           return '<li><button type="button" data-seek="' + c[0] + '"><span class="t">' + esc(c[1]) + '</span><span class="m">' + clock(c[0]) + '</span></button></li>';
         }).join('') + '</ol>' : '') + '</div>';
-    },
-    biovideo: function (cur) {
-      return lengths('영상 3편 · 길이', '합계 약 225분',
-        [['개념편 설명', '95.7분', 957], ['자료집판 개념', '78분', 780], ['정리본 낭독', '51.4분', 514]], cur.desc || '');
     },
     /* 교재: 표지를 누르면 책이 펼쳐져요(펼치는 일은 books.js). 한두 권이면 표지 옆에 설명, 여러 권이면 네 칸 책꽂이 옆에 설명 */
     books: function (cur) {
@@ -458,7 +447,6 @@
     if (k.files) row.push(fileMenu('교재 PDF ' + k.files.length + '권', k.files));
     if (k.docs) row.push(fileMenu('문서 ' + k.docs.length + '건', k.docs));
     if (k.videos) row.push(videoMenu('영상 ' + k.videos.length + '편', k.videos));
-    else if (k.videosSoon) row.push('<span class="p-btn off small">영상 준비 중</span>');
     if (row.length) acts.push('<div class="p-dl-row">' + row.join('') + '</div>');
     if (!acts.length) acts.push('<span class="p-btn off">' + esc(k.off || '준비 중') + '</span>');
     var act = acts.join('');
