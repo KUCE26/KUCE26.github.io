@@ -103,6 +103,8 @@ body.portal .kicker,
 body.portal .soon b { color: var(--p-red-ink); }
 body.portal .diagram text { fill: var(--p-red-ink); }
 body.portal .diagram text.dim { fill: var(--ink-4); }
+/* 작업 흐름도의 「직접 · 승인」 칸: 작은 글자가 읽히게 짙은 크림슨 바탕(--gold-hi 는 초점 테에도 써서 그대로 둠) */
+body.portal .flow .step.gold { background: var(--p-red); border-color: var(--p-red-2); }
 /* 크림슨 머리띠 위에서는 초점 테를 밝게 */
 body.portal .dash-top :focus-visible { outline-color: var(--brand-ink); }
 
@@ -231,8 +233,10 @@ a.p-door:hover .p-btn, a.p-btn:hover { background: var(--p-red-2); color: var(--
 .p-panel-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .p-side-h { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .p-note { margin: 16px 0 0; font-size: 11.5px; color: var(--ink-4); text-align: center; }
-.p-noscript { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.p-noscript { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
 .p-noscript a { text-decoration: underline; }
+html:not(.js) .p-bar,
+html:not(.js) .p-panel { display: none; }
 
 /* ── 좁은 화면 ── */
 @media (max-width: 1100px) {
