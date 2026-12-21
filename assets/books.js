@@ -50,7 +50,13 @@
     'calc-gloss': ['files/calc1-glossary.pdf', '기초미적분학 I 영어 용어집.pdf', '666KB'],
     'bio-terms': ['files/bio-2-terms.pdf', '생명과학의 세계 용어편.pdf', '5.9MB'],
     'bio-summary': ['files/bio-summary-extended.pdf', '생명과학의 세계 핵심정리본 확장판.pdf', '2.9MB'],
-    'bio-gloss': ['files/bio-glossary.pdf', '생명과학의 세계 용어집.pdf', '1.3MB']
+    'bio-gloss': ['files/bio-glossary.pdf', '생명과학의 세계 용어집.pdf', '1.3MB'],
+    /* 생명과학의 세계 검토 · 보고 문서(md, 교재를 만들며 남긴 기록). 자막 교정본 48편은 강의 원문이라 넣지 않음 */
+    'bio-doc-revision': ['files/bio-doc-revision-report.md', '생명과학의 세계 2026 개정 보고서.md', '3.0KB', '2026 개정 보고서'],
+    'bio-doc-extended': ['files/bio-doc-extended-report.md', '생명과학의 세계 2026 확장판 보고.md', '15KB', '2026 확장판 보고'],
+    'bio-doc-source-cov': ['files/bio-doc-source-coverage.md', '생명과학의 세계 자료집 수업자료 커버리지.md', '7.1KB', '자료집 수업자료 커버리지'],
+    'bio-doc-concept-cov': ['files/bio-doc-concept-coverage.md', '생명과학의 세계 개념편 수업자료 커버리지.md', '3.7KB', '개념편 수업자료 커버리지'],
+    'bio-doc-captions': ['files/bio-doc-caption-corrections.md', '생명과학의 세계 자막 교정 목록.md', '56KB', '자막 정리본 자막 교정 목록']
   };
 
   var BOOKS = {

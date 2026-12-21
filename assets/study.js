@@ -209,7 +209,7 @@
       sem: '1-2',
       title: '생명과학의 세계',
       sub: '교재 8권 · 영상 3편 · 퀴즈',
-      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '3편'], ['퀴즈', '웹 앱']], files: ['bio-terms', 'bio-summary', 'bio-gloss'], videosSoon: true },
+      card: { media: 'bio', chips: [['교재', '8권'], ['영상', '3편'], ['퀴즈', '웹 앱']], files: ['bio-terms', 'bio-summary', 'bio-gloss'], docs: ['bio-doc-revision', 'bio-doc-extended', 'bio-doc-source-cov', 'bio-doc-concept-cov', 'bio-doc-captions'], videosSoon: true },
       mats: [
         {
           id: 'bio-books',
@@ -259,10 +259,11 @@
           view: 'list',
           feat: '생명과학의 세계 · 문서와 자료',
           tags: '자막 교정 • 범위 검토',
-          list: [['강의 자막 교정본', '48편'], ['2026 개정 보고서', '문서'], ['자료집 수업자료 커버리지', '문서'], ['개념편 수업자료 커버리지', '문서'], ['자막 정리본 자막 교정 목록', '문서'], ['2026 확장판 보고', '문서']],
+          docs: ['bio-doc-revision', 'bio-doc-extended', 'bio-doc-source-cov', 'bio-doc-concept-cov', 'bio-doc-captions'],
+          list: [['2026 개정 보고서', 'MD · 3.0KB'], ['2026 확장판 보고', 'MD · 15KB'], ['자료집 수업자료 커버리지', 'MD · 7.1KB'], ['개념편 수업자료 커버리지', 'MD · 3.7KB'], ['자막 정리본 자막 교정 목록', 'MD · 56KB'], ['강의 자막 교정본', '48편 · 받기 없음']],
           head: 'DOCUMENTS (문서)',
-          rows: [['자막 교정본', '48편'], ['검토 · 보고 문서', '5건']],
-          foot: '교재를 만들며 남긴 검토 기록입니다'
+          rows: [['검토 · 보고 문서', '5건 · 받기'], ['자막 교정본', '48편 · 받기 없음']],
+          foot: '교재를 만들며 남긴 검토 기록입니다. 자막 교정본은 강의 원문이라 내려받기는 열지 않았습니다'
         }
       ]
     },
@@ -439,6 +440,7 @@
     if (k.href) acts.push('<a class="p-btn" href="' + esc(k.href) + '">' + esc(k.go || '사이트 열기') + ' ' + ARROW + '</a>');
     var row = [];
     if (k.files) row.push(fileMenu('교재 PDF ' + k.files.length + '권', k.files));
+    if (k.docs) row.push(fileMenu('문서 ' + k.docs.length + '건', k.docs));
     if (k.videos) row.push(videoMenu('영상 ' + k.videos.length + '편', k.videos));
     else if (k.videosSoon) row.push('<span class="p-btn off small">영상 준비 중</span>');
     if (row.length) acts.push('<div class="p-dl-row">' + row.join('') + '</div>');
@@ -456,6 +458,7 @@
   function matAction(m) {
     if (m.href) return '<a class="btn-link" href="' + esc(m.href) + '"' + (/^https?:/.test(m.href) ? ' rel="noopener"' : '') + '>' + esc(m.link || '사이트 열기 →') + '</a>';
     if (m.view === 'player') return '<a class="btn-link" id="vid-dl" href="media/' + vid.id + '.mp4" download="' + esc(vidName(vid.id)) + '">' + DL_ICON + ' 이 영상 받기 · ' + esc(VIDEOS[vid.id][3]) + '</a>';
+    if (m.docs) return fileMenu('문서 ' + m.docs.length + '건 받기', m.docs);
     var lib = window.KUCE_BOOKS, books = m.books || [];
     if (books.length === 1 && lib) {
       var f = lib.file(books[0]);
