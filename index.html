@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/dash.css?v=11">
-  <link rel="stylesheet" href="assets/portal.css?v=11">
-  <script src="assets/portal.js?v=11" defer></script>
+  <link rel="stylesheet" href="assets/dash.css?v=12">
+  <link rel="stylesheet" href="assets/portal.css?v=12">
+  <script src="assets/portal.js?v=12" defer></script>
 </head>
 <body class="portal">
   <header class="dash-top">
@@ -72,7 +72,7 @@
           <button class="p-chip" type="button" id="log-toggle" aria-expanded="false" aria-controls="log-all" hidden>전체 기록 보기</button>
         </div>
         <!-- 새 기록은 맨 위에 한 줄 더해요. portal.js 가 앞의 6건으로 가로선을 만들어요 -->
-        <div class="p-all" id="log-all" tabindex="-1" role="group" aria-label="작업 기록 전체">
+        <div class="p-all" id="log-all" role="group" aria-label="작업 기록 전체">
           <ol class="p-list" id="log-list">
           <li><time class="d" datetime="2026-12-20">12.20</time><span class="e">첫 화면을 대시보드로 개편</span></li>
           <li><time class="d" datetime="2026-12-18">12.18</time><span class="e">기초미적분학 I 교재 5권 완성</span></li>
@@ -112,21 +112,21 @@
     <!-- 바로 가기: 눌러서 넘어가는 문 네 개 -->
     <h2 class="p-sec" id="go">바로 가기<span>눌러서 넘어갑니다</span></h2>
     <nav class="p-doors" aria-labelledby="go">
-        <a class="p-door" href="/Right-Guard/" data-demo="/Right-Guard/RightGuard_Metaverse.html">
+        <a class="p-door" href="/Right-Guard/" data-demo="/Right-Guard/RightGuard_Metaverse.html" aria-labelledby="door-crp-t door-crp-s">
           <div class="p-media"><img class="fill" src="assets/img/rg-metaverse.jpg" width="960" height="600" alt="보문역 사거리 3D 메타버스 화면"><span class="p-live"><i aria-hidden="true"></i><span>시연 화면</span></span></div>
-          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5l8 3v6.2c0 4.6-3.2 8-8 9.8-4.8-1.8-8-5.2-8-9.8V6.5z M9.5 13l2.5 2.5 4.5-5"></path></svg><span class="p-no">01</span></div><h3 class="p-dt">CRP</h3><p class="p-ds">Right Guard · 팀 프로젝트</p><p class="p-dd">우회전하는 운전자에게 건너려는 보행자를 먼저 알려 주는 장치, Right Guard를 만들었습니다.</p><div class="p-stats"><span class="p-stat">시연 <b>3D 메타버스</b></span><span class="p-stat">시범 설치 후보 <b>보문역 사거리</b></span></div><span class="p-gap"></span><span class="p-btn">바로가기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div>
+          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5l8 3v6.2c0 4.6-3.2 8-8 9.8-4.8-1.8-8-5.2-8-9.8V6.5z M9.5 13l2.5 2.5 4.5-5"></path></svg><span class="p-no">01</span></div><h3 class="p-dt" id="door-crp-t">CRP</h3><p class="p-ds" id="door-crp-s">Right Guard · 팀 프로젝트</p><p class="p-dd">우회전하는 운전자에게 건너려는 보행자를 먼저 알려 주는 장치, Right Guard를 만들었습니다.</p><div class="p-stats"><span class="p-stat">시연 <b>3D 메타버스</b></span><span class="p-stat">시범 설치 후보 <b>보문역 사거리</b></span></div><span class="p-gap"></span><span class="p-btn">바로가기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div>
         </a>
-        <a class="p-door" href="study.html">
+        <a class="p-door" href="study.html" aria-labelledby="door-study-t door-study-s">
           <div class="p-media p-fan"><img src="assets/img/cover-calc-concept.jpg" width="368" height="520" alt=""><img src="assets/img/cover-em2-main.jpg" width="368" height="520" alt=""><img src="assets/img/cover-bio-concept.jpg" width="368" height="520" alt=""></div>
-          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L13 4.5l9 6z M7 11v8 M11 11v8 M15 11v8 M19 11v8 M4.5 21.5h17"></path></svg><span class="p-no">02</span></div><h3 class="p-dt">학습 자료</h3><p class="p-ds">공부 은행</p><p class="p-dd">학기별 과목 자료를 모았습니다. 실습 사이트 · 문제 은행 · 교재 · 강의 영상.</p><div class="p-stats"><span class="p-stat">1-2학기 <b>4과목</b></span><span class="p-stat">교재 <b>15권</b></span><span class="p-stat">영상 <b>13편</b></span></div><span class="p-gap"></span><span class="p-btn">바로가기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div>
+          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L13 4.5l9 6z M7 11v8 M11 11v8 M15 11v8 M19 11v8 M4.5 21.5h17"></path></svg><span class="p-no">02</span></div><h3 class="p-dt" id="door-study-t">학습 자료</h3><p class="p-ds" id="door-study-s">공부 은행</p><p class="p-dd">학기별 과목 자료를 모았습니다. 실습 사이트 · 문제 은행 · 교재 · 강의 영상.</p><div class="p-stats"><span class="p-stat">1-2학기 <b>4과목</b></span><span class="p-stat">교재 <b>15권</b></span><span class="p-stat">영상 <b>13편</b></span></div><span class="p-gap"></span><span class="p-btn">바로가기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div>
         </a>
-        <a class="p-door" href="workspace.html">
+        <a class="p-door" href="workspace.html" aria-labelledby="door-own-t door-own-s">
           <div class="p-media p-pipe" aria-hidden="true"><div class="p-flow"><span>조사</span><i></i><span>설계</span><i></i><span>적용</span><i></i><span>검수</span><i></i><span class="me">승인</span></div><small>승인은 직접 · 병합 전 백업</small></div>
-          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 13a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M22 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M22 20a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M8.3 11.9l8.9-4.7 M8.3 14.1l8.9 4.7 M19.5 8.5v9"></path></svg><span class="p-no">03</span></div><h3 class="p-dt">개인 작업</h3><p class="p-ds">AI 협업 작업 체계</p><p class="p-dd">AI 에이전트와 역할을 나눠 일하고, 직접 승인한 것만 반영하는 작업 방식을 정리합니다.</p><div class="p-stats"><span class="p-stat">사이트 <b>4개</b></span><span class="p-stat">상태 <b>운영 중</b></span></div><span class="p-gap"></span><span class="p-btn">바로가기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div>
+          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 13a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M22 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M22 20a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M8.3 11.9l8.9-4.7 M8.3 14.1l8.9 4.7 M19.5 8.5v9"></path></svg><span class="p-no">03</span></div><h3 class="p-dt" id="door-own-t">개인 작업</h3><p class="p-ds" id="door-own-s">AI 협업 작업 체계</p><p class="p-dd">AI 에이전트와 역할을 나눠 일하고, 직접 승인한 것만 반영하는 작업 방식을 정리합니다.</p><div class="p-stats"><span class="p-stat">반영 <b>PR 승인 후 병합</b></span><span class="p-stat">상태 <b>운영 중</b></span></div><span class="p-gap"></span><span class="p-btn">바로가기 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></div>
         </a>
-        <div class="p-door soon" aria-disabled="true">
+        <div class="p-door soon">
           <div class="p-media p-soon" aria-hidden="true"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z M9.6 14.4L8 22.5l5-2.5 5 2.5-1.6-8.1"></path></svg><span>추가 예정</span></div>
-          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z M9.6 14.4L8 22.5l5-2.5 5 2.5-1.6-8.1"></path></svg><span class="p-no">04</span></div><h3 class="p-dt">진리장학</h3><p class="p-ds">진리장학 프로젝트</p><p class="p-dd">진리장학 프로젝트는 내용이 정해지면 추가합니다.</p><div class="p-stats"><span class="p-stat">상태 <b>추가 예정</b></span></div><span class="p-gap"></span><span class="p-btn off">추가 예정</span></div>
+          <div class="p-db"><div class="p-dh"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12z M9.6 14.4L8 22.5l5-2.5 5 2.5-1.6-8.1"></path></svg><span class="p-no">04</span></div><h3 class="p-dt" id="door-jinri-t">진리장학</h3><p class="p-ds" id="door-jinri-s">진리장학 프로젝트</p><p class="p-dd">진리장학 프로젝트는 내용이 정해지면 추가합니다.</p><div class="p-stats"><span class="p-stat">상태 <b>추가 예정</b></span></div><span class="p-gap"></span><span class="p-btn off">추가 예정</span></div>
         </div>
     </nav>
   </main>

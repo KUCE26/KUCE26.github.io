@@ -44,6 +44,7 @@
       track.appendChild(row);
     });
     all.parentNode.insertBefore(track, all);
+    all.tabIndex = -1;
     if (items.length <= KEEP) { all.hidden = true; return; }
     var open = false;
     function apply() {
