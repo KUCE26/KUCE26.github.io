@@ -1,5 +1,5 @@
 /* KUCE26 첫 화면 사이트 전용 — 첫 화면 · 학습 자료 쪽 부품(매트 블랙 · 딥 크림슨 M2).
-   공통 양식은 dash.css(정본 v4.0.0 — 바탕 · 판 · 강조색이 이미 매트 블랙 · 크림슨)이고, 이 파일은 그 위에 얹어요.
+   공통 양식은 dash.css(정본 v4.1.0 — 바탕 · 판 · 강조색이 이미 차콜 · 크림슨)이고, 이 파일은 그 위에 얹어요.
    <body class="portal"> 인 쪽에서 쓰는 전용 토큰(--p-)과 부품이에요. 크림슨 채운 단추(--p-red)는 이 사이트에만 있어요. */
 body.portal {
   /* site.css 토큰: 어두운 바탕에 맞춘 값 */
@@ -7,8 +7,8 @@ body.portal {
   --demo-pill-ink: #f5f5f7;
   --book-shade: rgba(0, 0, 0, .84);
   /* 이 사이트 전용 */
-  --p-surface: #161618;
-  --p-surface-2: #1e1e21;
+  --p-surface: #28282a;
+  --p-surface-2: #303033;
   --p-line: rgba(255, 255, 255, .08);
   --p-line-2: rgba(255, 255, 255, .14);
   --p-red: #9e1b2c;
@@ -18,7 +18,7 @@ body.portal {
   --p-red-glow: rgba(190, 40, 60, .22);
   --p-red-wash: rgba(158, 27, 44, .16);
   --p-on-red: #ffffff;
-  --p-stripe: #121214;
+  --p-stripe: #242426;
   --p-code-k: #ff8a95;
   --p-code-s: #9fd3b0;
   --p-pass-bg: rgba(80, 160, 110, .16);
