@@ -469,7 +469,8 @@
 
   /* 주소 끝의 #학기 · #과목 */
   function fromHash() {
-    var h = decodeURIComponent((location.hash || '').slice(1));
+    var h;
+    try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { return; }
     if (!h) return;
     if (SEMS.indexOf(h) >= 0) pick('sem', h);
     else if (byId(COURSES, h)) pick('course', h);
@@ -483,8 +484,8 @@
       if (b && page.contains(b)) pick(b.getAttribute('data-act'), b.getAttribute('data-id'), b);
     });
     render();
-    fromHash();
     window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
