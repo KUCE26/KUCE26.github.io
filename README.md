@@ -9,7 +9,7 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 첫 화면. 위 큰 상자에 이름 카드와 작업 기록(WORK LOG), 아래에 눌러서 넘어가는 문 두 개(팀 프로젝트 · 개인 작업)가 있어요 |
-| `personal.html` | 개인 작업. 네 갈래 문: 진리장학(추가 예정) · 교재 제작 → `study.html` · 개인 연구(추가 예정) · SW 테스트 준비 → `/Basic-Programming/index.html?track=ct` |
+| `personal.html` | 개인 작업. 네 갈래 문: 진리장학(추가 예정) · 교재 제작 → `study.html` · 개인 연구(추가 예정) · SW 테스트 준비 → `/SW-Test/` |
 | `study.html` | 교재 제작(개인 작업의 한 갈래, 예전 이름은 학습 자료 · 공부 은행). 세 단계로 들어가요: 학기 문(주소 끝 없음) › 학기 화면의 과목 카드(`#1-2`) › 과목 화면의 받기 줄과 자료 판(`#bio`, 자료 id `#cm-video`도 됨). 단계는 주소 끝(#)으로 바뀌어서 뒤로 가기로 돌아올 수 있어요. 교재 표지를 누르면 책이 펼쳐져요 |
 | `team.html` | 팀 프로젝트. 프로젝트 문 두 개(CRP Right Guard → `/Right-Guard/`, 북한산 Safe-Hike Hub → `/Safe-Hike-Hub/`). 옛 주소 `#bmi`는 Safe-Hike Hub 문으로 가요. 포스터와 발표 설명은 그 사이트의 목차 05에 있어요 |
 | `workspace.html` | 작업공간 소개(머리띠 메뉴) |
@@ -17,7 +17,7 @@
 | `vision.html` | 차세대 통신의 비전 (IMT-2030 공개 자료 정리) |
 | `about.html` | 내 소개 |
 
-첫 화면에서 이어지는 사이트는 따로 있는 저장소예요: 기초프로그래밍 실습(`/Basic-Programming/`), 기초통신수학 II 문제 은행(`/Communications-Mathematics/`), 팀 프로젝트 Right Guard(`/Right-Guard/`, 「팀 프로젝트」의 문).
+첫 화면에서 이어지는 사이트는 따로 있는 저장소예요: 기초프로그래밍 실습(`/Basic-Programming/`), 기초통신수학 II 문제 은행(`/Communications-Mathematics/`), SW 테스트 준비(`/SW-Test/`, 「개인 작업」의 문), 팀 프로젝트 Right Guard(`/Right-Guard/`) · Safe-Hike Hub(`/Safe-Hike-Hub/`, 둘 다 「팀 프로젝트」의 문).
 
 ## 파일
 
@@ -43,7 +43,7 @@
   - `rows`는 세부 칸의 줄 `[이름, 값, 막대 %]`예요. 막대 %를 빼면 가는 선만 그려요.
   - `href`가 있으면 「사이트 열기 →」 단추가, 없으면 `badge`(없으면 `meta`) 글자가 보여요. 아직 공개하지 않은 자료는 `badge`에 「준비 중」을 적어 둬요.
 - **교재를 더할 때**는 표지 그림(368×520 JPG)을 `assets/img/`에 넣고 `assets/books.js`의 `BOOKS`에 책을 더한 뒤, `study.js`에서 그 자료의 `view: 'books'`와 `books: ['책 id', …]`를 적어요. 한두 권이면 표지 옆에 설명이, 세 권 이상이면 네 칸 책꽂이와 그 옆에 설명이 나와요. 차례(`toc`)는 `[번호, 제목, 쪽]` 줄이고 번호가 `null`이면 묶음 제목이에요. 차례와 쪽 번호는 교재 PDF의 차례 쪽에서 옮겨 적어요.
-- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="p-list" id="log-list">`에 줄을 더해요(새 것이 위, 날짜는 `<time datetime>`). 네 저장소(이 저장소 · Basic-Programming · Communications-Mathematics · Right-Guard)의 병합 기록과 교재 · 영상 완성일을 모은 전체 일정이에요. `portal.js`가 앞의 6건으로 가로선을 만들고, 전체 목록은 「전체 기록 보기」로 펼쳐요. 스크립트가 꺼져 있으면 전체 목록이 처음부터 보여요.
+- **작업 기록(WORK LOG)** 은 `index.html`의 `<ol class="p-list" id="log-list">`에 줄을 더해요(새 것이 위, 날짜는 `<time datetime>`). 여섯 저장소(이 저장소 · Basic-Programming · Communications-Mathematics · Right-Guard · Safe-Hike-Hub · SW-Test)의 병합 기록과 교재 · 영상 완성일을 모은 전체 일정이에요. `portal.js`가 앞의 6건으로 가로선을 만들고, 전체 목록은 「전체 기록 보기」로 펼쳐요. 스크립트가 꺼져 있으면 전체 목록이 처음부터 보여요.
 - **첫 화면의 문**은 `index.html`의 `<nav class="p-doors">` 안에 있어요. 링크가 있는 문은 `<a class="p-door">`, 아직 없는 문은 `<div class="p-door soon" aria-disabled="true">`예요.
 - **소개 쪽**은 각 HTML을 직접 고쳐요. 머리띠(`<header class="dash-top">`)는 여덟 쪽이 같은 마크업이고, 지금 보는 쪽의 메뉴 링크에만 `aria-current="page"`가 붙어요(팀 프로젝트 · 개인 작업 · 교재 제작 쪽은 메뉴에 없어 붙지 않아요).
 - CRP 문의 그림 칸은 Right Guard 사이트의 메타버스 쪽을 끼워 넣어요(주소에 `#` 없이 열면 자동 시연으로 시작해요). 무거운 3D 쪽이라 마우스가 있는 넓은 화면(1100px 이상)에서 문에 처음 마우스를 올리거나 초점을 줄 때만 불러오고, 좁은 화면 · 손가락 화면 · 「움직임 줄이기」 · 데이터 절약 모드에서는 정지 화면을 보여요.
