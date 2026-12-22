@@ -67,8 +67,8 @@
       id: 'bp',
       sem: '1-2',
       title: '기초프로그래밍',
-      sub: 'Python · C · C++ 실습 · 자동 채점',
-      card: { media: 'code', chips: [['언어', 'Python · C · C++'], ['채점', '자동']], href: '/Basic-Programming/', go: '실습 열기' },
+      sub: 'Python · C 실습 · 자동 채점',
+      card: { media: 'code', chips: [['언어', 'Python · C'], ['채점', '자동']], href: '/Basic-Programming/', go: '실습 열기' },
       mats: [
         {
           id: 'bp-site',
@@ -76,10 +76,10 @@
           meta: '웹 실습',
           view: 'code',
           feat: '기초프로그래밍 실습',
-          tags: 'Python • C • C++ • 브라우저 자동 채점',
+          tags: 'Python • C • 브라우저 자동 채점',
           href: '/Basic-Programming/',
           head: 'TRACKS (실습 트랙)',
-          rows: [['Python 중간고사', '모의테스트'], ['C 기말고사', '기본 · 응용 · 심화'], ['Coding Test', 'C++ 워밍업 · SWEA']],
+          rows: [['Python 중간고사', '모의테스트'], ['C 기말고사', '기본 · 응용 · 심화']],
           foot: '브라우저에서 실행하고 바로 채점합니다'
         }
       ]
