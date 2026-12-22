@@ -233,25 +233,3 @@ html:not(.js) #log-box { max-height: 300px; overflow-y: auto; }
 @media (prefers-reduced-motion: reduce) {
   .book-btn, .bo-pos, .bo-book, .bo-cover, .bo-gutter, .book-open::backdrop { transition: none !important; }
 }
-
-/* 개인 작업 · 프로젝트 카드(workspace.html #projects): 왼쪽 포스터 미리보기, 오른쪽 설명 · 요점, 아래 단추 */
-.proj-wrap { margin-top: 18px; }
-.proj { display: flex; flex-direction: column; gap: 12px; }
-.proj-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
-.proj-shot { display: block; align-self: start; overflow: hidden; background: var(--well); border: 1px solid var(--well-line); border-radius: var(--r-s); }
-.proj-shot img { display: block; width: 100%; height: auto; }
-.proj-shot:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
-.proj-body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-.proj-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.proj-tag { flex: none; padding: 0 8px; border: 1px solid var(--tag-line); border-radius: 999px; font-size: 10px; font-weight: 600; color: var(--tag-ink); }
-.proj-title { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); }
-.proj-sub { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-4); }
-.proj-desc { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
-.proj .kv-line .v { font-weight: 600; }
-.proj-acts { justify-content: flex-start; }
-.proj-qr { margin-left: auto; width: 64px; height: 64px; border-radius: 4px; }
-.proj-note { margin: 0; font-size: 10.5px; color: var(--ink-4); }
-@media (max-width: 760px) {
-  .proj-card { grid-template-columns: 1fr; }
-  .proj-qr { margin-left: 0; }
-}
