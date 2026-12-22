@@ -1,4 +1,4 @@
-/* KUCE26 학습 자료(공부 은행) 쪽 — 학기 › 과목 카드 › 자료 미리보기.
+/* KUCE26 교재 제작 쪽(개인 작업 › 교재 제작) — 학기 › 과목 카드 › 자료 미리보기.
    - 학기 단추로 과목 카드를 바꾸고, 카드를 누르면 아래 판(FEATURED)과 오른쪽 세부 칸이 그 과목의 자료로 바뀌어요.
    - 카드의 「… 열기」는 그 과목의 사이트로 바로 가요.
    - 주소 끝에 #1-1 · #1-2 · #2-1(학기), #bp · #cm · #calc · #bio(과목), #cm-video · #cm-book 같은 자료 id 를 붙이면 그 자리에서 열려요.
@@ -514,14 +514,14 @@
   }
   /* 큰 제목 · 위치 줄: 단계마다 바꿔요 */
   function hero(c) {
-    var crumbs = '<a href="index.html">KUCE26</a> &nbsp;›&nbsp; ', title, lead;
+    var crumbs = '<a href="index.html">KUCE26</a> &nbsp;›&nbsp; <a href="personal.html">개인 작업</a> &nbsp;›&nbsp; ', title, lead;
     if (state.level === 'home') {
-      crumbs += '학습 자료';
-      title = '학습 자료&ensp;STUDY BANK';
-      lead = '학기별 과목 자료를 모았습니다. 학기를 고르면 그 학기 과목으로, 과목을 고르면 그 과목 자료로 들어갑니다.';
+      crumbs += '교재 제작';
+      title = '교재 제작&ensp;STUDY BANK';
+      lead = '학기별로 만든 과목 교재와 자료를 모았습니다. 학기를 고르면 그 학기 과목으로, 과목을 고르면 그 과목 자료로 들어갑니다.';
     } else {
       var info = SEM_INFO[state.sem];
-      crumbs += '<a href="#">학습 자료</a> &nbsp;›&nbsp; ';
+      crumbs += '<a href="#">교재 제작</a> &nbsp;›&nbsp; ';
       if (state.level === 'sem') {
         crumbs += esc(info.name);
         title = esc(info.name) + '&ensp;' + esc(info.en);
@@ -535,7 +535,7 @@
     $('crumbs').innerHTML = crumbs;
     $('hero-title').innerHTML = title;
     $('hero-lead').innerHTML = lead;
-    document.title = (state.level === 'home' ? '학습 자료' : state.level === 'sem' ? SEM_INFO[state.sem].name + ' · 학습 자료' : c.title + ' · 학습 자료') + ' · KUCE26';
+    document.title = (state.level === 'home' ? '교재 제작' : state.level === 'sem' ? SEM_INFO[state.sem].name + ' · 교재 제작' : c.title + ' · 교재 제작') + ' · KUCE26';
   }
 
   function render() {
